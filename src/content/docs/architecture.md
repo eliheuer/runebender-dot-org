@@ -9,6 +9,9 @@ description: "The Runebender source map and ownership boundaries."
 
 Runebender's root `runebender` Cargo package builds the native editor, headless commands, and font-engine library.
 The separate `web/` Cargo workspace reuses the application view tree with an in-memory browser host.
+The host presents the shared scene through WebGPU, then WebGL2, with a CPU renderer using Canvas2D as the final fallback.
+A renderer switch preserves the open project, selection, and undo history.
+The host forwards accessibility actions to the shared widgets and sends font preview and TTF compilation to browser workers.
 Sibling repositories are independent projects.
 
 ## Source map

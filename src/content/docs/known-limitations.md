@@ -21,6 +21,8 @@ Headless file commands remain portable.
 ## Browser
 
 The browser build reuses the Xilem/Masonry interface.
+Automated checks cover editing and reopening sources in Chromium, Firefox, and Playwright WebKit.
+Hands-on qualification in shipping Safari, with a screen reader, and on physical pen and touch devices remains pending.
 Direct folder writes require the File System Access API and browser permission.
 The portable workflow imports a source folder and downloads an editable ZIP.
 It has no microphone access, so Talk is unavailable, and local AI servers do not run in the browser.

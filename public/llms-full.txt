@@ -5,9 +5,9 @@ https://runebender.org/docs, generated from the same pages.
 
 Runebender is a free, open-source font editor for UFO and designspace
 sources, built with Xilem and the Linebender ecosystem of Rust crates.
-The desktop application is available from runebender. An interactive WebAssembly
-demo is available at https://runebender.org/wasm-editor/ with a bundled
-font. Browser edits stay in memory; use the desktop to open and save files.
+The browser editor at https://runebender.org/wasm-editor/ opens the editable
+Virtua Grotesk designspace with its Regular and Bold masters.
+Open a UFO or designspace project folder and save to a writable folder or download an editable source ZIP.
 
 It is alpha software. Treat this as an orientation map, not a stable
 API contract, and verify behaviour against the source.
@@ -96,9 +96,10 @@ See [Development](/docs/development.html) for the profile's tradeoffs.
 
 ### In the Browser
 
-[Launch Application](/wasm-editor/) to try the real Runebender interface in your
-browser. Explore the bundled Virtua Grotesk font, open a glyph, drag outline
-points, undo and redo edits, zoom, and resize the panels.
+[Open the browser editor](/wasm-editor/) to edit the Virtua Grotesk designspace with its Regular and Bold masters.
+Double-click a glyph and move the Weight slider from 400 to 550 to preview an intermediate weight.
+Return to Regular to drag an outline point, then try Undo and Redo.
+Use File → Save As to keep an editable copy with both masters, OpenType features, and the font license.
 
 Use File → Open to select a UFO or a project folder containing one top-level designspace and its masters.
 When the browser grants folder access, Save writes changes back to that folder.
@@ -885,10 +886,11 @@ glyph.
 
 ### Axes
 
-The Axes section sits below the Masters section in the editor. It has
-one slider per designspace axis. Moving a slider shows the
-interpolated result as a ghost over the drawing, so you can see a
-weight between two masters while you edit either one.
+In the glyph editor, Layers and Axes appear at the top of the inspector for multi-master projects.
+In Layers, click the eye beside Bold to overlay its outline and anchors while Regular stays editable.
+Click the source name to switch which master you edit.
+In Axes, move the Weight slider to preview an intermediate location.
+Click the Regular source row to return to its editable position.
 
 If the glyph does not interpolate at that position, the section shows
 a warning that says why.
@@ -1139,8 +1141,9 @@ Type with the font you are drawing. Shaping, kerning and bidirectional text all 
 
 Press the text tool and type. The glyphs of the open font lay out as a
 line of real text, shaped with the font's own feature code and kerned.
-Click a glyph in that line to edit it in place, with its neighbours
-around it.
+Hover over a glyph to highlight its outline and see its shaped name before clicking to edit it in place.
+In the [Virtua Grotesk demo](/wasm-editor/), type A بَبِ A and move the pointer between the final beh and its vowel mark.
+Each has its own target even where their horizontal positions overlap.
 
 Edits show up in the line as you make them. The glyph you are editing
 uses its own live advance width, so spacing changes are visible in
@@ -2676,6 +2679,8 @@ Headless file commands remain portable.
 ## Browser
 
 The browser build reuses the Xilem/Masonry interface.
+Automated checks cover editing and reopening sources in Chromium, Firefox, and Playwright WebKit.
+Hands-on qualification in shipping Safari, with a screen reader, and on physical pen and touch devices remains pending.
 Direct folder writes require the File System Access API and browser permission.
 The portable workflow imports a source folder and downloads an editable ZIP.
 It has no microphone access, so Talk is unavailable, and local AI servers do not run in the browser.
@@ -2757,7 +2762,8 @@ If the [WASM editor](/wasm-editor/) cannot write to a connected folder, it downl
 Extract the ZIP and open the extracted folder to work from that copy.
 After an interruption, reopen the editor in the same browser profile and choose Recover if a checkpoint is offered.
 Local AI needs the desktop application.
-See [Development](/docs/development.html) for the current browser milestone.
+For rendering problems, include your browser version, operating system, and the release ID from the [browser build manifest](/app/build-info.json) in your report.
+See [Known Limitations](/docs/known-limitations.html#browser) for current browser coverage.
 
 ### Reporting a Problem
 
@@ -2778,6 +2784,9 @@ One application package with a reusable font engine and a shared browser view tr
 
 Runebender's root runebender Cargo package builds the native editor, headless commands, and font-engine library.
 The separate web/ Cargo workspace reuses the application view tree with an in-memory browser host.
+The host presents the shared scene through WebGPU, then WebGL2, with a CPU renderer using Canvas2D as the final fallback.
+A renderer switch preserves the open project, selection, and undo history.
+The host forwards accessibility actions to the shared widgets and sends font preview and TTF compilation to browser workers.
 Sibling repositories are independent projects.
 
 ## Source map
@@ -2867,6 +2876,8 @@ cargo build --workspace --release --locked
 cargo deny --locked check advisories
 ```
 
+On laptops and hosts with less than 24 GiB of RAM, set CARGO_BUILD_JOBS=2 and run one build or browser check at a time.
+Follow the [repository instructions](https://github.com/fontgarden/runebender/blob/main/AGENTS.md#build-and-test) for cleanup after verification.
 The root toolchain is pinned in rust-toolchain.toml.
 CI runs on Linux and macOS with warnings denied.
 Windows has a diagnostic workflow; see [Known limitations](/docs/known-limitations.html).

@@ -62,6 +62,7 @@ After publishing, run `pnpm run check-published-site` to verify the live routes.
 
 Launch Application at `/wasm-editor/` embeds the actual Xilem/Masonry interface,
 compiled to WebAssembly from runebender.
+The opening demo includes the editable Virtua Grotesk designspace, Regular and Bold UFOs, and their OpenType features.
 The editor opens UFO and designspace folders and downloads editable sources as a ZIP.
 With directory write permission, Save updates the connected folder.
 Interrupted editing sessions can be recovered from a local browser checkpoint.

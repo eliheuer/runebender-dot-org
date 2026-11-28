@@ -21,9 +21,9 @@ https://runebender.org/docs, generated from the same pages.
 
 Runebender is a free, open-source font editor for UFO and designspace
 sources, built with Xilem and the Linebender ecosystem of Rust crates.
-The desktop application is available from runebender. An interactive WebAssembly
-demo is available at https://runebender.org/wasm-editor/ with a bundled
-font. Browser edits stay in memory; use the desktop to open and save files.
+The browser editor at https://runebender.org/wasm-editor/ opens the editable
+Virtua Grotesk designspace with its Regular and Bold masters.
+Open a UFO or designspace project folder and save to a writable folder or download an editable source ZIP.
 
 It is alpha software. Treat this as an orientation map, not a stable
 API contract, and verify behaviour against the source.

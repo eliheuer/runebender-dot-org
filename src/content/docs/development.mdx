@@ -45,6 +45,8 @@ cargo build --workspace --release --locked
 cargo deny --locked check advisories
 ```
 
+On laptops and hosts with less than 24 GiB of RAM, set `CARGO_BUILD_JOBS=2` and run one build or browser check at a time.
+Follow the [repository instructions](https://github.com/fontgarden/runebender/blob/main/AGENTS.md#build-and-test) for cleanup after verification.
 The root toolchain is pinned in `rust-toolchain.toml`.
 CI runs on Linux and macOS with warnings denied.
 Windows has a diagnostic workflow; see [Known limitations](/docs/known-limitations.html).
