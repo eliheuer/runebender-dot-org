@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/fontgarden/runebender",
-  "commit": "24c619280c4ff977d3755f81621815dbf0d4937c",
-  "wasm_sha256": "2d68ee3284ee6ae022d431ae11b3ee1c17e8043191f897a353f63eb782a38697",
-  "release": "53577af459f42153"
+  "commit": "2c10624fcdaf9514a17d2e4367a169ed1c62fe47",
+  "wasm_sha256": "3d8a84dfe64bb1036ed187c7afed79a8bbfdbc7bb6f03b5c22a0975a5be28728",
+  "release": "2f4f9bf273da7ae8"
 }
