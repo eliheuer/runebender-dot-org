@@ -20,6 +20,7 @@ Do not infer a font's design rules from this website.
 - Open, edit, and save fonts: https://runebender.org/docs/opening.html
 - Find an editor feature: https://runebender.org/docs
 - Connect an agent to unsaved native work: https://runebender.org/docs/mcp.html
+- Connect Google Antigravity and try the spacing demo at https://runebender.org/docs/antigravity.html
 - Choose an agent workflow: https://runebender.org/docs/agents.html
 - Make or share a theme: https://runebender.org/docs/themes.html
 - Locate or change code: https://runebender.org/docs/architecture.html

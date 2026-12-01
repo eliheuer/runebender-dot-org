@@ -32,6 +32,11 @@ paths="
 /docs/local-models.html
 /docs/agents.html
 /docs/mcp.html
+/docs/antigravity.html
+/examples/antigravity/core-working.svg
+/examples/antigravity/core-proposal.svg
+/examples/antigravity/runebender-core.zip
+/images/agent-proof-words.png
 /docs/tutorial-first-glyph.html
 /docs/workflows.html
 /docs/shortcuts.html

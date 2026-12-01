@@ -35,7 +35,7 @@ export const docGroups: DocGroup[] = [
   },
   {
     label: "AI",
-    links: [{ slug: "agents" }, { slug: "mcp" }, { slug: "type-design" }, { slug: "experiments" }, { slug: "local-models" }, { slug: "local-ai-setup" }],
+    links: [{ slug: "agents" }, { slug: "mcp" }, { slug: "antigravity" }, { slug: "type-design" }, { slug: "experiments" }, { slug: "local-models" }, { slug: "local-ai-setup" }],
   },
   {
     label: "Learn",

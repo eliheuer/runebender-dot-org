@@ -44,6 +44,11 @@ paths="
 /docs/code-layout.html
 /docs/agents.html
 /docs/mcp.html
+/docs/antigravity.html
+/examples/antigravity/core-working.svg
+/examples/antigravity/core-proposal.svg
+/examples/antigravity/runebender-core.zip
+/images/agent-proof-words.png
 /docs/type-design.html
 /docs/experiments.html
 /docs/architecture.html

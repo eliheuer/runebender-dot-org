@@ -1,0 +1,33 @@
+<fieldset class="spacing-comparison">
+  <legend>Core Regular · capital A</legend>
+  <label><input type="radio" name="spacing-version" value="working" checked /> Working</label>
+  <label><input type="radio" name="spacing-version" value="proposal" /> Proposal</label>
+  <figure class="working">
+    <img src="/examples/antigravity/core-working.svg" width="640" height="240"
+      alt="Original spacing of the geometric test glyphs. The top row is AVATAR and the bottom row is BAR." />
+    <figcaption>Left 64 · Right 64 · Advance 640 font units</figcaption>
+  </figure>
+  <figure class="proposal">
+    <img src="/examples/antigravity/core-proposal.svg" width="640" height="240"
+      alt="The same two rows after adding eight units on the left of each A. The starting B in BAR stays fixed." />
+    <figcaption>Left 72 · Right 64 · Advance 648 font units</figcaption>
+  </figure>
+</fieldset>
+
+<style>
+  .spacing-comparison {
+    border: 2px solid var(--g-25);
+    margin: 0 0 1rem;
+    min-width: 0;
+    padding: .5rem 1rem 1rem;
+  }
+  legend { padding: 0 .35rem; }
+  label { cursor: pointer; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; margin-right: 1rem; }
+  input { accent-color: var(--g-16); }
+  figure { margin: .5rem 0 0; }
+  img { background: var(--g-87); display: block; height: auto; width: 100%; }
+  figcaption { margin-top: .5rem; }
+  .proposal { display: none; }
+  fieldset:has(input[value="proposal"]:checked) .working { display: none; }
+  fieldset:has(input[value="proposal"]:checked) .proposal { display: block; }
+</style>

@@ -18,8 +18,9 @@ Then register it once:
 runebender mcp --install
 ```
 
-This writes the server, by the binary's absolute path, into Claude Code, Codex, Claude Desktop and Cursor settings, keeping every other entry.
+The current source build registers the binary by absolute path in Claude Code, Codex, Claude Desktop, Cursor and Google Antigravity.
 Name clients to limit it, as in `--install codex,cursor`, and add `--dry-run` to see the files first.
+For the Antigravity App or CLI, follow the [Gemini setup and spacing demo](/docs/antigravity.html).
 Clients that read a project `.mcp.json` can use this entry instead:
 
 ```json

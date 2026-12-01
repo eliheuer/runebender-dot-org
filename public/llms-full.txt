@@ -1015,6 +1015,8 @@ match across a designspace, rather than the numbers you meant to draw.
 The Compare section lists differing advance widths between masters,
 along with structural incompatibilities and kerning pair counts.
 
+To review a proposed sidebearing change in AVATAR and BAR, try the [Google Antigravity spacing demo](/docs/antigravity.html).
+
 
 ## Metaballs
 https://runebender.org/docs/metaballs.html
@@ -1403,8 +1405,9 @@ Then register it once:
 runebender mcp --install
 ```
 
-This writes the server, by the binary's absolute path, into Claude Code, Codex, Claude Desktop and Cursor settings, keeping every other entry.
+The current source build registers the binary by absolute path in Claude Code, Codex, Claude Desktop, Cursor and Google Antigravity.
 Name clients to limit it, as in --install codex,cursor, and add --dry-run to see the files first.
+For the Antigravity App or CLI, follow the [Gemini setup and spacing demo](/docs/antigravity.html).
 Clients that read a project .mcp.json can use this entry instead:
 
 ```json
@@ -1490,6 +1493,97 @@ The browser editor does not host the native live endpoint.
 MCP tool schemas and availability are authoritative through tools/list in the current connection.
 For implementation details, inspect the current [automation source](https://github.com/fontgarden/runebender/tree/main/src/automation) and [application live adapter](https://github.com/fontgarden/runebender/tree/main/src/application/platform).
 The [known limitations](/docs/known-limitations.html) page records platform and validation boundaries.
+
+
+## Google Antigravity
+https://runebender.org/docs/antigravity.html
+
+Ask Gemini to measure a glyph and show a spacing proposal in the native Runebender editor.
+
+### Try the spacing change
+
+Give capital A eight more units on its left and keep its right sidebearing.
+Switch between the two proofs to see how the change accumulates across **AVATAR** (top) and **BAR** (bottom).
+Core uses rectangular test glyphs so you can follow their edges.
+
+AVATAR has three As and gains 24 font units.
+BAR has one and gains eight.
+Both proofs use compiled fonts with the same shaping settings.
+[Download the two-master Core project (ZIP)](/examples/antigravity/runebender-core.zip).
+
+### Prepare without a Google account
+
+Use the source build for this demo.
+The published alpha DMG predates the Antigravity installer.
+You need Git, Rust through rustup, make, rsync and your platform's native build tools.
+On macOS, install the Xcode Command Line Tools.
+For Debian or Ubuntu, see the [native prerequisites](https://github.com/fontgarden/runebender/blob/6121e5b963b6f326d699a238ea0e07824a737896/docs/CONTRIBUTING.md#set-up-a-checkout).
+
+```sh
+git clone https://github.com/fontgarden/runebender.git
+cd runebender
+git switch --detach 6121e5b9
+make antigravity
+./output/antigravity/runebender mcp --install antigravity --dry-run
+```
+
+Check the starting measurements locally and make a disposable copy for the live test.
+The checkout includes the same font as the ZIP.
+
+```sh
+trial=$(mktemp -d)
+cp -R tests/fixtures/core "$trial/core"
+./output/antigravity/runebender proof "$trial/core/Core-Regular.ufo" \
+  --glyphs A --out "$trial/A.svg"
+```
+
+Expect an advance of **640**, a left sidebearing of **64** and a right sidebearing of **64**.
+Keep this shell open for the steps below.
+
+### Connect Gemini
+
+Set up the Antigravity CLI, sign in, and choose an available Gemini model. [Google’s CLI setup](https://antigravity.google/docs/getting-started?tab=cli)
+
+```sh
+./output/antigravity/runebender mcp --install antigravity
+agy plugin validate --strict ./output/antigravity/plugin
+agy plugin install ./output/antigravity/plugin
+./output/antigravity/runebender "$trial/core/Core.designspace" &
+```
+
+The first command registers that executable by absolute path in ~/.gemini/config/mcp_config.json.
+The plugin supplies seven font-review skills.
+Leave the native editor open.
+In the Antigravity App, open the demo project folder and check **Customizations** for the server and plugin.
+For the CLI, run the following from the same shell, then enter /mcp.
+
+```sh
+cd "$trial/core"
+agy
+```
+
+A connected server should offer spacing_scan and editor_review.
+If either is missing, check that the registered executable is the one under output/antigravity/ and reload the server.
+
+### Review the proposal
+
+First ask Gemini to read the working glyph.
+
+> Use Runebender to connect to the open Runebender Core Fixture. Select Regular and measure capital A. Give me its left and right sidebearings and its advance.
+
+Then ask for the change.
+
+> Add eight font units to the left sidebearing of that A and keep the right sidebearing. Show me AVATAR and BAR in Agent Proof and wait for my decision.
+
+The native editor should show **Working** and **Proposal**.
+Ask Gemini to measure both versions.
+Working should still read **64 / 64 / 640** and Proposal should read **72 / 64 / 648** in left, right, advance order.
+Choose **Discard proposal** to end the trial.
+
+The same review in Virtua Grotesk Regular, with a proposed correction to the left sidebearing of lowercase h.
+
+The plugin passed Antigravity CLI 1.5.20's strict validator, and the spacing proposal and discard were rehearsed through Runebender's local MCP connection.
+The signed-in Gemini conversation is the part to test on your installation.
 
 
 ## Type design with agents
