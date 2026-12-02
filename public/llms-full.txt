@@ -1515,16 +1515,16 @@ Both proofs use compiled fonts with the same shaping settings.
 
 Use the source build for this demo.
 The published alpha DMG predates the Antigravity installer.
-You need Git, Rust through rustup, make, rsync and your platform's native build tools.
+You need Git, Rust through rustup and your platform's native build tools.
 On macOS, install the Xcode Command Line Tools.
-For Debian or Ubuntu, see the [native prerequisites](https://github.com/fontgarden/runebender/blob/6121e5b963b6f326d699a238ea0e07824a737896/docs/CONTRIBUTING.md#set-up-a-checkout).
+For Debian or Ubuntu, see the [native prerequisites](https://github.com/fontgarden/runebender/blob/main/docs/CONTRIBUTING.md#set-up-a-checkout).
+Make sure Cargo's bin directory, usually ~/.cargo/bin, is on your PATH.
 
 ```sh
 git clone https://github.com/fontgarden/runebender.git
 cd runebender
-git switch --detach 6121e5b9
-make antigravity
-./output/antigravity/runebender mcp --install antigravity --dry-run
+cargo install --path . --locked
+runebender mcp --install antigravity --dry-run
 ```
 
 Check the starting measurements locally and make a disposable copy for the live test.
@@ -1533,7 +1533,7 @@ The checkout includes the same font as the ZIP.
 ```sh
 trial=$(mktemp -d)
 cp -R tests/fixtures/core "$trial/core"
-./output/antigravity/runebender proof "$trial/core/Core-Regular.ufo" \
+runebender proof "$trial/core/Core-Regular.ufo" \
   --glyphs A --out "$trial/A.svg"
 ```
 
@@ -1545,16 +1545,13 @@ Keep this shell open for the steps below.
 Set up the Antigravity CLI, sign in, and choose an available Gemini model. [Google’s CLI setup](https://antigravity.google/docs/getting-started?tab=cli)
 
 ```sh
-./output/antigravity/runebender mcp --install antigravity
-agy plugin validate --strict ./output/antigravity/plugin
-agy plugin install ./output/antigravity/plugin
-./output/antigravity/runebender "$trial/core/Core.designspace" &
+runebender mcp --install antigravity
+runebender "$trial/core/Core.designspace" &
 ```
 
-The first command registers that executable by absolute path in ~/.gemini/config/mcp_config.json.
-The plugin supplies seven font-review skills.
+The first command registers runebender mcp --live using the installed executable's absolute path in ~/.gemini/config/mcp_config.json.
 Leave the native editor open.
-In the Antigravity App, open the demo project folder and check **Customizations** for the server and plugin.
+In the Antigravity App, open the demo project folder and check **Customizations** for the server.
 For the CLI, run the following from the same shell, then enter /mcp.
 
 ```sh
@@ -1563,7 +1560,7 @@ agy
 ```
 
 A connected server should offer spacing_scan and editor_review.
-If either is missing, check that the registered executable is the one under output/antigravity/ and reload the server.
+If either is missing, check that the configured executable matches the running editor and reload the server.
 
 ### Review the proposal
 
@@ -1582,7 +1579,7 @@ Choose **Discard proposal** to end the trial.
 
 The same review in Virtua Grotesk Regular, with a proposed correction to the left sidebearing of lowercase h.
 
-The plugin passed Antigravity CLI 1.5.20's strict validator, and the spacing proposal and discard were rehearsed through Runebender's local MCP connection.
+The spacing proposal and discard were rehearsed through Runebender's local MCP connection.
 The signed-in Gemini conversation is the part to test on your installation.
 
 

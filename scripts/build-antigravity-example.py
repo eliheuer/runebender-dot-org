@@ -1,7 +1,7 @@
-"""Build the Core spacing demo from a RuneBender checkout after `make antigravity`.
+"""Build the Core spacing demo from a RuneBender checkout.
 
 Run: python3 scripts/build-antigravity-example.py /path/to/runebender
-Requires fontTools and the HarfBuzz hb-shape executable.
+Requires fontTools and both runebender and hb-shape on PATH.
 """
 
 import json
@@ -62,7 +62,7 @@ def render_font(binary, family, ttf, expected_advances):
 
 
 def generate(checkout):
-    binary = checkout / "output/antigravity/runebender"
+    binary = "runebender"
     ASSETS.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as temp:
         work = Path(temp)
