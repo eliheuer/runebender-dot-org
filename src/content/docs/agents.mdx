@@ -44,9 +44,8 @@ Use visual inspection for design judgments and report when the client cannot rec
 
 <DocSection title="Connect to an Open Editor">
 
-The repository root `.mcp.json` declares the client-neutral `runebender mcp --live` command.
-The same command can be registered in a client's own settings.
-The repository's `.codex/config.toml` mirrors it for Codex in a trusted checkout.
+Register the installed binary with `runebender mcp --install`.
+To register it in Codex alone, run `runebender mcp --install codex`.
 See [MCP](/docs/mcp.html) for setup, session selection, and a read-only first request.
 
 A live connection reads the unsaved canonical document through the native editor.

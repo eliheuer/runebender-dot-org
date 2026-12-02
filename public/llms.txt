@@ -32,7 +32,7 @@ Do not infer a font's design rules from this website.
 
 ## Live work
 
-The repository root `.mcp.json` registers `runebender mcp --live`; clients can also register that stdio command themselves.
+Register the installed binary with `runebender mcp --install`, or configure `runebender mcp --live` as a local stdio server in other clients.
 List `editor_sessions`, connect to the font the user named, and confirm the source and document epoch before reading or editing.
 Receipt-backed `agent_apply` uses explicit authorization, identities, revisions, and an operation key; `agent_receipt` reconciles an uncertain response.
 Saving remains a separate action.

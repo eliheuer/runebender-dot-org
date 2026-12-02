@@ -1291,9 +1291,8 @@ Use visual inspection for design judgments and report when the client cannot rec
 
 ### Connect to an Open Editor
 
-The repository root .mcp.json declares the client-neutral runebender mcp --live command.
-The same command can be registered in a client's own settings.
-The repository's .codex/config.toml mirrors it for Codex in a trusted checkout.
+Register the installed binary with runebender mcp --install.
+To register it in Codex alone, run runebender mcp --install codex.
 See [MCP](/docs/mcp.html) for setup, session selection, and a read-only first request.
 
 A live connection reads the unsaved canonical document through the native editor.
@@ -1405,24 +1404,11 @@ Then register it once:
 runebender mcp --install
 ```
 
-The current source build registers the binary by absolute path in Claude Code, Codex, Claude Desktop, Cursor and Google Antigravity.
-Name clients to limit it, as in --install codex,cursor, and add --dry-run to see the files first.
+The installer registers the binary by absolute path in Claude Code, Codex, Claude Desktop, Cursor and Google Antigravity.
+To register only with Codex, run runebender mcp --install codex.
+Add --dry-run to see which settings files the command would update.
 For the Antigravity App or CLI, follow the [Gemini setup and spacing demo](/docs/antigravity.html).
-Clients that read a project .mcp.json can use this entry instead:
-
-```json
-{
-  "mcpServers": {
-    "runebender": {
-      "command": "runebender",
-      "args": ["mcp", "--live"]
-    }
-  }
-}
-```
-
-The Runebender source repository includes that command in .mcp.json and a matching .codex/config.toml adapter.
-Clients that do not read those files can register the same command in their own settings.
+For other clients, add a local stdio server with the absolute path to the installed binary and the arguments mcp --live.
 The client owns model authentication, provider selection, and tool approval preferences.
 A hosted model may receive font data returned to the client.
 
