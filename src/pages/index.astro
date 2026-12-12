@@ -89,7 +89,10 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
         </div>
         <figcaption>
           <button aria-label="Previous screenshot">←</button>
-          <span id="caption">01/05　Drawing outlines</span>
+          <div class="slide-caption">
+            <span id="slide-count">01/05</span>
+            <span id="slide-label">Drawing outlines</span>
+          </div>
           <button id="pause" aria-label="Pause slideshow">Pause</button>
           <button aria-label="Next screenshot">→</button>
         </figcaption>
@@ -127,7 +130,15 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
   .frame { position: absolute; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
   .is-shown { opacity: 1; }
   figcaption { display: flex; align-items: stretch; border-top: var(--cell-divider); }
-  figcaption span { flex: 1; align-self: center; padding: 6px 1vw; }
+  .slide-caption {
+    --caption-spacing: 1vw;
+    display: flex;
+    flex: 1;
+    align-self: center;
+    gap: var(--caption-spacing);
+    padding: 6px var(--caption-spacing);
+  }
+  #slide-count { white-space: nowrap; }
   button { border: 0; background: none; color: inherit; font: inherit; padding: 8px 14px; cursor: pointer; min-width: 44px; min-height: 44px; border-left: var(--cell-divider); }
   button:first-child, button:last-child { font-family: var(--mono); }
   button:first-child { border-left: 0; border-right: var(--cell-divider); }
@@ -149,7 +160,8 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
   const frames = document.querySelectorAll(".frame");
   const labels = ["Drawing outlines", "Node workflows", "Glyph grid", "Arabic calligraphy", "Editing contours"];
   const [previous, pause, next] = document.querySelectorAll<HTMLButtonElement>(".gallery button");
-  const caption = document.querySelector("#caption")!;
+  const count = document.querySelector("#slide-count")!;
+  const label = document.querySelector("#slide-label")!;
   let index = 0;
   let timer: number | undefined;
   function show(delta: number) {
@@ -158,7 +170,8 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
       frame.classList.toggle("is-shown", i === index);
       frame.setAttribute("aria-hidden", String(i !== index));
     });
-    caption.textContent = "0" + (index + 1) + "/05　" + labels[index];
+    count.textContent = `${String(index + 1).padStart(2, "0")}/${String(frames.length).padStart(2, "0")}`;
+    label.textContent = labels[index];
   }
   function play(active: boolean) {
     clearInterval(timer);
