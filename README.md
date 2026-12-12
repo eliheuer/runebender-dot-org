@@ -62,7 +62,7 @@ After publishing, run `pnpm run check-published-site` to verify the live routes.
 
 Launch Application at `/wasm-editor/` embeds the actual Xilem/Masonry interface,
 compiled to WebAssembly from runebender.
-The opening demo includes the editable Virtua Grotesk designspace, Regular and Bold UFOs, and their OpenType features.
+The opening demo includes the editable Virtua Grotesk designspace with eight UFO masters across Weight and Optical Size.
 The editor opens UFO and designspace folders and downloads editable sources as a ZIP.
 With directory write permission, Save updates the connected folder.
 Interrupted editing sessions can be recovered from a local browser checkpoint.
@@ -71,14 +71,14 @@ Local AI runs in the desktop editor.
 Update the checked-in release artifacts in `public/app/` with:
 
 ```sh
-scripts/build-xilem-editor.sh /path/to/runebender
+scripts/build-xilem-editor.sh /path/to/runebender /path/to/virtua-grotesk
 pnpm run build
 ```
 
 The application repository's `web/README.md` covers prerequisites and browser
 interaction checks. `public/app/build-info.json` records the source commit and
-WASM checksum. Builds use a committed source snapshot, so concurrent desktop
-edits are excluded. Loader, bindings, and WASM requests share a release identifier
+WASM checksum. Builds use committed Runebender and Virtua Grotesk snapshots, so concurrent
+working-tree edits are excluded. Loader, bindings, and WASM requests share a release identifier
 to prevent incompatible cached files from being mixed. Historical bundles under
 `public/cloud/` remain opaque artifacts;
 they are not the Launch Application entry point. Homepage screenshots are independent.

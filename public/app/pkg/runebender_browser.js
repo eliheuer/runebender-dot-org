@@ -3012,7 +3012,7 @@ async function __wbg_init(module_or_path) {
     }
 
     if (module_or_path === undefined) {
-        module_or_path = new URL('runebender_browser_bg.wasm?v=39a1d9005a5b4419', import.meta.url);
+        module_or_path = new URL('runebender_browser_bg.wasm?v=b0a38d9eb5b59ab7', import.meta.url);
     }
     const imports = __wbg_get_imports();
 
@@ -3029,7 +3029,7 @@ export { initSync, __wbg_init as default };
 
 export { fontRecovery } from "./recovery.js?v=4e0490b1972eefc1";
 
-export const exportWorkerUrl = new URL("./export-worker.js?v=2ff1ea2df51332d2", import.meta.url);
+export const exportWorkerUrl = new URL("./export-worker.js?v=2308bc0fa96ed052", import.meta.url);
 export const bindingsUrl = import.meta.url;
 
 export { accessibilityBridge } from "./accessibility.js?v=8698fd1c8a0fddb4";

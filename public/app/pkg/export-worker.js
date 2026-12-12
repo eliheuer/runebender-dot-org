@@ -69,4 +69,4 @@ self.onmessage = async ({ data: { id, operation, bindingsUrl, snapshot } }) => {
   }
 };
 
-const fontspectorVersion = "9956d690210d2e00";
+const fontspectorVersion = "e0db0188e872720a";

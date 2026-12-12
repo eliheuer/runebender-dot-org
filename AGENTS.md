@@ -41,7 +41,7 @@ Keep the homepage compact: download actions, a short pinned install command, and
 Keep the existing screenshot files and rotation.
 `/wasm-editor/` embeds the real Xilem WebAssembly editor from `public/app/`.
 Its source and interaction test live in the runebender repository's `web/` directory.
-Use `scripts/build-xilem-editor.sh /path/to/runebender` to update these
+Use `scripts/build-xilem-editor.sh /path/to/runebender /path/to/virtua-grotesk` to update these
 release artifacts. Verify actual browser interactions before publishing.
 Browser sources can be saved to a folder or an editable ZIP, and local checkpoints support session recovery.
 Desktop work remains the priority.
