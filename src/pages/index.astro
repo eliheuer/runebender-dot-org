@@ -9,28 +9,28 @@ const sourceInstall = "cargo install --locked --git https://github.com/fontgarde
 
 <BaseLayout
   title="Runebender"
-  description="Runebender is a cross-platform font editor written in Rust. Draw type, work with AI agents and build your own editing tools."
+  description="Runebender is a cross-platform font editor written in Rust. It supports UFO and Designspace sources, scripting and local AI workflows."
 >
   <main id="top">
     <section class="hero" aria-label="Runebender font editor">
       <div class="hero-copy">
-        <h1>A font editor you can make your own.</h1>
+        <h1>A font editor for UFO and Designspace sources</h1>
         <div class="lede">
           <p>
-            Draw type by hand or work with an <a href="/docs/agents.html">AI agent</a> in the same font.
-            Ask it to suggest spacing changes, then compare proofs before you accept an edit.
-            You can also <a href="/docs/local-ai-setup.html">run a model locally</a>.
+            Runebender is a cross-platform, free and open-source font editor built on the
+            <a href="https://linebender.org">Linebender</a> ecosystem of
+            <a href="https://www.rust-lang.org">Rust</a> crates.
           </p>
           <p>
-            Runebender is written in Rust with <a href="https://linebender.org">Linebender</a>.
-            Add a <a href="/docs/scripting.html">script</a> for a task you repeat, or build your own editor on the <a href="/docs/architecture.html">font engine</a>.
+            In the tradition of font editors like RoboFont, Runebender is designed to be a starting point for building your own custom tools and workflows.
           </p>
           <p>
-            Edit UFO and Designspace sources on macOS, Linux or in the browser.
-            See <a href="/docs/opening.html">supported formats</a> for Glyphs, Fontra, TTF and OTF imports.
+            Runebender uses UFO and Designspace sources.
+            It also opens Glyphs and Fontra sources with basic alpha support, and imports compiled TTF and OTF fonts.
+            See <a href="/docs/opening.html">supported formats and limitations</a> for details.
           </p>
           <p>
-            Free and open source under your choice of two permissive licenses, MIT or Apache 2.0.
+            Runebender is designed for working with local AI, with tools and workflows built around models running on your own computer.
           </p>
         </div>
         <div class="hero-actions" aria-label="Get Runebender">
