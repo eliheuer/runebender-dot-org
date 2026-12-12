@@ -15,6 +15,7 @@
 }
 
 :root {
+  --cell-divider: 3px solid var(--g-25);
   --mono: "Hasubi Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   color-scheme: light;
   /* Two sizes shared by the homepage and manual, including code. */
@@ -200,7 +201,7 @@ code {
 .site-header {
   align-items: stretch;
   background: color-mix(in oklab, var(--g-73) 94%, transparent);
-  border-bottom: 2px solid var(--g-25);
+  border-bottom: var(--cell-divider);
   display: flex;
   position: sticky;
   top: 0;
@@ -220,11 +221,11 @@ code {
 }
 
 .brand {
-  border-right: 2px solid var(--g-25);
+  border-right: var(--cell-divider);
 }
 
 .site-header nav a {
-  border-left: 2px solid var(--g-25);
+  border-left: var(--cell-divider);
 }
 
 .brand {
@@ -969,7 +970,7 @@ th {
 
 
 .footer-note {
-  border-top: 2px solid var(--g-25);
+  border-top: var(--cell-divider);
   color: var(--g-25);
   display: flex;
   gap: 16px;

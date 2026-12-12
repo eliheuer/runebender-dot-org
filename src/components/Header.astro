@@ -49,7 +49,7 @@ const isCurrent = (href: string) => {
   }
   .brand { padding: 0; }
   .brand img { flex: none; height: var(--icon-cell); width: var(--icon-cell); padding: 5px; object-fit: contain; background: var(--cell-dark); }
-  .brand span { align-self: stretch; display: flex; align-items: center; border-left: 2px solid var(--g-25); padding-inline: 16px; }
+  .brand span { align-self: stretch; display: flex; align-items: center; border-left: var(--cell-divider); padding-inline: 16px; }
   @media (max-width: 990px) {
     .site-header .brand { padding: 0; }
     .site-header { --icon-cell: calc(1em + 24px); }
@@ -57,14 +57,14 @@ const isCurrent = (href: string) => {
     .site-header { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .site-header nav { display: contents; }
     .brand, .site-header nav a { border: 0; padding: 12px 16px; }
-    .brand, .site-header nav a:nth-child(2) { border-right: 2px solid var(--g-25); }
-    .brand, .site-header nav a:first-child { border-bottom: 2px solid var(--g-25); }
+    .brand, .site-header nav a:nth-child(2) { border-right: var(--cell-divider); }
+    .brand, .site-header nav a:first-child { border-bottom: var(--cell-divider); }
   }
   @media (max-width: 480px) {
     .site-header { --icon-cell: 48px; grid-template-columns: 1fr; }
     .site-header .brand, .site-header nav a:nth-child(2) {
       border-right: 0;
-      border-bottom: 2px solid var(--g-25);
+      border-bottom: var(--cell-divider);
     }
     .site-header nav a { padding: 7px 16px; }
   }
