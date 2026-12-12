@@ -1,9 +1,7 @@
 @font-face {
   font-family: "Virtua Grotesk";
   src: url("/fonts/VirtuaGroteskVF.woff2") format("woff2-variations");
-  /* The file carries wght 400-700; the site stays on 400 while the
-     design is in flux. Widen this range when bold joins. */
-  font-weight: 400;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -112,6 +110,8 @@ body {
     -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: var(--text-base);
   font-synthesis: none;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 14;
   line-height: 1.35;
   /* Fill the viewport so the footer rule lands on the bottom edge
      instead of floating above empty paper on short pages. */
@@ -124,8 +124,8 @@ body > main {
   flex: 1 0 auto;
 }
 
-/* Virtua Grotesk ships one weight; nothing on the site fakes a
-   second one. */
+h1, h2 { font-variation-settings: "opsz" 144; }
+
 strong,
 b,
 th {

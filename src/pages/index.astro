@@ -12,37 +12,24 @@ const sourceInstall = "cargo install --locked --git https://github.com/fontgarde
   description="Runebender is a free, open-source font editor built on the Linebender ecosystem of Rust crates."
 >
   <main id="top">
+    <h1><span>Runebender</span></h1>
     <section class="hero" aria-label="Runebender font editor">
       <div class="hero-copy">
-        <div class="lede">
-          <p>
-            Runebender is a cross-platform, free and open-source font editor built on the
-            <a href="https://linebender.org">Linebender</a> ecosystem of
-            <a href="https://www.rust-lang.org">Rust</a> crates.
-          </p>
-          <p>
-            In the tradition of font editors like RoboFont, Runebender is designed to be a starting point for building your own custom tools and workflows.
-          </p>
-          <p>
-            Runebender uses UFO and Designspace sources.
-            It also opens Glyphs and Fontra sources with basic alpha support, and imports compiled TTF and OTF fonts.
-            See <a href="/docs/opening.html">supported formats and limitations</a> for details.
-          </p>
-          <p>
-            Runebender is designed for working with local AI, with tools and workflows built around models running on your own computer.
-          </p>
-        </div>
+        <h2>An open-source font editor.</h2>
+        <p>Draw outlines, space letters and build variable fonts from UFO and Designspace sources.</p>
+        <p>Extend your workflow with <a href="/docs/scripting.html">scripts</a> and <a href="/docs/local-ai-setup.html">local AI</a>.</p>
         <div class="hero-actions" aria-label="Get Runebender">
           <a class="button" href={release.available && macRelease ? macRelease.url : "/download.html"}>Download macOS DMG</a>
           <a class="button" href="/wasm-editor/">Try in Browser</a>
         </div>
       </div>
 
-      <figure class="screenshot-block screenshot-cycle" data-cycle>
+      <figure class="gallery">
+        <div class="slides">
         <img
           class="frame is-shown"
           src="/images/runebender-xilem-outline.png"
-          alt="Runebender editing an outlined letter R with curvature combs and continuity markers"
+          alt="Runebender editing an outline with curvature combs and continuity markers"
           width="2624"
           height="1824"
           loading="eager"
@@ -84,73 +71,102 @@ const sourceInstall = "cargo install --locked --git https://github.com/fontgarde
           loading="lazy"
           decoding="async"
         />
+        </div>
+        <figcaption>
+          <button aria-label="Previous screenshot">←</button>
+          <span id="caption">01 / 05　Drawing outlines</span>
+          <button id="pause" aria-label="Pause slideshow">Pause</button>
+          <button aria-label="Next screenshot">→</button>
+        </figcaption>
       </figure>
     </section>
 
-    <section class="section install-section" id="install" aria-labelledby="install-title">
-      <div>
-        <h2 class="section-kicker" id="install-title">Installation</h2>
-      </div>
-      <div class="install-steps">
-        <p><a href="/download.html">macOS downloads and installation</a></p>
-        <pre><code>{sourceInstall}</code></pre>
-      </div>
-    </section>
-
-    <section class="section resource-section" id="source" aria-labelledby="source-title">
-      <div>
-        <h2 class="section-kicker" id="source-title">Source Code</h2>
-      </div>
-      <div class="source-url">
-        <a href="https://github.com/fontgarden/runebender">https://github.com/fontgarden/runebender</a>
-      </div>
-    </section>
-
+    <div class="row" id="install">
+      <a href="/download.html">Installation</a>
+      <code>{sourceInstall}</code>
+    </div>
+    <div class="row">
+      <a href="/docs">Documentation</a>
+      <a href="/docs/tutorial-first-glyph.html">Draw your first glyph →</a>
+    </div>
+    <div class="row" id="source">
+      <span>Source Code</span>
+      <a href="https://github.com/fontgarden/runebender">https://github.com/fontgarden/runebender</a>
+    </div>
   </main>
 </BaseLayout>
 
 <style>
-  #top { display: grid; grid-template-rows: minmax(240px, 1fr) auto auto; min-height: 0; }
-  .hero { grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr); gap: 0; padding: 0; min-height: 0; }
-  .hero-copy { min-height: 0; padding: 24px; justify-content: flex-start; gap: 20px; }
-  .lede p { margin-bottom: 0; }
-  .hero-actions { gap: 8px; }
-  .button { padding: 10px 18px; }
-  .button + .button { border: 2px solid var(--g-25); }
-  .screenshot-cycle { position: relative; display: grid; min-height: 0; margin: 0; padding: 0; }
-  .screenshot-cycle :global(.frame) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 16px; border: 0; opacity: 0; transition: opacity .8s ease; }
-  .screenshot-cycle :global(.frame.is-shown) { opacity: 1; }
-  .section { display: grid; grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr); align-items: start; gap: 0; padding: 16px 24px; }
-  .section-kicker { margin: 0; }
-  :global(.footer-note) { padding-inline: 24px; }
-  pre { margin: 0; padding: 12px 16px; font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .install-steps pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .source-url { min-width: 0; }
-  .source-url a { overflow-wrap: anywhere; }
-  @media (prefers-reduced-motion: reduce) { .screenshot-cycle :global(.frame) { transition: none; } }
-  @media (max-width: 800px), (max-height: 580px) {
-    #top { display: block; }
-    .hero { display: grid; grid-template-columns: 1fr; overflow: visible; }
-    .hero-copy { max-width: none; width: auto; padding: 20px; }
-    .hero-actions, .button { width: auto; }
-    .screenshot-cycle { width: 100%; aspect-ratio: 16 / 10; border-left: 0; border-top: 2px solid var(--g-25); }
-    .section { grid-template-columns: 1fr; gap: 8px; padding: 16px 20px; }
-    :global(.footer-note) { padding-inline: 20px; }
-    pre { font-size: 14px; }
+  #top { display: flex; flex-direction: column; --line: 2px solid var(--g-25); --pad: clamp(16px, 2vw, 40px); color: #131313; }
+  h1 { margin: 0; padding: 1.3vw 2vw; font-size: 14.3vw; font-weight: 850; line-height: .9; border-bottom: var(--line); }
+  h1 span { display: block; width: max-content; white-space: nowrap; }
+  .hero, .row { display: grid; grid-template-columns: 35% 1fr; padding: 0; gap: 0; }
+  .hero { flex: 1 0 auto; }
+  .hero-copy { padding: var(--pad); gap: 1em; font-size: clamp(18px, 1.65vw, 32px); }
+  h2 { font-size: 3.6vw; font-weight: 760; line-height: 1; text-wrap: balance; }
+  h2, p, figure { margin: 0; }
+  .hero-actions { display: grid; gap: 10px; margin-top: auto; }
+  .button { justify-content: start; padding: .52em .7em; font-weight: 720; font-size: 1.08em; border: var(--line); }
+  .button:first-child { background: #ff540d; border-color: transparent; }
+  .button:hover { background: #171717; color: white; }
+  .gallery { display: grid; grid-template-rows: 1fr auto; min-width: 0; border-left: var(--line); }
+  .slides { position: relative; min-height: 36vw; }
+  .frame { position: absolute; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+  .is-shown { opacity: 1; }
+  figcaption { display: flex; align-items: stretch; border-top: var(--line); font-size: clamp(14px, 1.25vw, 24px); }
+  figcaption span { flex: 1; align-self: center; padding: 6px 1vw; }
+  button { border: 0; background: none; color: inherit; font: inherit; padding: 8px 14px; cursor: pointer; min-width: 44px; min-height: 44px; border-left: var(--line); }
+  button:first-child { border-left: 0; border-right: var(--line); }
+  button:hover { background: #ff540d; }
+  .row + .row { border-top: var(--line); }
+  .row > * { padding: 12px var(--pad); display: flex; align-items: center; min-width: 0; overflow-wrap: anywhere; }
+  .row > :first-child { font-weight: 720; font-size: 1.18em; }
+  .row > :last-child { border-left: var(--line); }
+  .row code { border-block: 0; border-right: 0; background: none; font-size: clamp(14px, 1.1vw, 22px); white-space: normal; }
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; }
+    h2 { font-size: clamp(32px, 7vw, 48px); text-wrap: initial; }
+    .gallery { border-left: 0; border-top: var(--line); }
+    .slides { min-height: 69vw; }
+    .row { grid-template-columns: 42% 1fr; font-size: 14px; }
+    .row > * { padding: 12px 8px; }
+    .row > :first-child { font-size: 1em; }
+    button { padding-inline: 7px; }
   }
 </style>
 
 <script>
-  // Cycle the frames. With reduced motion on, the first frame stays.
-  const figure = document.querySelector("[data-cycle]");
-  const frames = figure ? Array.from(figure.querySelectorAll(".frame")) : [];
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (frames.length > 1 && !still) {
-    let shown = 0;
-    setInterval(() => {
-      frames[shown].classList.remove("is-shown");
-      shown = (shown + 1) % frames.length;
-      frames[shown].classList.add("is-shown");
-    }, 6000);
+  const title = document.querySelector("h1 span") as HTMLElement;
+  const fit = () => {
+    title.style.fontSize = "100px";
+    title.style.fontSize = 96 * document.documentElement.clientWidth / title.getBoundingClientRect().width + "px";
+  };
+  document.fonts.ready.then(fit);
+  window.addEventListener("resize", fit);
+
+  const frames = document.querySelectorAll(".frame");
+  const labels = ["Drawing outlines", "Node workflows", "Glyph grid", "Arabic calligraphy", "Editing contours"];
+  const [previous, pause, next] = document.querySelectorAll<HTMLButtonElement>(".gallery button");
+  const caption = document.querySelector("#caption")!;
+  let index = 0;
+  let timer: number | undefined;
+  function show(delta: number) {
+    index = (index + delta + frames.length) % frames.length;
+    frames.forEach((frame, i) => {
+      frame.classList.toggle("is-shown", i === index);
+      frame.setAttribute("aria-hidden", String(i !== index));
+    });
+    caption.textContent = "0" + (index + 1) + " / 05　" + labels[index];
   }
+  function play(active: boolean) {
+    clearInterval(timer);
+    timer = active ? window.setInterval(() => show(1), 6000) : undefined;
+    pause.textContent = active ? "Pause" : "Play";
+    pause.setAttribute("aria-label", pause.textContent + " slideshow");
+  }
+  show(0);
+  play(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+  pause.onclick = () => play(!timer);
+  previous.onclick = () => { play(false); show(-1); };
+  next.onclick = () => { play(false); show(1); };
 </script>
