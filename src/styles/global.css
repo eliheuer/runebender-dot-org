@@ -18,9 +18,10 @@
   --cell-divider: 3px solid var(--g-25);
   --mono: "Hasubi Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   color-scheme: light;
-  /* Two sizes shared by the homepage and manual, including code. */
+  /* Shared responsive type scale. */
   --text-base: clamp(1rem, 1.6vw, 1.5rem);
   --text-title: clamp(2rem, 3.2vw, 3rem);
+  --text-action: calc(var(--text-title) * .6);
   /* Headlines track tighter than text, and tracking scales with size:
      the display title needs more negative than a body-size heading,
      because em-relative tracking already gives the big one more pixels
@@ -59,8 +60,7 @@
 
 * {
   box-sizing: border-box;
-  /* One size for the whole site. Headings, table cells, and form
-     controls all inherit it instead of carrying UA sizes. */
+  /* Inherit the site scale instead of browser defaults. */
   font-size: inherit;
   scrollbar-color: var(--g-57) transparent;
   scrollbar-width: thin;
@@ -358,6 +358,12 @@ h3 {
   flex-wrap: wrap;
   gap: 0;
   margin-top: 0;
+}
+
+.site-header,
+.button {
+  font-size: var(--text-action);
+  font-variation-settings: "opsz" 144;
 }
 
 .button {
