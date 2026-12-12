@@ -32,7 +32,8 @@
      All text is --g-25. There is no second, lighter text colour:
      hierarchy comes from the rules and the fills, not from greying
      words out. */
-  --cell-dark: oklch(32% 0 0);
+  --cell-dark: oklch(39% 0 0);
+  --page-inset: clamp(16px, 2vw, 40px);
   --accent-orange: oklch(72% 0.15 43);
   --tone-h: 95;
   --tone-c: 0;
@@ -963,7 +964,7 @@ th {
   display: flex;
   gap: 16px;
   justify-content: space-between;
-  padding: 14px 16px;
+  padding: 14px var(--page-inset);
 }
 
 .footer-note a {
