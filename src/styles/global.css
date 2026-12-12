@@ -8,17 +8,9 @@
 
 :root {
   color-scheme: light;
-  /* The whole site uses one size; add another only when a real
-     need appears. */
-  --text-base: 20px;
-  /* The one exception to the single size: monospace reads large
-     next to the sans at the same point size. */
-  --text-mono: 18px;
-  /* Inline code sits inside a 27px line box and carries a 2px border,
-     so it runs smaller than block code to leave the lines room. */
-  --text-code: 14px;
-  /* Page titles, the only display size on the site. */
-  --text-title: 64px;
+  /* Two sizes shared by the homepage and manual, including code. */
+  --text-base: clamp(1rem, 1.6vw, 1.5rem);
+  --text-title: clamp(2rem, 3.2vw, 3rem);
   /* Headlines track tighter than text, and tracking scales with size:
      the display title needs more negative than a body-size heading,
      because em-relative tracking already gives the big one more pixels
@@ -126,7 +118,7 @@ body > main {
   flex: 1 0 auto;
 }
 
-h1, h2 { font-variation-settings: "opsz" 144; }
+h1 { font-variation-settings: "opsz" 144; }
 
 strong,
 b,
@@ -161,13 +153,9 @@ code {
   color: var(--g-16);
   display: inline-block;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: var(--text-code);
-  /* The box must fit the line box it sits in, or consecutive lines
-     collide. At 20px/1.35 the line is 27px; this box is 14*1.2 + 2
-     padding + 4 border = 22.8px, leaving 4.2px. Changing --text-code,
-     the padding or the border means redoing this sum. */
-  line-height: 1.2;
-  padding: 1px 6px;
+  line-height: 1.15;
+  padding: 0 4px;
+  max-width: 100%;
   overflow-wrap: anywhere;
 }
 
@@ -177,7 +165,7 @@ code {
   color: var(--g-87) !important;
   border: 2px solid var(--g-25);
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: var(--text-mono);
+  font-size: var(--text-base);
   line-height: 1.5;
   padding: 14px;
   white-space: pre-wrap;
@@ -753,7 +741,7 @@ h3 {
   border-color: var(--g-25);
   color: var(--g-87);
   display: block;
-  font-size: var(--text-mono);
+  font-size: var(--text-base);
   overflow-wrap: anywhere;
   padding: 14px;
   white-space: pre-wrap;
@@ -1254,7 +1242,7 @@ th {
 }
 
 .install-steps pre {
-  font-size: var(--text-mono);
+  font-size: var(--text-base);
   /* Commands read as terminal output: light on dark. */
   background: var(--g-25);
   border: 2px solid var(--g-25);
