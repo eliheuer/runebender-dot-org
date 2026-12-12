@@ -2,102 +2,101 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import release from "../data/release.json";
 
-const artifacts = release.artifacts as Array<{
-  platform: string;
-  architecture: string;
-  url: string;
-  sha256: string;
-  minimum_os: string;
-}>;
+const macBuilds = release.available
+  ? release.artifacts.filter((artifact) => artifact.platform === "macos")
+  : [];
 ---
 
-<BaseLayout title="Download Runebender" description="Download the native Runebender font editor for macOS.">
+<BaseLayout title="Download Runebender" description="Download Runebender for macOS, try it in your browser, or build from source.">
   <main class="downloads">
-    <header class="download-heading">
-      <h1>Download Runebender</h1>
-      <p>Alpha software. Work on copies of important fonts.</p>
-    </header>
-    <div class="download-columns">
-      <div class="download-column">
-        <section aria-labelledby="mac-title">
-          <h2 id="mac-title">macOS</h2>
-          {release.available && artifacts.some((artifact) => artifact.platform === "macos") ? (
-            <>
-              <p>Version {release.version} · Signed and Apple-notarized</p>
-              {artifacts.filter((artifact) => artifact.platform === "macos").map((artifact) => (
-                <div class="artifact">
-                  <p>{artifact.architecture === "arm64" ? "Apple Silicon (M-series)" : "Intel"} · macOS {artifact.minimum_os} or later</p>
-                  <a class="button" href={artifact.url}>Download macOS DMG</a>
-                  <p class="checksum">SHA-256: {artifact.sha256}</p>
-                </div>
-              ))}
-            </>
-          ) : (
-            <p>A downloadable build is not available yet.</p>
-          )}
-        </section>
-        <section aria-labelledby="install-title">
-          <h2 id="install-title">Install</h2>
-          <ol>
-            <li>Open the DMG and drag Runebender into Applications.</li>
-            <li>Eject the DMG, then open Runebender from Applications.</li>
-            <li>Choose File → Open to open your font.</li>
-          </ol>
-        </section>
-        <section aria-labelledby="notes-title">
-          <h2 id="notes-title">Release history</h2>
-          <ul class="link-list">
-            <li><a href={release.notes_url}>Release notes for {release.version}</a></li>
-            <li><a href="https://github.com/fontgarden/runebender/blob/main/docs/CHANGELOG.md">Changelog</a></li>
-            <li><a href="https://github.com/fontgarden/runebender/releases">All releases on GitHub</a></li>
-          </ul>
-        </section>
-      </div>
-      <div class="download-column">
-        <section aria-labelledby="updates-title">
-          <h2 id="updates-title">Updates</h2>
-          <p>The Mac app checks at launch, or choose Runebender → Check for Updates….</p>
-          <p>You can also install a newer DMG manually.</p>
-        </section>
-        <section aria-labelledby="other-title">
-          <h2 id="other-title">Other ways to use Runebender</h2>
-          <p><a href="/docs/install.html">Build from source on Linux or macOS</a>, or <a href="/wasm-editor/">try the browser editor</a>.</p>
-          <p>The <a href="/docs/antigravity.html">Google Antigravity setup and spacing demo</a> uses a native build from source.</p>
-          <p>Cargo and Homebrew registry packages are not available yet.</p>
-          <p>For local AI, install models and tools separately. See <a href="/docs/local-ai-setup.html">local AI setup</a>.</p>
-        </section>
-        <section aria-labelledby="testing-title">
-          <h2 id="testing-title">First-alpha testing</h2>
-          <p>Installed and launched on Apple Silicon with macOS 26.6.2. Older macOS versions have not been tested.</p>
-          <p>Full editing/save/reopen checks and automatic update installation are still outstanding.</p>
-          <p>Keep backups and use version control for your font sources.</p>
-        </section>
+    <div class="overview">
+      <header>
+        <h1>Download Runebender</h1>
+        <p>Runebender is in alpha. Work on copies of your fonts.</p>
+        <div class="actions">
+          {macBuilds.map((build) => (
+            <a class="button" href={build.url}>
+              Download for macOS{macBuilds.length > 1 && (build.architecture === "arm64" ? " (Apple Silicon)" : " (Intel)")}
+            </a>
+          ))}
+          <a class="button" href="/wasm-editor/">Try in Browser</a>
+        </div>
+      </header>
+      <section>
+        <h2>Install on macOS</h2>
+        {macBuilds.length ? (
+          <>
+            {macBuilds.map((build) => (
+              <p>{build.architecture === "arm64" ? "Apple Silicon" : "Intel"} · macOS {build.minimum_os} or later · {(build.size / 1e6).toFixed(1)} MB</p>
+            ))}
+            <ol>
+              <li>Open the downloaded DMG.</li>
+              <li>Drag Runebender into Applications.</li>
+              <li>Eject the DMG and open Runebender from Applications.</li>
+            </ol>
+          </>
+        ) : <p>The macOS download is currently unavailable. Try the browser editor or build from source.</p>}
+      </section>
+    </div>
+    <div class="row">
+      <h2>Linux and macOS</h2>
+      <a href="/docs/install.html">Build from source</a>
+    </div>
+    <div class="row">
+      <h2>Local AI</h2>
+      <a href="/docs/local-ai-setup.html">Set up local models and tools</a>
+    </div>
+    <div class="row">
+      <h2>Release history</h2>
+      <div class="links">
+        <a href={release.notes_url}>Release notes for {release.version}</a>
+        <a href="https://github.com/fontgarden/runebender/releases">All releases</a>
       </div>
     </div>
+    {macBuilds.length > 0 && (
+      <div class="row">
+        <h2>macOS download</h2>
+        <details>
+          <summary>Verification and testing details</summary>
+          <p>The app is signed and Apple-notarized. It checks for updates at launch.</p>
+          <p>We tested launch on Apple Silicon with macOS 26.6.2. Older versions, save and reopen workflows, and automatic updates still need testing.</p>
+          {macBuilds.map((build) => (
+            <p>SHA-256 ({build.architecture})<code>{build.sha256}</code></p>
+          ))}
+        </details>
+      </div>
+    )}
   </main>
 </BaseLayout>
 
 <style>
-  .downloads { --page-inset: 24px; --space: 16px; }
-  .download-heading { padding: var(--page-inset); border-bottom: 2px solid var(--g-25); }
-  h1, h2, p, ol, ul { margin: 0; }
-  h1, h2 { font-weight: 400; }
-  .download-heading p { margin-top: var(--space); }
-  .download-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .download-column { min-width: 0; padding: var(--page-inset); }
-  .download-column + .download-column { border-left: 2px solid var(--g-25); }
-  section, .artifact { display: grid; gap: var(--space); }
-  section + section { margin-top: calc(var(--space) * 2); padding-top: calc(var(--space) * 2); border-top: 2px solid var(--g-25); }
-  .button { justify-self: start; padding: 10px 18px; }
-  ol { padding-left: 1.5em; }
-  li + li { margin-top: calc(var(--space) / 2); }
-  .link-list { list-style: none; padding: 0; }
-  .checksum { overflow-wrap: anywhere; }
-  :global(.footer-note) { padding-inline: 24px; }
+  .downloads { flex: none; }
+  .overview, .row { display: grid; grid-template-columns: 42% minmax(0, 1fr); }
+  .overview > *, .row > * { min-width: 0; padding: var(--page-inset); }
+  .overview > :last-child, .row > :last-child { border-left: var(--cell-divider); }
+  header, section { display: flex; flex-direction: column; gap: 1em; }
+  h1, h2, p, ol { margin: 0; }
+  h1, section h2 {
+    font-size: var(--text-title);
+    font-variation-settings: "opsz" 144;
+    line-height: 1.14;
+  }
+  ol { padding-left: 1.3em; }
+  li + li { margin-top: .4em; }
+  .actions, .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .actions .button { flex: 1 0 max-content; min-width: 0; max-width: 100%; padding: .52em .25em; }
+  .links { gap: .5em 1.5em; }
+  .row { border-top: var(--cell-divider); background: var(--g-73); }
+  .row > * { padding-block: 12px; }
+  .row h2 { font-size: inherit; }
+  .row details { padding: 0; }
+  summary { cursor: pointer; padding: 12px var(--page-inset); }
+  summary:hover { background: var(--accent-orange); }
+  details p { padding: .5em var(--page-inset); }
+  code { display: block; margin-top: .5em; padding: .5em; background: var(--cell-dark); color: var(--g-87); }
   @media (max-width: 800px) {
-    .downloads { --page-inset: 20px; }
-    .download-columns { grid-template-columns: 1fr; }
-    .download-column + .download-column { border-left: 0; border-top: 2px solid var(--g-25); }
-    :global(.footer-note) { padding-inline: 20px; }
+    .overview { grid-template-columns: 1fr; }
+    .overview > :last-child { border-left: 0; border-top: var(--cell-divider); }
+    .row h2 { padding-right: 6px; }
   }
 </style>
