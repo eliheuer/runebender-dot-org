@@ -14,7 +14,7 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
   <main id="top">
     <section class="hero" aria-label="Runebender font editor">
       <div class="hero-copy">
-        <h1>A font editor designed for customization and AI workflows</h1>
+        <h1>An Open-Source, Next-Generation Font Editor Designed for Customization and AI Workflows</h1>
         <div class="lede">
           <p>
             Runebender is a cross-platform, free and open-source font editor built on the
@@ -34,7 +34,7 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
           </p>
         </div>
         <div class="hero-actions" aria-label="Get Runebender">
-          <a class="button" href={release.available && macRelease ? macRelease.url : "/download.html"}>Download macOS DMG</a>
+          <a class="button" href={release.available && macRelease ? macRelease.url : "/download.html"}>Download for macOS</a>
           <a class="button" href="/wasm-editor/">Try in Browser</a>
         </div>
       </div>
@@ -101,7 +101,8 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
       <code>{sourceInstall}</code>
     </div>
     <div class="row">
-      <a href="/docs">Documentation</a>
+      <span>Documentation</span>
+      <a href="/docs/">https://runebender.org/docs/</a>
     </div>
     <div class="row" id="source">
       <span>Source Code</span>
@@ -119,8 +120,8 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
   .lede p + p { margin-top: .75em; }
   h1 { font-size: var(--text-title); line-height: 1; text-wrap: balance; }
   h1, p, figure { margin: 0; }
-  .hero-actions { display: grid; gap: 10px; margin-top: auto; }
-  .button { justify-content: start; padding: .52em .7em; border: var(--line); }
+  .hero-actions { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; margin-top: auto; }
+  .hero-actions .button { min-width: 0; align-items: center; text-align: center; text-wrap: balance; padding: .52em .25em; border: var(--line); }
   .gallery { display: grid; grid-template-rows: 1fr auto; min-width: 0; border-left: var(--line); }
   .slides { position: relative; min-height: 36vw; }
   .frame { position: absolute; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
@@ -131,7 +132,6 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
   button:first-child { border-left: 0; border-right: var(--line); }
   .row + .row { border-top: var(--line); }
   .row > * { padding: 12px var(--page-inset); display: flex; align-items: center; min-width: 0; overflow-wrap: anywhere; }
-  .row > :only-child { grid-column: 1 / -1; }
   .row > :nth-child(2) { border-left: var(--line); }
   .row code { border-block: 0; border-right: 0; background: var(--cell-dark); color: var(--g-87); white-space: normal; }
   @media (max-width: 800px) {
