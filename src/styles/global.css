@@ -251,7 +251,8 @@ code {
   color: var(--g-25);
 }
 
-a:hover,
+body a:hover,
+main a:not(.button):hover,
 main button:hover,
 .site-header nav a:hover,
 .doc-sidebar nav a:hover,
