@@ -16,8 +16,24 @@ const sourceInstall = "cargo install --locked --git https://github.com/fontgarde
     <section class="hero" aria-label="Runebender font editor">
       <div class="hero-copy">
         <h2>An open-source font editor.</h2>
-        <p>Draw outlines, space letters and build variable fonts from UFO and Designspace sources.</p>
-        <p>Extend your workflow with <a href="/docs/scripting.html">scripts</a> and <a href="/docs/local-ai-setup.html">local AI</a>.</p>
+        <div class="lede">
+          <p>
+            Runebender is a cross-platform, free and open-source font editor built on the
+            <a href="https://linebender.org">Linebender</a> ecosystem of
+            <a href="https://www.rust-lang.org">Rust</a> crates.
+          </p>
+          <p>
+            In the tradition of font editors like RoboFont, Runebender is designed to be a starting point for building your own custom tools and workflows.
+          </p>
+          <p>
+            Runebender uses UFO and Designspace sources.
+            It also opens Glyphs and Fontra sources with basic alpha support, and imports compiled TTF and OTF fonts.
+            See <a href="/docs/opening.html">supported formats and limitations</a> for details.
+          </p>
+          <p>
+            Runebender is designed for working with local AI, with tools and workflows built around models running on your own computer.
+          </p>
+        </div>
         <div class="hero-actions" aria-label="Get Runebender">
           <a class="button" href={release.available && macRelease ? macRelease.url : "/download.html"}>Download macOS DMG</a>
           <a class="button" href="/wasm-editor/">Try in Browser</a>
@@ -97,18 +113,19 @@ const sourceInstall = "cargo install --locked --git https://github.com/fontgarde
 </BaseLayout>
 
 <style>
-  #top { display: flex; flex-direction: column; --line: 2px solid var(--g-25); --pad: clamp(16px, 2vw, 40px); color: #131313; }
-  h1 { margin: 0; padding: 1.3vw 2vw; font-size: 14.3vw; font-weight: 850; line-height: .9; border-bottom: var(--line); }
+  #top { display: flex; flex-direction: column; --line: 2px solid var(--g-25); --pad: clamp(16px, 2vw, 40px); color: var(--g-25); }
+  h1 { margin: 0; padding: 1.3vw 2vw; font-size: 14.3vw; line-height: .9; border-bottom: var(--line); }
   h1 span { display: block; width: max-content; white-space: nowrap; }
   .hero, .row { display: grid; grid-template-columns: 35% 1fr; padding: 0; gap: 0; }
   .hero { flex: 1 0 auto; }
-  .hero-copy { padding: var(--pad); gap: 1em; font-size: clamp(18px, 1.65vw, 32px); }
-  h2 { font-size: 3.6vw; font-weight: 760; line-height: 1; text-wrap: balance; }
+  .hero-copy { padding: var(--pad); gap: 1em; font-size: clamp(16px, 1.28vw, 24px); }
+  .lede p + p { margin-top: .75em; }
+  h2 { font-size: 3.6vw; line-height: 1; text-wrap: balance; }
   h2, p, figure { margin: 0; }
   .hero-actions { display: grid; gap: 10px; margin-top: auto; }
-  .button { justify-content: start; padding: .52em .7em; font-weight: 720; font-size: 1.08em; border: var(--line); }
-  .button:first-child { background: #ff540d; border-color: transparent; }
-  .button:hover { background: #171717; color: white; }
+  .button { justify-content: start; padding: .52em .7em; font-size: 1.2em; border: var(--line); }
+  .button:first-child { background: var(--accent-orange); }
+  .button:hover { background: var(--g-25); color: var(--g-87); }
   .gallery { display: grid; grid-template-rows: 1fr auto; min-width: 0; border-left: var(--line); }
   .slides { position: relative; min-height: 36vw; }
   .frame { position: absolute; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
@@ -117,10 +134,10 @@ const sourceInstall = "cargo install --locked --git https://github.com/fontgarde
   figcaption span { flex: 1; align-self: center; padding: 6px 1vw; }
   button { border: 0; background: none; color: inherit; font: inherit; padding: 8px 14px; cursor: pointer; min-width: 44px; min-height: 44px; border-left: var(--line); }
   button:first-child { border-left: 0; border-right: var(--line); }
-  button:hover { background: #ff540d; }
+  button:hover { background: var(--accent-orange); }
   .row + .row { border-top: var(--line); }
   .row > * { padding: 12px var(--pad); display: flex; align-items: center; min-width: 0; overflow-wrap: anywhere; }
-  .row > :first-child { font-weight: 720; font-size: 1.18em; }
+  .row > :first-child { font-size: 1.18em; }
   .row > :last-child { border-left: var(--line); }
   .row code { border-block: 0; border-right: 0; background: none; font-size: clamp(14px, 1.1vw, 22px); white-space: normal; }
   @media (max-width: 800px) {

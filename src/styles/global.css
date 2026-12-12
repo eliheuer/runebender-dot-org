@@ -1,7 +1,7 @@
 @font-face {
   font-family: "Virtua Grotesk";
-  src: url("/fonts/VirtuaGroteskVF.woff2") format("woff2-variations");
-  font-weight: 100 900;
+  src: url("/fonts/VirtuaGroteskVF.woff2?regular-opsz") format("woff2-variations");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -40,6 +40,7 @@
      All text is --g-25. There is no second, lighter text colour:
      hierarchy comes from the rules and the fills, not from greying
      words out. */
+  --accent-orange: oklch(72% 0.15 43);
   --tone-h: 95;
   --tone-c: 0;
   --g-16: oklch(16% var(--tone-c) var(--tone-h));
