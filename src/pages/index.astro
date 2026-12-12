@@ -9,29 +9,28 @@ const sourceInstall = "cargo install --locked --git https://github.com/fontgarde
 
 <BaseLayout
   title="Runebender"
-  description="Runebender is a free, open-source font editor built on the Linebender ecosystem of Rust crates."
+  description="Runebender is a cross-platform font editor written in Rust. Draw type, work with AI agents and build your own editing tools."
 >
   <main id="top">
-    <h1><span>Runebender</span></h1>
     <section class="hero" aria-label="Runebender font editor">
       <div class="hero-copy">
-        <h2>An open-source font editor.</h2>
+        <h1>A font editor you can make your own.</h1>
         <div class="lede">
           <p>
-            Runebender is a cross-platform, free and open-source font editor built on the
-            <a href="https://linebender.org">Linebender</a> ecosystem of
-            <a href="https://www.rust-lang.org">Rust</a> crates.
+            Draw type by hand or work with an <a href="/docs/agents.html">AI agent</a> in the same font.
+            Ask it to suggest spacing changes, then compare proofs before you accept an edit.
+            You can also <a href="/docs/local-ai-setup.html">run a model locally</a>.
           </p>
           <p>
-            In the tradition of font editors like RoboFont, Runebender is designed to be a starting point for building your own custom tools and workflows.
+            Runebender is written in Rust with <a href="https://linebender.org">Linebender</a>.
+            Add a <a href="/docs/scripting.html">script</a> for a task you repeat, or build your own editor on the <a href="/docs/architecture.html">font engine</a>.
           </p>
           <p>
-            Runebender uses UFO and Designspace sources.
-            It also opens Glyphs and Fontra sources with basic alpha support, and imports compiled TTF and OTF fonts.
-            See <a href="/docs/opening.html">supported formats and limitations</a> for details.
+            Edit UFO and Designspace sources on macOS, Linux or in the browser.
+            See <a href="/docs/opening.html">supported formats</a> for Glyphs, Fontra, TTF and OTF imports.
           </p>
           <p>
-            Runebender is designed for working with local AI, with tools and workflows built around models running on your own computer.
+            Free and open source under your choice of two permissive licenses, MIT or Apache 2.0.
           </p>
         </div>
         <div class="hero-actions" aria-label="Get Runebender">
@@ -114,18 +113,14 @@ const sourceInstall = "cargo install --locked --git https://github.com/fontgarde
 
 <style>
   #top { display: flex; flex-direction: column; --line: 2px solid var(--g-25); --pad: clamp(16px, 2vw, 40px); color: var(--g-25); }
-  h1 { margin: 0; padding: 1.3vw 2vw; font-size: 14.3vw; line-height: .9; border-bottom: var(--line); }
-  h1 span { display: block; width: max-content; white-space: nowrap; }
   .hero, .row { display: grid; grid-template-columns: 35% 1fr; padding: 0; gap: 0; }
   .hero { flex: 1 0 auto; }
   .hero-copy { padding: var(--pad); gap: 1em; font-size: clamp(16px, 1.28vw, 24px); }
   .lede p + p { margin-top: .75em; }
-  h2 { font-size: 3.6vw; line-height: 1; text-wrap: balance; }
-  h2, p, figure { margin: 0; }
+  h1 { font-size: 3.2vw; line-height: 1; text-wrap: balance; }
+  h1, p, figure { margin: 0; }
   .hero-actions { display: grid; gap: 10px; margin-top: auto; }
   .button { justify-content: start; padding: .52em .7em; font-size: 1.2em; border: var(--line); }
-  .button:first-child { background: var(--accent-orange); }
-  .button:hover { background: var(--g-25); color: var(--g-87); }
   .gallery { display: grid; grid-template-rows: 1fr auto; min-width: 0; border-left: var(--line); }
   .slides { position: relative; min-height: 36vw; }
   .frame { position: absolute; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
@@ -134,15 +129,14 @@ const sourceInstall = "cargo install --locked --git https://github.com/fontgarde
   figcaption span { flex: 1; align-self: center; padding: 6px 1vw; }
   button { border: 0; background: none; color: inherit; font: inherit; padding: 8px 14px; cursor: pointer; min-width: 44px; min-height: 44px; border-left: var(--line); }
   button:first-child { border-left: 0; border-right: var(--line); }
-  button:hover { background: var(--accent-orange); }
   .row + .row { border-top: var(--line); }
   .row > * { padding: 12px var(--pad); display: flex; align-items: center; min-width: 0; overflow-wrap: anywhere; }
   .row > :first-child { font-size: 1.18em; }
   .row > :last-child { border-left: var(--line); }
-  .row code { border-block: 0; border-right: 0; background: none; font-size: clamp(14px, 1.1vw, 22px); white-space: normal; }
+  .row code { border-block: 0; border-right: 0; background: var(--cell-dark); color: var(--g-87); font-size: clamp(14px, 1.1vw, 22px); white-space: normal; }
   @media (max-width: 800px) {
     .hero { grid-template-columns: 1fr; }
-    h2 { font-size: clamp(32px, 7vw, 48px); text-wrap: initial; }
+    h1 { font-size: clamp(32px, 7vw, 48px); text-wrap: initial; }
     .gallery { border-left: 0; border-top: var(--line); }
     .slides { min-height: 69vw; }
     .row { grid-template-columns: 42% 1fr; font-size: 14px; }
@@ -153,14 +147,6 @@ const sourceInstall = "cargo install --locked --git https://github.com/fontgarde
 </style>
 
 <script>
-  const title = document.querySelector("h1 span") as HTMLElement;
-  const fit = () => {
-    title.style.fontSize = "100px";
-    title.style.fontSize = 96 * document.documentElement.clientWidth / title.getBoundingClientRect().width + "px";
-  };
-  document.fonts.ready.then(fit);
-  window.addEventListener("resize", fit);
-
   const frames = document.querySelectorAll(".frame");
   const labels = ["Drawing outlines", "Node workflows", "Glyph grid", "Arabic calligraphy", "Editing contours"];
   const [previous, pause, next] = document.querySelectorAll<HTMLButtonElement>(".gallery button");

@@ -40,6 +40,7 @@
      All text is --g-25. There is no second, lighter text colour:
      hierarchy comes from the rules and the fills, not from greying
      words out. */
+  --cell-dark: oklch(32% 0 0);
   --accent-orange: oklch(72% 0.15 43);
   --tone-h: 95;
   --tone-c: 0;
@@ -79,7 +80,7 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--g-25);
+  background: var(--accent-orange);
 }
 
 ::-webkit-scrollbar-corner {
@@ -249,29 +250,26 @@ code {
   white-space: nowrap;
 }
 
-.brand:hover,
-.site-header nav a:hover,
-.button:hover,
-.resource-links a:hover {
-  background: var(--g-25);
-  color: var(--g-76);
-}
-
 .site-header nav a[aria-current="page"] {
   background: var(--g-25);
   color: var(--g-76);
 }
 
 /* In the sidebar the dark fill belongs to the group heading, so the
-   current page and hover are lighter fills with ordinary dark text. */
+   current page uses a lighter fill with ordinary dark text. */
 .doc-sidebar nav a[aria-current="page"] {
   background: var(--g-82);
   color: var(--g-25);
 }
 
-.doc-sidebar nav a:hover {
-  background: var(--g-87);
+a:hover,
+main button:hover,
+.site-header nav a:hover,
+.doc-sidebar nav a:hover,
+.button.primary:hover {
+  background: var(--accent-orange);
   color: var(--g-25);
+  text-decoration-color: currentColor;
 }
 
 .doc-index article:hover p,
@@ -279,7 +277,7 @@ code {
 .family-card:hover p,
 .family-card:hover span,
 .resource-links a:hover span {
-  color: var(--g-87);
+  color: var(--g-25);
 }
 
 
@@ -381,10 +379,7 @@ h3 {
   color: var(--g-87);
 }
 
-.button.primary:hover {
-  background: transparent;
-  color: var(--g-25);
-}
+
 
 .screenshot-block {
   align-self: stretch;
