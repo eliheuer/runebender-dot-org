@@ -118,7 +118,7 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
   .hero-copy { padding: var(--page-inset); gap: 1em; }
   .lede { line-height: 1.22; }
   .lede p + p { margin-top: .75em; }
-  h1 { font-size: var(--text-title); line-height: 1; text-wrap: balance; }
+  h1 { font-size: var(--text-title); line-height: 1.14; text-wrap: balance; }
   h1, p, figure { margin: 0; }
   .hero-actions { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; margin-top: auto; }
   .hero-actions .button { min-width: 0; align-items: center; text-align: center; text-wrap: balance; padding: .52em .25em; border: var(--line); }
@@ -129,6 +129,7 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
   figcaption { display: flex; align-items: stretch; border-top: var(--line); }
   figcaption span { flex: 1; align-self: center; padding: 6px 1vw; }
   button { border: 0; background: none; color: inherit; font: inherit; padding: 8px 14px; cursor: pointer; min-width: 44px; min-height: 44px; border-left: var(--line); }
+  button:first-child, button:last-child { font-family: var(--mono); }
   button:first-child { border-left: 0; border-right: var(--line); }
   .row + .row { border-top: var(--line); }
   .row > * { padding: 12px var(--page-inset); display: flex; align-items: center; min-width: 0; overflow-wrap: anywhere; }

@@ -6,7 +6,16 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Hasubi Mono";
+  src: url("/fonts/HasubiMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  --mono: "Hasubi Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   color-scheme: light;
   /* Two sizes shared by the homepage and manual, including code. */
   --text-base: clamp(1rem, 1.6vw, 1.5rem);
@@ -148,12 +157,13 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+code, pre, kbd, samp { font-family: var(--mono); }
+
 code {
   background: var(--g-87);
   border: 2px solid var(--g-25);
   color: var(--g-16);
   display: inline-block;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   line-height: 1.15;
   padding: 0 4px;
   max-width: 100%;
@@ -165,7 +175,6 @@ code {
   background: var(--g-25) !important;
   color: var(--g-87) !important;
   border: 2px solid var(--g-25);
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-size: var(--text-base);
   line-height: 1.5;
   padding: 14px;
