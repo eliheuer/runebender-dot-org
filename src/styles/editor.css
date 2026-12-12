@@ -1,0 +1,15 @@
+
+/* Downloads links to the notices. Keep the in-editor link available on Tab. */
+:root { --notice-bar-height: 0px; }
+#browser-notices {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  height: auto;
+  padding: 8px 12px;
+  background: #222;
+  color: #eee;
+  z-index: 1;
+  transform: translateY(100%);
+}
+#browser-notices:focus-within { transform: none; }

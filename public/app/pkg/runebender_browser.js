@@ -3012,7 +3012,7 @@ async function __wbg_init(module_or_path) {
     }
 
     if (module_or_path === undefined) {
-        module_or_path = new URL('runebender_browser_bg.wasm?v=a54316fb26d91485', import.meta.url);
+        module_or_path = new URL('runebender_browser_bg.wasm?v=39a1d9005a5b4419', import.meta.url);
     }
     const imports = __wbg_get_imports();
 

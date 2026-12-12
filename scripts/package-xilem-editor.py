@@ -18,7 +18,8 @@ wasm = (web / 'pkg/runebender_browser_bg.wasm').read_bytes()
 html = (web / 'index.html').read_text()
 app = (web / 'app.js').read_text()
 bindings = (web / 'pkg/runebender_browser.js').read_text()
-css_hash = hashlib.sha256((web / 'pkg/editor.css').read_bytes()).hexdigest()[:16]
+css = (web / 'pkg/editor.css').read_bytes() + (site / 'src/styles/editor.css').read_bytes()
+css_hash = hashlib.sha256(css).hexdigest()[:16]
 html = html.replace('./pkg/editor.css', f'./pkg/editor.css?v={css_hash}')
 release = hashlib.sha256(wasm + html.encode() + app.encode() + bindings.encode()).hexdigest()[:16]
 for name in ('pkg', 'licenses', 'icons'):
@@ -28,6 +29,7 @@ html = html.replace('./app.js', f'./app.js?v={release}')
 app = app.replace('./pkg/runebender_browser.js', f'./pkg/runebender_browser.js?v={release}')
 bindings = bindings.replace("'runebender_browser_bg.wasm'", f"'runebender_browser_bg.wasm?v={release}'")
 shutil.copy(web / 'manifest.webmanifest', dest / 'manifest.webmanifest')
+(dest / 'pkg/editor.css').write_bytes(css)
 (dest / 'index.html').write_text(html)
 (dest / 'app.js').write_text(app)
 (dest / 'pkg/runebender_browser.js').write_text(bindings)
