@@ -5,6 +5,10 @@ export class BrowserEditor {
     free(): void;
     [Symbol.dispose](): void;
     access_action(id: string, kind: string, anchor: number, focus: number): void;
+    /**
+     * Advance widget timers and report whether painting or accessibility needs a new frame.
+     */
+    advance_animation(elapsed_ms: number): boolean;
     feedback(): string;
     focus(focused: boolean): void;
     frame(elapsed_ms: number): Uint8Array;
@@ -13,18 +17,30 @@ export class BrowserEditor {
      */
     host_result(kind: string, ok: boolean, message: string): void;
     key(down: boolean, key: string, code: string, mods: number, repeat: boolean): void;
-    constructor(width: number, height: number, scale: number);
+    constructor(width: number, height: number, scale: number, use_super: boolean);
     /**
      * Open a UFO or designspace folder the page read: `ufo_name` when the folder is the UFO.
      * Returns an empty string, or the error.
      */
     open_bundle(ufo_name: string | null | undefined, bundle: Uint8Array): string;
+    /**
+     * Paint a CPU frame into the canvas while its pixels are borrowed from Wasm memory.
+     */
+    paint_cpu(context: CanvasRenderingContext2D, elapsed_ms: number): void;
     pinch(x: number, y: number, delta: number): void;
     pointer(event: PointerEvent, kind: string, count: number, scale: number): void;
     /**
      * Capture editable sources without acknowledging an explicit save or changing its destination.
      */
     recovery_bundle(): Uint8Array;
+    /**
+     * Capture changed GLIFs since this document's checkpoint, or request a full replacement.
+     */
+    recovery_delta(since: number): Uint8Array | undefined;
+    /**
+     * Current document revision as an exact JavaScript integer, including for a clean document.
+     */
+    recovery_revision(): number | undefined;
     resize(width: number, height: number, scale: number): void;
     /**
      * Restore the feature buffer and mark a reopened checkpoint as awaiting an explicit save.
@@ -61,9 +77,22 @@ export class GpuPresenter {
 }
 
 /**
+ * Compile and check an immutable source snapshot in the browser's module worker.
+ * Returns a `BrowserQaStage` so `export-worker.js` can lazily load `runebender_qa_worker.wasm`
+ * only when a Fontspector profile is requested.
+ */
+export function check_google_fonts(snapshot: Uint8Array): Uint8Array;
+
+/**
  * Compile the immutable font snapshot in a dedicated browser worker.
  */
-export function compile_export(snapshot: Uint8Array): Uint8Array;
+export function compile_export(snapshot: Uint8Array, operation: string): Uint8Array;
+
+/**
+ * Merge findings from the lazy-loaded Fontspector worker back into the QA report,
+ * remapping production glyph names to source glyph names.
+ */
+export function finish_google_fonts_qa(stage_bytes: Uint8Array, findings_bytes?: Uint8Array | null, fontspector_error?: string | null): Uint8Array;
 
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 
@@ -72,30 +101,36 @@ export interface InitOutput {
     readonly __wbg_browsereditor_free: (a: number, b: number) => void;
     readonly __wbg_gpupresenter_free: (a: number, b: number) => void;
     readonly browsereditor_access_action: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
+    readonly browsereditor_advance_animation: (a: number, b: number) => number;
     readonly browsereditor_feedback: (a: number) => [number, number];
     readonly browsereditor_focus: (a: number, b: number) => void;
-    readonly browsereditor_frame: (a: number, b: number) => [number, number];
+    readonly browsereditor_frame: (a: number, b: number) => [number, number, number, number];
     readonly browsereditor_host_result: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
     readonly browsereditor_key: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => void;
-    readonly browsereditor_new: (a: number, b: number, c: number) => number;
+    readonly browsereditor_new: (a: number, b: number, c: number, d: number) => [number, number, number];
     readonly browsereditor_open_bundle: (a: number, b: number, c: number, d: number, e: number) => [number, number];
+    readonly browsereditor_paint_cpu: (a: number, b: any, c: number) => [number, number];
     readonly browsereditor_pinch: (a: number, b: number, c: number, d: number) => void;
     readonly browsereditor_pointer: (a: number, b: any, c: number, d: number, e: number, f: number) => void;
     readonly browsereditor_recovery_bundle: (a: number) => [number, number, number, number];
+    readonly browsereditor_recovery_delta: (a: number, b: number) => [number, number, number, number];
+    readonly browsereditor_recovery_revision: (a: number) => [number, number];
     readonly browsereditor_resize: (a: number, b: number, c: number, d: number) => void;
     readonly browsereditor_restore_draft: (a: number, b: number, c: number, d: number) => void;
     readonly browsereditor_save_bundle: (a: number, b: number) => [number, number];
     readonly browsereditor_scroll: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
     readonly browsereditor_source_zip: (a: number) => [number, number];
-    readonly browsereditor_state: (a: number) => [number, number];
+    readonly browsereditor_state: (a: number) => [number, number, number, number];
     readonly browsereditor_text: (a: number, b: number, c: number, d: number) => void;
-    readonly compile_export: (a: number, b: number) => [number, number, number, number];
+    readonly check_google_fonts: (a: number, b: number) => [number, number, number, number];
+    readonly compile_export: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+    readonly finish_google_fonts_qa: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
     readonly gpupresenter_open: (a: any, b: number, c: number, d: number) => any;
     readonly gpupresenter_paint: (a: number, b: number, c: number) => [number, number];
-    readonly wasm_bindgen__convert__closures_____invoke__hb475246c90ed1dcc: (a: number, b: number, c: any) => [number, number];
-    readonly wasm_bindgen__convert__closures_____invoke__h494f33bbb10ac24d: (a: number, b: number, c: any) => [number, number];
-    readonly wasm_bindgen__convert__closures_____invoke__he12823e39928b12e: (a: number, b: number, c: any, d: any) => void;
-    readonly wasm_bindgen__convert__closures_____invoke__h9d151fa78c267e4b: (a: number, b: number, c: any) => void;
+    readonly wasm_bindgen_b203eee12e6e0e36___convert__closures_____invoke___wasm_bindgen_b203eee12e6e0e36___JsValue__core_6a51abefd5362b2___result__Result_____wasm_bindgen_b203eee12e6e0e36___JsError___true_: (a: number, b: number, c: any) => [number, number];
+    readonly wasm_bindgen_b203eee12e6e0e36___convert__closures_____invoke___js_sys_17dadd71cbdee2c5___Uint8Array__core_6a51abefd5362b2___result__Result_____wasm_bindgen_b203eee12e6e0e36___JsError___true_: (a: number, b: number, c: any) => [number, number];
+    readonly wasm_bindgen_b203eee12e6e0e36___convert__closures_____invoke___js_sys_17dadd71cbdee2c5___Function_fn_wasm_bindgen_b203eee12e6e0e36___JsValue_____wasm_bindgen_b203eee12e6e0e36___sys__Undefined___js_sys_17dadd71cbdee2c5___Function_fn_wasm_bindgen_b203eee12e6e0e36___JsValue_____wasm_bindgen_b203eee12e6e0e36___sys__Undefined_______true_: (a: number, b: number, c: any, d: any) => void;
+    readonly wasm_bindgen_b203eee12e6e0e36___convert__closures_____invoke___wasm_bindgen_b203eee12e6e0e36___JsValue______true_: (a: number, b: number, c: any) => void;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_exn_store: (a: number) => void;

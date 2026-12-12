@@ -11,6 +11,11 @@ paths="
 /app/app.js
 /app/pkg/runebender_browser.js
 /app/pkg/runebender_browser_bg.wasm
+/app/build-info.json
+/app/pkg/editor.css
+/app/pkg/export-worker.js
+/app/pkg/runebender_qa_worker.js
+/app/pkg/runebender_qa_worker_bg.wasm
 /gpui/index.html
 /cloud/editor/index.html
 /docs

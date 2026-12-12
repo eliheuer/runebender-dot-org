@@ -1,9 +1,11 @@
-import init, * as wasm from './pkg/runebender_browser.js?v=2f4f9bf273da7ae8';
+import init, * as wasm from './pkg/runebender_browser.js?v=a54316fb26d91485';
 const { BrowserEditor, fontRecovery, GpuPresenter } = wasm;
 const canvas = document.querySelector('#app');
 // Keep this canvas as the input and accessibility target across presenter changes.
 let context;
-const requested = new URLSearchParams(location.search).get('renderer') || (GpuPresenter ? 'auto' : 'cpu');
+const options = new URLSearchParams(location.search);
+const requested = options.get('renderer') || (GpuPresenter ? 'auto' : 'cpu');
+const ephemeral = options.get('ephemeral') === '1';
 let backend = 'cpu', presenter, surface, switching = false, repaint = true, surfaceId = 0;
 const textInput = document.querySelector('#text-input');
 const semantics = document.querySelector('#semantics');
@@ -13,10 +15,12 @@ const accessibility = wasm.accessibilityBridge(semantics, textInput, canvas, (id
 });
 let composing = false;
 const loading = document.querySelector('#loading');
-let editor, pending = false, stopped = false, scale = 1, lastFrame = 0, move;
+let editor, pending = false, stopped = false, scale = 1, lastTick = 0, move;
 let lastDown = { time: 0, x: 0, y: 0, count: 0 };
 const heldKeys = new Map();
 const measurements = { frames: 0, renderMs: [], width: 0, height: 0, scale: 1 };
+const platform = navigator.userAgentData?.platform || navigator.platform;
+const useSuper = /^(Mac|iPhone|iPad|iPod)/i.test(platform);
 const mods = e => (e.shiftKey ? 1 : 0) | (e.ctrlKey ? 2 : 0) | (e.altKey ? 4 : 0) | (e.metaKey ? 8 : 0);
 function fail(error) {
   stopped = true;
@@ -26,19 +30,27 @@ function fail(error) {
   console.error(error);
 }
 // Fonts on disk: the File System Access API reads and writes the folder the user picks.
-const folder = { handle: null, name: null, portable: false, busy: false, generation: 0, queuedSave: null, baseline: new Map(), pendingCopy: null };
+const folder = { handle: null, name: null, portable: false, busy: false, generation: 0, queuedSave: null,
+  baseline: new Map(), pendingWrite: null, pendingCopy: null };
 const hasFolders = typeof window.showDirectoryPicker === 'function';
 const recovery = fontRecovery({
-  capture() {
-    const name = folder.name || JSON.parse(editor.state()).source.split('/').pop();
-    return { name, bytes: editor.recovery_bundle() };
+  ephemeral,
+  capture(previous) {
+    const name = folder.name || previous?.name || JSON.parse(editor.state()).source.split('/').pop();
+    const revision = editor.recovery_revision();
+    const delta = previous?.revision === undefined ? undefined : editor.recovery_delta(previous.revision);
+    if (delta === undefined) return { name, revision, base: editor.recovery_bundle() };
+    return { name, revision, files: unbundle(delta).files };
   },
-  restore(label, source) {
-    const error = editor.open_bundle(null, bundle(unbundle(source.bytes).files));
+  restore(label, base, replacements, featureDraft) {
+    const files = new Map(unbundle(base).files);
+    for (const [path, bytes] of replacements) files.set(path, bytes);
+    const error = editor.open_bundle(null, bundle(Array.from(files)));
     if (error) throw new Error(error);
-    editor.restore_draft(label.master, source.featureDraft);
+    editor.restore_draft(label.master, featureDraft);
     // A checkpoint always opens as an independent copy, even if the original folder changed.
     Object.assign(folder, { name: label.name, handle: null, portable: true, archiveDownload: false });
+    return editor.recovery_revision();
   },
   warn(message) { editor.host_result('recovery', false, message); schedule(); },
 });
@@ -62,27 +74,49 @@ function unbundle(bytes) {
   const data = bytes.subarray(4 + length);
   return { files: manifest.files.map(([path, offset, size]) => [path, data.subarray(offset, offset + size)]), prune: manifest.prune };
 }
-async function readTree(directory, prefix, out) {
+const MAX_FOLDER_FILES = 32_768;
+const MAX_FOLDER_BYTES = 256 * 1024 * 1024;
+const MAX_FOLDER_DEPTH = 64;
+function checkFolderDepth(depth) {
+  if (depth >= MAX_FOLDER_DEPTH) {
+    throw new Error(`A source folder can contain at most ${MAX_FOLDER_DEPTH} nested folders`);
+  }
+}
+async function readSourceFile(path, file, input) {
+  if (input.files.length >= MAX_FOLDER_FILES) throw new Error(`A source folder can contain at most ${MAX_FOLDER_FILES} files`);
+  if (file.size > MAX_FOLDER_BYTES - input.bytes) throw new Error('A source folder can contain at most 256 MiB of files');
+  input.bytes += file.size;
+  input.files.push([path, new Uint8Array(await file.arrayBuffer())]);
+}
+async function readTree(directory, prefix, input, depth = 0) {
+  checkFolderDepth(depth);
   for await (const [name, handle] of directory.entries()) {
     if (skipEntry(name)) continue;
-    if (handle.kind === 'file') out.push([prefix + name, new Uint8Array(await (await handle.getFile()).arrayBuffer())]);
-    else await readTree(handle, `${prefix}${name}/`, out);
+    if (handle.kind === 'file') await readSourceFile(prefix + name, await handle.getFile(), input);
+    else await readTree(handle, `${prefix}${name}/`, input, depth + 1);
   }
 }
 // Include project sidecars and nested masters, leaving out Git internals and Finder metadata.
 const skipEntry = name => name === '.git' || name === '.DS_Store';
-async function writeFile(directory, path, bytes) {
+async function writeFile(directory, path, bytes, before, progress) {
   const parts = path.split('/');
   let at = directory;
   for (const part of parts.slice(0, -1)) at = await at.getDirectoryHandle(part, { create: true });
-  const file = await at.getFileHandle(parts.at(-1), { create: true });
-  const writable = await file.createWritable();
+  const newFile = before === undefined;
+  const file = await at.getFileHandle(parts.at(-1), { create: newFile });
+  let writable;
   try {
+    writable = await file.createWritable();
     await writable.write(bytes);
     await writable.close();
   } catch (error) {
     // Release the handle so a subsequent Save can retry this file.
-    await writable.abort().catch(() => {});
+    if (writable) await writable.abort().catch(() => {});
+    // A new file handle can leave an empty file even if the first content write fails.
+    if (newFile && (await file.getFile().catch(() => null))?.size === 0) {
+      progress.baseline.set(path, new Uint8Array());
+      progress.published.add(path);
+    }
     throw error;
   }
 }
@@ -91,14 +125,21 @@ async function existingFile(directory, path) {
   try {
     for (const part of parts.slice(0, -1)) directory = await directory.getDirectoryHandle(part);
     const file = await directory.getFileHandle(parts.at(-1));
-    return new Uint8Array(await (await file.getFile()).arrayBuffer());
+    const current = await file.getFile();
+    if (current.size > MAX_FOLDER_BYTES) throw new Error(`${path} exceeds the 256 MiB source file limit`);
+    return new Uint8Array(await current.arrayBuffer());
   } catch (error) {
     if (error.name === 'NotFoundError') return undefined;
     throw error;
   }
 }
 function sameBytes(a, b) {
-  return a === b || (a !== undefined && b !== undefined && a.length === b.length && a.every((value, i) => value === b[i]));
+  if (a === b) return true;
+  if (a === undefined || b === undefined || a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) return false;
+  }
+  return true;
 }
 // Omission means deletion only for files the editor manages in this package.
 function desiredFiles(files, prune, baseline) {
@@ -118,34 +159,50 @@ function desiredFiles(files, prune, baseline) {
   }
   return desired;
 }
-async function writeChanges(directory, files, prune, baseline) {
+async function writeChanges(directory, files, prune, progress) {
+  const { baseline, published } = progress;
+  let activePath;
   // Check every proposed change before writing the first file.
-  const changes = [];
-  for (const [path, bytes] of desiredFiles(files, prune, baseline)) {
-    const before = baseline.get(path);
-    if (sameBytes(before, bytes)) continue;
-    const current = await existingFile(directory, path);
-    if (!sameBytes(current, before) && !sameBytes(current, bytes)) {
-      throw new Error(`${path} changed outside Runebender. Save As to a different folder or reopen the project.`);
-    }
-    changes.push([path, bytes]);
-  }
-  for (const [path, bytes] of changes) {
-    // Recheck immediately before each write and remember each completed change for a retry.
-    const current = await existingFile(directory, path);
-    if (!sameBytes(current, bytes)) {
-      if (!sameBytes(current, baseline.get(path))) throw new Error(`${path} changed during Save. Save As to a different folder or reopen the project.`);
-      if (bytes === undefined) {
-        const parts = path.split('/');
-        let parent = directory;
-        for (const part of parts.slice(0, -1)) parent = await parent.getDirectoryHandle(part);
-        await parent.removeEntry(parts.at(-1));
-      } else {
-        await writeFile(directory, path, bytes);
+  try {
+    const changes = [];
+    for (const [path, bytes] of desiredFiles(files, prune, baseline)) {
+      activePath = path;
+      const before = baseline.get(path);
+      if (sameBytes(before, bytes)) continue;
+      const current = await existingFile(directory, path);
+      if (!sameBytes(current, before) && !sameBytes(current, bytes)) {
+        throw new Error(`${path} changed outside Runebender. Save As to a different folder or reopen the project.`);
       }
+      changes.push([path, bytes]);
     }
-    if (bytes === undefined) baseline.delete(path);
-    else baseline.set(path, bytes.slice());
+    for (const [path, bytes] of changes) {
+      activePath = path;
+      // Recheck immediately before each write and remember each completed change for a retry.
+      const current = await existingFile(directory, path);
+      if (!sameBytes(current, bytes)) {
+        if (!sameBytes(current, baseline.get(path))) throw new Error(`${path} changed during Save. Save As to a different folder or reopen the project.`);
+        if (bytes === undefined) {
+          const parts = path.split('/');
+          let parent = directory;
+          for (const part of parts.slice(0, -1)) parent = await parent.getDirectoryHandle(part);
+          await parent.removeEntry(parts.at(-1));
+        } else {
+          await writeFile(directory, path, bytes, current, progress);
+        }
+        published.add(path);
+      }
+      if (bytes === undefined) baseline.delete(path);
+      else baseline.set(path, bytes.slice());
+    }
+  } catch (error) {
+    if (!published.size) throw error;
+    const count = published.size === 1 ? '1 file' : `${published.size} files`;
+    throw new Error(
+      `The folder was partially saved (${count} written or removed). ` +
+      `Could not save ${activePath}: ${error.message}. ` +
+      'Your edits remain pending. Retry Save or use Download Editable Sources for a backup.',
+      { cause: error },
+    );
   }
 }
 const handleStore = {
@@ -156,6 +213,7 @@ const handleStore = {
     request.onerror = () => reject(request.error);
   }),
   async get() {
+    if (ephemeral) return null;
     try {
       const db = await this.open();
       return await new Promise((resolve, reject) => {
@@ -168,6 +226,7 @@ const handleStore = {
     } catch { return null; }
   },
   async set(handle) {
+    if (ephemeral) return;
     try {
       const db = await this.open();
       try {
@@ -195,13 +254,14 @@ async function openSources(name, files, directory) {
   folder.handle = directory;
   folder.generation++;
   folder.baseline = directory ? new Map(files) : new Map();
+  folder.pendingWrite = null;
   folder.pendingCopy = null;
   await handleStore.set(directory);
 }
 async function openFolder(directory) {
-  const files = [];
-  await readTree(directory, '', files);
-  await openSources(directory.name, files, directory);
+  const input = { files: [], bytes: 0 };
+  await readTree(directory, '', input);
+  await openSources(directory.name, input.files, directory);
 }
 async function importFolder(offerPicker) {
   const dialog = document.querySelector('#source-import');
@@ -225,14 +285,15 @@ async function importFolder(offerPicker) {
   const selected = await selection;
   input.value = '';
   const root = selected[0].webkitRelativePath.split('/')[0];
-  const files = [];
+  const source = { files: [], bytes: 0 };
   for (const file of selected) {
     const [name, ...parts] = file.webkitRelativePath.split('/');
     if (!root || name !== root || !parts.length) throw new Error('Choose one project folder');
     if (parts.some(skipEntry)) continue;
-    files.push([parts.join('/'), new Uint8Array(await file.arrayBuffer())]);
+    checkFolderDepth(parts.length - 1);
+    await readSourceFile(parts.join('/'), file, source);
   }
-  await openSources(root, files, null);
+  await openSources(root, source.files, null);
 }
 async function chooseFolder() {
   if (!hasFolders) return importFolder(true);
@@ -253,17 +314,20 @@ async function saveFolder(intoNewFolder) {
   const bytes = editor.save_bundle(intoNewFolder);
   if (!bytes.length) return false;
   const { files, prune } = unbundle(bytes);
-  let baseline = folder.baseline;
-  if (intoNewFolder) {
+  const currentFolder = folder.handle && (!intoNewFolder || await directory.isSameEntry(folder.handle));
+  let progress;
+  if (currentFolder) {
+    progress = folder.pendingWrite ??= { baseline: new Map(folder.baseline), published: new Set() };
+  } else {
     if (!folder.pendingCopy || !await directory.isSameEntry(folder.pendingCopy.directory)) {
-      const currentFolder = folder.handle && await directory.isSameEntry(folder.handle);
-      folder.pendingCopy = { directory, baseline: currentFolder ? folder.baseline : new Map() };
+      folder.pendingCopy = { directory, baseline: new Map(), published: new Set() };
     }
-    baseline = folder.pendingCopy.baseline;
+    progress = folder.pendingCopy;
   }
-  await writeChanges(directory, files, prune, baseline);
-  folder.baseline = baseline;
-  folder.pendingCopy = null;
+  await writeChanges(directory, files, prune, progress);
+  folder.baseline = progress.baseline;
+  folder.pendingWrite = null;
+  if (!currentFolder) folder.pendingCopy = null;
   folder.handle = directory;
   folder.name = directory.name;
   folder.archiveDownload = false;
@@ -305,22 +369,53 @@ async function saveSources(intoNewFolder) {
     downloadSources(true);
   }
 }
-async function compileSnapshot(snapshot) {
-  const worker = new Worker(wasm.exportWorkerUrl, { type: 'module' });
-  try {
-    return await new Promise((resolve, reject) => {
-      worker.onmessage = ({ data }) => data.error ? reject(data.error) : resolve(data.bytes);
-      worker.onerror = event => reject(event.message || 'Could not start the font compiler worker');
-      worker.onmessageerror = () => reject('Could not read the compiled font');
-      worker.postMessage({ bindingsUrl: wasm.bindingsUrl, snapshot }, [snapshot.buffer]);
-    });
-  } finally {
-    worker.terminate();
+function compilerWorker() {
+  let worker, nextId = 0;
+  const pending = new Map();
+
+  function start() {
+    const current = new Worker(wasm.exportWorkerUrl, { type: 'module' });
+    const stop = error => {
+      if (current !== worker) return;
+      worker = undefined;
+      current.terminate();
+      for (const request of pending.values()) request.reject(error);
+      pending.clear();
+    };
+    current.onmessage = ({ data: { id, bytes, error, fatal } }) => {
+      if (current !== worker) return;
+      if (fatal) { stop(error); return; }
+      const request = pending.get(id);
+      if (!request) return;
+      pending.delete(id);
+      if (error !== undefined) request.reject(error);
+      else request.resolve(bytes);
+    };
+    current.onerror = event => stop(event.message || 'The font compiler worker stopped');
+    current.onmessageerror = () => stop('Could not read the font compiler response');
+    return current;
   }
+
+  return (operation, snapshot) => new Promise((resolve, reject) => {
+    const current = worker ??= start();
+    const id = nextId++;
+    pending.set(id, { resolve, reject });
+    try {
+      current.postMessage({ id, operation, bindingsUrl: wasm.bindingsUrl, snapshot }, [snapshot.buffer]);
+    } catch (error) {
+      pending.delete(id);
+      reject(error);
+    }
+  });
 }
+// Background QA must leave the editor's preview queue responsive.
+const compilePreview = compilerWorker();
+const compileOutput = compilerWorker();
+
 async function downloadExport(name, snapshot) {
-  const bytes = await compileSnapshot(snapshot);
-  const url = URL.createObjectURL(new Blob([bytes], { type: 'font/ttf' }));
+  const format = name.endsWith('.woff2') ? 'woff2' : 'ttf';
+  const bytes = await compileOutput(format, snapshot);
+  const url = URL.createObjectURL(new Blob([bytes], { type: `font/${format}` }));
   const link = document.createElement('a');
   link.download = name;
   link.href = url;
@@ -377,7 +472,7 @@ function keyboardViewport() {
   // editor out above an overlay keyboard (iOS can shrink only the visual viewport).
   const unzoomed = viewport && Math.abs(viewport.scale - 1) < 0.01;
   const height = imeActive && unzoomed && viewport.height < document.documentElement.clientHeight
-    ? `${viewport.height}px` : '';
+    ? `max(1px, calc(${viewport.height}px - var(--notice-bar-height)))` : '';
   if (canvas.style.height !== height) {
     canvas.style.height = height;
     if (surface) surface.style.height = height;
@@ -471,23 +566,24 @@ function draw(now) {
   try {
     flushMove();
     const state = feedback();
-    if (repaint || state.dirty || state.animate) {
-      const start = performance.now();
-      const elapsed = lastFrame ? now - lastFrame : 16;
+    const elapsed = lastTick ? now - lastTick : 16;
+    lastTick = now;
+    // A focused field requests ticks between caret blinks. Masonry requests a redraw
+    // only when its appearance or accessibility tree changes.
+    const start = performance.now();
+    const animationDirty = state.animate && editor.advance_animation(elapsed);
+    if (repaint || state.dirty || animationDirty) {
       if (presenter) {
-        try { presenter.paint(editor, elapsed); }
+        try { presenter.paint(editor, 0); }
         catch (error) {
           if (measurements.frames === 0 && requested === backend) throw error;
           recoverPresenter(error);
           return;
         }
       } else {
-        const bytes = editor.frame(elapsed);
-        const pixels = new Uint8ClampedArray(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-        context.putImageData(new ImageData(pixels, canvas.width, canvas.height), 0, 0);
+        editor.paint_cpu(context, 0);
       }
       repaint = false;
-      lastFrame = now;
       measurements.frames++;
       measurements.renderMs.push(performance.now() - start);
       if (measurements.renderMs.length > 120) measurements.renderMs.shift();
@@ -624,13 +720,18 @@ for (const target of [canvas, textInput, semantics]) for (const name of ['keydow
   if (target === semantics && e.target === textInput) return;
   if (e.key === 'Tab' && (target !== textInput || accessibility.mirroredValue !== null)) return;
   if (target === semantics) {
-    if (e.target.dataset.click && (e.key === 'Enter' || e.key === ' ')) {
+    const plainActivation = (e.key === 'Enter' || e.key === ' ') && !mods(e);
+    // A key pressed on the canvas must also reach the canvas on release after focus moves.
+    if (e.target.dataset.click && plainActivation && !heldKeys.has(e.code)) {
       e.preventDefault();
       if (name === 'keydown' && !e.repeat) e.target.click();
       return;
     }
   }
   if (!editor || e.key === 'F5' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'r')) return;
+  // macOS text fields use Control-K to delete to the end of the line.
+  if (useSuper && target === textInput && accessibility.mirroredValue !== null &&
+      mods(e) === 2 && e.key.toLowerCase() === 'k') return;
   // Browser clipboard shortcuts must reach their trusted copy/cut/paste event.
   if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'v' ||
       (target === textInput && accessibility.mirroredValue !== null && ['c', 'x'].includes(e.key.toLowerCase())))) return;
@@ -763,7 +864,7 @@ window.addEventListener('blur', blur);
 window.addEventListener('resize', resize);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) recovery.flush();
-  else { lastFrame = 0; resize(); schedule(); }
+  else { lastTick = 0; resize(); schedule(); }
 });
 new ResizeObserver(resize).observe(canvas);
 function watchResolution() {
@@ -781,7 +882,7 @@ try {
   resize();
   if (!['cpu', 'auto', 'webgpu', 'webgl2'].includes(requested)) throw new Error('Unknown renderer: ' + requested);
   await selectPresenter(requested === 'auto' ? ['webgpu', 'webgl2', 'cpu'] : [requested]);
-  editor = new BrowserEditor(canvas.width, canvas.height, scale);
+  editor = new BrowserEditor(canvas.width, canvas.height, scale, useSuper);
   let recovered = false;
   try {
     recovered = await recovery.offer();
@@ -796,19 +897,47 @@ try {
       if (await remembered.queryPermission({ mode: 'read' }) === 'granted') await openFolder(remembered);
     } catch (error) { editor.host_result('open', false, String(error?.message ?? error)); }
   }
-  window.runebender = { downloadExport, compilePreview: compileSnapshot, previewFinished: pollPreview,
+  window.runebender = { downloadExport, compilePreview: snapshot => compilePreview('preview', snapshot),
+    previewFinished: pollPreview, checkGoogleFonts: snapshot => compileOutput('qa', snapshot),
     exportFinished: () => { editor.host_result('export-finished', true, ''); schedule(); },
     state: () => JSON.parse(editor.state()),
-    metrics: () => ({ ...measurements, backend, renderMs: [...measurements.renderMs] }),
-    // Test hooks: the same open and save paths without a folder picker.
-    openFiles: (ufoName, files) => {
-      const error = editor.open_bundle(ufoName, bundle(files));
-      if (!error) recovery.newDocument();
-      schedule();
-      return error;
-    },
-    saveFiles: () => { const bytes = editor.save_bundle(false); return bytes.length ? unbundle(bytes) : null; },
-    saved: () => { editor.host_result('save', true, ''); schedule(); } };
+    metrics: () => ({ ...measurements, backend, renderMs: [...measurements.renderMs] }) };
+  // Antigravity sidecar bridge: auto-load workspace font and publish live state snapshots.
+  if (options.get('sidecar') === '1' && options.get('token')) {
+    const sidecarToken = options.get('token');
+    const authHeaders = { Authorization: `Bearer ${sidecarToken}` };
+    try {
+      const res = await fetch('/api/workspace', { headers: authHeaders });
+      if (res.ok) {
+        const ws = await res.json();
+        if (ws.ok && Array.isArray(ws.files) && ws.files.length > 0) {
+          const decoded = ws.files.map(([rel, b64]) => {
+            const raw = atob(b64);
+            const buf = new Uint8Array(raw.length);
+            for (let i = 0; i < raw.length; i++) buf[i] = raw.charCodeAt(i);
+            return [rel, buf];
+          });
+          const err = editor.open_bundle(null, bundle(decoded));
+          if (!err) {
+            Object.assign(folder, { name: ws.name || 'workspace', handle: null, portable: true });
+          }
+        }
+      }
+    } catch (sidecarError) { console.warn('sidecar workspace load skipped:', sidecarError); }
+    let lastPublished = '';
+    setInterval(() => {
+      if (stopped || !editor) return;
+      const snapshot = editor.state();
+      if (snapshot === lastPublished) return;
+      lastPublished = snapshot;
+      fetch('/api/editor-state', {
+        method: 'POST',
+        headers: { ...authHeaders, 'Content-Type': 'application/json' },
+        body: snapshot,
+      }).catch(() => {});
+    }, 600);
+  }
+  // Test hook insertion point for prepare.py --test-site.
   draw(performance.now());
   if (!stopped) loading.hidden = true;
   canvas.focus({ preventScroll: true });
