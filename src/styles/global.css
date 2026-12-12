@@ -162,7 +162,7 @@ code, pre, kbd, samp { font-family: var(--mono); }
 
 code {
   background: var(--g-87);
-  border: 2px solid var(--g-25);
+  border: var(--cell-divider);
   color: var(--g-16);
   display: inline-block;
   line-height: 1.15;
@@ -175,7 +175,7 @@ code {
 .doc-page pre {
   background: var(--g-25) !important;
   color: var(--g-87) !important;
-  border: 2px solid var(--g-25);
+  border: var(--cell-divider);
   font-size: var(--text-base);
   line-height: 1.5;
   padding: 14px;
@@ -361,7 +361,7 @@ h3 {
 }
 
 .button {
-  border: 2px solid var(--g-25);
+  border: var(--cell-divider);
   display: inline-flex;
   font-weight: 400;
   justify-content: center;
@@ -583,7 +583,7 @@ h3 {
 }
 
 .doc-index {
-  border-top: 2px solid var(--g-25);
+  border-top: var(--cell-divider);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   margin-inline: -20px;
@@ -591,8 +591,8 @@ h3 {
 }
 
 .doc-index article {
-  border-bottom: 2px solid var(--g-25);
-  border-right: 2px solid var(--g-25);
+  border-bottom: var(--cell-divider);
+  border-right: var(--cell-divider);
   min-height: 180px;
   padding: 18px;
 }
@@ -615,7 +615,7 @@ h3 {
 
 .doc-sidebar {
   background: var(--g-68);
-  border-right: 2px solid var(--g-25);
+  border-right: var(--cell-divider);
   padding: 22px;
 }
 
@@ -634,7 +634,7 @@ h3 {
   /* Dark fill: a group heading is the strongest thing in the
      sidebar, and never reads as a link. */
   background: var(--g-25);
-  border: 2px solid var(--g-25);
+  border: var(--cell-divider);
   border-bottom: 0;
   color: var(--g-87);
   font-weight: 400;
@@ -645,7 +645,7 @@ h3 {
 
 .doc-sidebar nav a {
   background: var(--g-76);
-  border: 2px solid var(--g-25);
+  border: var(--cell-divider);
   border-bottom: 0;
   min-height: 0;
   min-width: 0;
@@ -653,7 +653,7 @@ h3 {
 }
 
 .doc-nav-group a:last-child {
-  border-bottom: 2px solid var(--g-25);
+  border-bottom: var(--cell-divider);
 }
 
 .doc-page {
@@ -664,7 +664,7 @@ h3 {
 }
 
 .doc-hero {
-  border-bottom: 2px solid var(--g-25);
+  border-bottom: var(--cell-divider);
   margin-inline: -20px;
   padding: 20px;
 }
@@ -705,7 +705,7 @@ h3 {
 }
 
 .doc-section {
-  border-bottom: 2px solid var(--g-25);
+  border-bottom: var(--cell-divider);
   display: grid;
   gap: 32px;
   grid-template-columns: minmax(220px, 0.48fr) minmax(0, 1.52fr);
@@ -761,7 +761,7 @@ h3 {
 
 .callout {
   background: var(--g-82);
-  border: 2px solid var(--g-25);
+  border: var(--cell-divider);
   color: var(--g-25);
   margin-top: 18px;
   padding: 14px;
@@ -780,15 +780,15 @@ h3 {
 .mini-index {
   /* A closed box. The cells draw the bottom rule, so the container
      leaves that side to them. */
-  border: 2px solid var(--g-25);
+  border: var(--cell-divider);
   border-bottom: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
 }
 
 .mini-index a {
-  border-bottom: 2px solid var(--g-25);
-  border-right: 2px solid var(--g-25);
+  border-bottom: var(--cell-divider);
+  border-right: var(--cell-divider);
   display: grid;
   gap: 6px;
   min-height: 160px;
@@ -845,7 +845,7 @@ table {
 }
 
 caption {
-  border: 2px solid var(--g-25);
+  border: var(--cell-divider);
   border-bottom: 0;
   font-weight: 400;
   padding: 10px;
@@ -854,7 +854,7 @@ caption {
 
 th,
 td {
-  border: 2px solid var(--g-25);
+  border: var(--cell-divider);
   padding: 14px;
   text-align: left;
   vertical-align: top;
@@ -1058,7 +1058,7 @@ th {
   }
 
   .doc-sidebar {
-    border-bottom: 2px solid var(--g-25);
+    border-bottom: var(--cell-divider);
     border-right: 0;
     overflow-x: auto;
   }
@@ -1175,7 +1175,7 @@ th {
   }
 
   .button + .button {
-    border-left: 2px solid var(--g-25);
+    border-left: var(--cell-divider);
     border-top: 0;
   }
 
