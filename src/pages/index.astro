@@ -102,7 +102,6 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
     </div>
     <div class="row">
       <a href="/docs">Documentation</a>
-      <a href="/docs/tutorial-first-glyph.html">Draw your first glyph →</a>
     </div>
     <div class="row" id="source">
       <span>Source Code</span>
@@ -132,7 +131,8 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
   button:first-child { border-left: 0; border-right: var(--line); }
   .row + .row { border-top: var(--line); }
   .row > * { padding: 12px var(--page-inset); display: flex; align-items: center; min-width: 0; overflow-wrap: anywhere; }
-  .row > :last-child { border-left: var(--line); }
+  .row > :only-child { grid-column: 1 / -1; }
+  .row > :nth-child(2) { border-left: var(--line); }
   .row code { border-block: 0; border-right: 0; background: var(--cell-dark); color: var(--g-87); white-space: normal; }
   @media (max-width: 800px) {
     .hero { grid-template-columns: 1fr; }
