@@ -369,10 +369,6 @@ h3 {
   padding: 14px 18px;
 }
 
-.button + .button {
-  border-left: 0;
-}
-
 .button.primary {
   background: var(--g-25);
   /* Same light step as the text in the command blocks. */
@@ -1172,11 +1168,6 @@ th {
   .button,
   .hero-actions {
     width: 100%;
-  }
-
-  .button + .button {
-    border-left: var(--cell-divider);
-    border-top: 0;
   }
 
   th,

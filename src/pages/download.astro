@@ -56,7 +56,7 @@ const macBuilds = release.available
     {macBuilds.length > 0 && (
       <div class="row">
         <h2>macOS download</h2>
-        <details>
+        <details open>
           <summary>Verification and testing details</summary>
           <p>The app is signed and Apple-notarized. It checks for updates at launch.</p>
           <p>We tested launch on Apple Silicon with macOS 26.6.2. Older versions, save and reopen workflows, and automatic updates still need testing.</p>
@@ -70,7 +70,8 @@ const macBuilds = release.available
 </BaseLayout>
 
 <style>
-  .downloads { flex: none; }
+  .downloads { display: flex; flex-direction: column; }
+  .overview { flex: 1 0 auto; }
   .overview, .row { display: grid; grid-template-columns: 42% minmax(0, 1fr); }
   .overview > *, .row > * { min-width: 0; padding: var(--page-inset); }
   .overview > :last-child, .row > :last-child { border-left: var(--cell-divider); }
