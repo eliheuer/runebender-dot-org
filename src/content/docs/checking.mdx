@@ -10,6 +10,20 @@ description: "Checking outlines, masters, and joining in Runebender."
 import DocSection from "../../components/DocSection.astro";
 import Callout from "../../components/Callout.astro";
 
+<DocSection title="Run Font Checks">
+
+In the [browser editor](/wasm-editor/), open Google Fonts QA, select a profile and choose Run QA Checks.
+The browser loads the checks on first use.
+Review the results, edit the source and run the checks again before [exporting](/docs/exporting.html).
+
+For Google Fonts, Universal and OpenType checks in the current native development build or CLI, install Fontspector separately and make sure it is on your `PATH`.
+
+```sh
+cargo install fontspector --locked
+```
+
+</DocSection>
+
 <DocSection title="Across Masters">
 
 The Compare section in the grid view puts every master against the

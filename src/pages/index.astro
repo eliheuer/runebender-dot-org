@@ -4,7 +4,7 @@ import release from "../data/release.json";
 
 const macRelease = (release.artifacts as Array<{ platform: string; architecture: string; url: string }>)
   .find((artifact) => artifact.platform === "macos" && artifact.architecture === "arm64");
-const sourceInstall = "cargo install --git https://github.com/fontgarden/runebender";
+const sourceInstall = "cargo install --locked --git https://github.com/fontgarden/runebender";
 ---
 
 <BaseLayout

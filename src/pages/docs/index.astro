@@ -3,7 +3,7 @@ import DocLayout from "../../layouts/DocLayout.astro";
 import MiniIndex from "../../components/MiniIndex.astro";
 
 const start = [
-  { href: "/docs/install.html", title: "Install", description: "Install the desktop application with cargo." },
+  { href: "/docs/install.html", title: "Install", description: "Try the browser editor, download the macOS alpha or build from source." },
   { href: "/docs/tutorial-first-glyph.html", title: "Draw a Glyph", description: "A tutorial: from an empty font to a saved, spaced letter." },
   { href: "/docs/opening.html", title: "Opening and Saving", description: "What opens, what converts, and how saving works." },
   { href: "/docs/concepts.html", title: "Concepts", description: "Sources, the em, outlines, and what interpolation needs." },
@@ -19,10 +19,10 @@ const editing = [
   { href: "/docs/masters.html", title: "Masters and Interpolation", description: "Work across a designspace." },
   { href: "/docs/spacing.html", title: "Spacing and Kerning", description: "Widths, metric keys, and kerning by dragging." },
   { href: "/docs/features.html", title: "Feature Code", description: "Edit features.fea, or generate it from names and anchors." },
-  { href: "/docs/color.html", title: "Color Fonts", description: "Palettes, layers, and COLRv0 or v1." },
+  { href: "/docs/color.html", title: "Color Fonts", description: "What survives a UFO save and which color controls are unavailable." },
   { href: "/docs/text.html", title: "Text and Shaping", description: "Type in context, including Arabic and other RTL scripts." },
   { href: "/docs/font-info.html", title: "Font Info", description: "Names, vertical metrics, and hinting values." },
-  { href: "/docs/checking.html", title: "Checking a Font", description: "Compare masters, measure weights, verify joining." },
+  { href: "/docs/checking.html", title: "Checking a Font", description: "Run QA checks, compare masters and verify joining." },
 ];
 
 const localAi = [
@@ -32,7 +32,7 @@ const localAi = [
   { href: "/docs/type-design.html", title: "Type Design with Agents", description: "A compact design brief, drawing theory, reference selection, curve review, and proof workflow." },
   { href: "/docs/experiments.html", title: "Experiment Versions", description: "Fork live designs, compare proofs, and apply selected glyph or kerning changes safely." },
   { href: "/docs/local-models.html", title: "Local Models", description: "Run an experimental model on your machine, over your own sources." },
-  { href: "/docs/local-ai-setup.html", title: "Set Up Local AI", description: "Install two programs, clone the demo repo, and train your first model in five minutes." },
+  { href: "/docs/local-ai-setup.html", title: "Set Up Local AI", description: "Set up a local model and review proposed edits." },
 ];
 
 const learn = [
@@ -80,7 +80,7 @@ const reference = [
       </p>
       <p class="callout">
         These pages describe the Runebender desktop application.
-        The <a href="/wasm-editor/">WASM editor</a> opens your UFO or designspace folder, downloads editable sources, and can recover interrupted editing sessions.
+        The <a href="/wasm-editor/">WASM editor</a> starts with Virtua Grotesk. Double-click a glyph, move a point and try Undo. Use File → Save As to keep an editable copy.
       </p>
       <p>
         If you are using an AI agent, start with <a href="/llms.txt">the short agent map</a> or <a href="/docs/agents.html">Agents</a>.

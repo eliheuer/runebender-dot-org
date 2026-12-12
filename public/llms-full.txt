@@ -23,15 +23,19 @@ Download the macOS alpha or build Runebender with Cargo.
 
 ### Install Runebender
 
+To try Runebender without installing anything, [open Virtua Grotesk in the browser](/wasm-editor/).
+The browser editor follows development and may include features released after the packaged alpha.
+Work on a copy of your font.
+
 For the native macOS application and its release status, see [Downloads](/download.html).
 The Apple Silicon DMG includes its runtime resources and does not require Rust or Homebrew.
 Follow the download page's platform requirements for the specific release.
 
-For an experimental source installation, install Rust with [rustup](https://rustup.rs), then install the tagged alpha:
+For an experimental source installation, install Rust with [rustup](https://rustup.rs), then build the current development version with Rust 1.100.1 or newer.
 
 ```sh
-rustup toolchain install 1.96
-cargo +1.96 install --git https://github.com/fontgarden/runebender --tag v0.1.0-alpha.1 --locked
+rustup toolchain install 1.100.1
+cargo +1.100.1 install --git https://github.com/fontgarden/runebender --locked
 runebender path/to/Font.designspace
 ```
 
@@ -39,7 +43,7 @@ The package and executable are runebender. Run it without arguments to
 open the editor. Subcommands such as runebender info Font.ufo --json
 and runebender mcp --live run without opening a window.
 
-Use Rust 1.96 or newer. Runebender opens UFO and designspace sources.
+Runebender opens UFO and designspace sources.
 Start without a path to open a font through File → Open.
 
 Runebender is alpha software. Keep your sources in version control.
@@ -88,7 +92,7 @@ Cargo uses the repository's pinned toolchain. See
 For an optimized local build that favors shorter rebuilds while working on the UI, use:
 
 ```sh
-cargo run --profile fast --locked -- path/to/Font.designspace
+cargo run --profile local-release --locked -- path/to/Font.designspace
 ```
 
 Its first build fills a separate cache, and later builds reuse incremental compilation data.
@@ -625,9 +629,10 @@ Glyph menu:
 - Remove Glyph: Deletes it from every master.
 - Generate Missing Glyphs: Adds every glyph that the selected coverage filter in the left panel is missing, named and encoded, to every master.
 
-Each coverage filter in the left panel shows how many of its glyphs
-the font has. Select a filter that is short, then run Glyph → Generate
-Missing Glyphs.
+To add just a few glyphs in the [browser editor](/wasm-editor/), click the count beside an incomplete coverage filter in the sidebar.
+The Missing Glyphs popover shows the characters and their glyph names.
+Select the rows you want, check the count on Generate and click it to add your selection.
+Use Select All to include the entire list.
 
 ### Name, Unicode, Groups
 
@@ -1179,9 +1184,9 @@ Shaping section:
 
 ### Connected Scripts
 
-Cursive scripts need the joining forms of each letter: initial,
-medial, final, and isolated. Shaping engines find them by glyph name,
-so a misnamed glyph looks to them like a missing one.
+Arabic letters can take different forms depending on their neighbors.
+The shaping engine uses the font's OpenType rules to select the appropriate form.
+If the wrong shape appears, check the substitutions in the compiled font.
 
 Glyph → Check Joining measures rather than eyeballs. For every
 positional form it measures the connecting stroke at the joining
@@ -1324,6 +1329,18 @@ See [Known limitations](/docs/known-limitations.html).
 https://runebender.org/docs/checking.html
 
 The editor measures what it could ask you to eyeball: stem weights, compatibility, joining, curvature.
+
+### Run Font Checks
+
+In the [browser editor](/wasm-editor/), open Google Fonts QA, select a profile and choose Run QA Checks.
+The browser loads the checks on first use.
+Review the results, edit the source and run the checks again before [exporting](/docs/exporting.html).
+
+For Google Fonts, Universal and OpenType checks in the current native development build or CLI, install Fontspector separately and make sure it is on your PATH.
+
+```sh
+cargo install fontspector --locked
+```
 
 ### Across Masters
 
@@ -1477,7 +1494,7 @@ A successful image transport does not prove the model inspected it; verify that 
 runebender mcp --font /absolute/path/Font.designspace works on saved sources and cannot see an unsaved canvas edit.
 The browser editor does not host the native live endpoint.
 MCP tool schemas and availability are authoritative through tools/list in the current connection.
-For implementation details, inspect the current [automation source](https://github.com/fontgarden/runebender/tree/main/src/automation) and [application live adapter](https://github.com/fontgarden/runebender/tree/main/src/application/platform).
+For implementation details, inspect the current [automation source](https://github.com/fontgarden/runebender/tree/main/crates/runebender_core/src/automation) and [application live adapter](https://github.com/fontgarden/runebender/tree/main/src/application/services/live).
 The [known limitations](/docs/known-limitations.html) page records platform and validation boundaries.
 
 
@@ -2008,7 +2025,7 @@ Everything runs on your machine. No account, no API key, and nothing is sent any
 Install the editor from the [macOS DMG](/download.html), or build it from source. Either way, the model runs in a second program, llama-server from [llama.cpp](https://github.com/ggml-org/llama.cpp), which 0.1.0-alpha.1 does not include. On a Mac, Homebrew is the simplest route; on Linux, unpack a [prebuilt release](https://github.com/ggml-org/llama.cpp/releases) and point the editor at it.
 
     brew install llama.cpp
-    cargo install --git https://github.com/fontgarden/runebender
+    cargo install --locked --git https://github.com/fontgarden/runebender
     export RUNEBENDER_LLAMA_SERVER=/path/to/llama-server
 
 The second command is the source build, for those not using the DMG. The third is for a server that is not on your PATH. The editor looks beside its own binary, then at RUNEBENDER_LLAMA_SERVER, then on PATH and in Homebrew's folders, so an app opened from the Finder finds a Homebrew install without any setting.
@@ -2564,7 +2581,10 @@ The output is exports/.ttf in the directory that holds your
 source. For Font.designspace, that is exports/Font.ttf. The footer
 says where the file went, or why the export failed.
 
-In the browser, Export downloads the TTF file.
+In the [browser editor](/wasm-editor/), choose File → Export for a TTF or File → Export WOFF2 for a web font.
+The download includes edits made before you started the export.
+If you keep editing while the font compiles, export again to include those changes.
+Use Save As to keep editable sources.
 
 ### How It Compiles
 
@@ -2689,9 +2709,9 @@ markStyle is fill or border; pointStyle is fill or ring.
 markOutline, markInk, and pointOutline are optional colors; pointHalo is a boolean.
 All seven named Rainbow marks must remain in rainbow.marks exactly once, because glyph mark names are saved font metadata.
 
-Start a color change at the use site under src/application/view/, then follow its named color in src/application/design/theme.rs to the file's surfaces, text, or roles section.
-src/ui/theme.rs is the toolkit-independent parser and resolver.
-src/application/platform/themes.rs discovers native files.
+Start a color change at the use site under src/application/views/, then follow its named color in src/application/design/theme.rs to the file's surfaces, text, or roles section.
+crates/runebender_core/src/ui/theme.rs is the toolkit-independent parser and resolver.
+src/application/services/fs/themes.rs discovers native files.
 Check Gray and Light captures at the same size after a built-in change.
 
 ## Sharing and external desktop themes
@@ -2794,11 +2814,11 @@ What to check when the editor will not build, will not open a font, or does some
 ### It Will Not Build
 
 Build in a clone to use the pinned toolchain, or pass +stable when installing.
-Runebender requires Rust 1.96 or newer. Check the repository README for your
+Runebender requires Rust 1.100.1 or newer. Check the repository README for your
 platform's system libraries.
 
 ```sh
-cargo install --git https://github.com/fontgarden/runebender
+cargo install --locked --git https://github.com/fontgarden/runebender
 ```
 
 If it still fails, include the first compiler error, Rust version, operating
@@ -2807,7 +2827,8 @@ system, and application revision in your report.
 ### A Font Will Not Open
 
 Runebender opens .designspace files, .ufo directories, and folders
-that hold them. It does not open compiled .ttf or .otf files.
+that hold them. The desktop editor can also [import compiled fonts](/docs/opening.html) as editable UFOs.
+In the browser, choose the folder containing the designspace and its masters, or select a UFO folder.
 
 A designspace that names a master file which is not there will not
 open. Check the filename of each source in the designspace.
@@ -2826,12 +2847,9 @@ differ between masters without being visible.
 
 ### A Word Does Not Join
 
-Cursive scripts find their joining forms by glyph name. A misnamed
-glyph looks to a shaping engine like a missing one.
-
-Run Glyph → Check Joining. It reports which of the initial, medial,
-final, and isolated forms are present and whether the names follow
-the expected convention.
+If the wrong forms appear, check the positional glyphs and the OpenType substitutions in your [feature code](/docs/features.html).
+If the forms are correct but their strokes leave gaps, use Glyph → Check Joining to compare the connections.
+See [Text and Shaping](/docs/text.html).
 
 ### The Browser Build
 
@@ -2857,9 +2875,9 @@ evidence there is.
 ## Architecture
 https://runebender.org/docs/architecture.html
 
-One application package with a reusable font engine and a shared browser view tree.
+A Rust workspace with a reusable font engine and a shared browser view tree.
 
-Runebender's root runebender Cargo package builds the native editor, headless commands, and font-engine library.
+Runebender's root runebender Cargo package builds the native editor, headless commands, and a library that re-exports the font engine.
 The separate web/ Cargo workspace reuses the application view tree with an in-memory browser host.
 The host presents the shared scene through WebGPU, then WebGL2, with a CPU renderer using Canvas2D as the final fallback.
 A renderer switch preserves the open project, selection, and undo history.
@@ -2870,17 +2888,18 @@ Sibling repositories are independent projects.
 
 | Path | Responsibility |
 | --- | --- |
-| src/lib.rs | Font-engine module root. |
+| crates/runebender_core/src/lib.rs | Font-engine module root. |
+| crates/runebender_editor/src/ | Headless sessions, commands, tools, and canvas scene. |
 | src/main.rs | Executable composition root. |
-| src/font/ | Canonical Project, source operations, history, persistence, interpolation, and compilation. |
-| src/outline/, src/text/, src/analysis/ | Reusable geometry, shaping, and measurement. |
-| src/formats/ | Source-format adapters and persistent metadata. |
-| src/automation/ | Agent and live-editor operation contracts. |
-| src/workflows/, src/ui/ | Saved workflows and toolkit-independent editor data. |
-| src/application/editor/ | User intent, commands, sessions, and tools. |
-| src/application/view/ | Xilem views, panels, and canvas. |
+| crates/runebender_core/src/font/ | Canonical Project, source operations, history, persistence, interpolation, and compilation. |
+| crates/runebender_core/src/outline/, crates/runebender_core/src/text/, crates/runebender_core/src/analysis/ | Reusable geometry, shaping, and measurement. |
+| crates/runebender_core/src/formats/ | Source-format adapters and persistent metadata. |
+| crates/runebender_core/src/automation/ | Agent and live-editor operation contracts. |
+| crates/runebender_core/src/workflows/, crates/runebender_core/src/ui/ | Saved workflows and toolkit-independent editor data. |
+| src/application/controller/ | User intent, commands, sessions, and tools. |
+| src/application/views/ | Xilem views, panels, and canvas. |
 | src/application/design/ | Theme palette, design tokens, control states, and recipes. |
-| src/application/platform/ | Files, dialogs, watching, live IPC, and screenshots. |
+| src/application/services/ | Files, dialogs, watching, live IPC, and screenshots. |
 | web/ | Browser host for the shared widgets. |
 
 Read the relevant module header before changing code.
@@ -2902,12 +2921,12 @@ Native and browser editing use the same canonical operations.
 
 | Change | Start with |
 | --- | --- |
-| Editor tool or shortcut | src/application/editor/tools/, src/application/actions.rs |
-| Canvas or panel | src/application/view/canvas/, src/application/view/panels/ |
+| Editor tool or shortcut | crates/runebender_editor/src/tools.rs, src/application/command/ |
+| Canvas or panel | src/application/views/modes/, src/application/views/panels/ |
 | Theme or reusable control | assets/themes/default/, src/application/design/theme.rs, design/tokens.rs, design/recipes/ |
-| Glyph outline or interpolation | src/outline/, src/font/ |
-| UFO or Designspace preservation | src/font/persistence/, src/formats/ |
-| Live agent tool | src/automation/, src/application/platform/live*.rs |
+| Glyph outline or interpolation | crates/runebender_core/src/outline/, crates/runebender_core/src/font/ |
+| UFO or Designspace preservation | crates/runebender_core/src/font/persistence/, crates/runebender_core/src/formats/ |
+| Live agent tool | crates/runebender_core/src/automation/, src/application/services/live/ |
 | Browser behavior | web/, then the shared application source |
 
 The full file tree is in the [source repository](https://github.com/fontgarden/runebender).
@@ -2921,18 +2940,18 @@ Build and contribute to Runebender.
 
 ### Source and Build
 
-[runebender](https://github.com/fontgarden/runebender) contains the editor and its font engine in the root Cargo package.
+[runebender](https://github.com/fontgarden/runebender) contains the editor and its font engine in the root Cargo workspace.
 The repository pins its Rust toolchain.
 Start with its AGENTS.md, then use [Code Layout](/docs/code-layout.html) and the [architecture guide](/docs/architecture.html) to find the right module.
 
 ```sh
 git clone https://github.com/fontgarden/runebender
 cd runebender
-cargo run --profile fast --locked -- path/to/Font.designspace
+cargo run --profile local-release --locked -- path/to/Font.designspace
 ```
 
-The fast profile is intended for local UI development.
-Cargo builds when needed, then launches the editor; the executable is target/fast/runebender.
+The local-release profile is intended for local UI development.
+Cargo builds when needed, then launches the editor; the executable is target/local-release/runebender.
 This profile keeps release's optimization level and disabled debug assertions, while disabling LTO and enabling incremental compilation with 16 code-generation units to favor shorter rebuilds.
 The first build fills a separate cache.
 Runtime performance may differ from release, so use cargo run --release --locked -- path/to/Font.designspace for release performance comparisons.
@@ -2941,7 +2960,8 @@ The --locked flag keeps dependency versions fixed to the committed Cargo.lock.
 ### Checks
 
 Use focused checks while iterating and run broader checks relevant to the change before finishing.
-The full native CI suite is:
+For the current CI suite and prerequisites, see the [contributor guide](https://github.com/fontgarden/runebender/blob/main/docs/CONTRIBUTING.md).
+Common checks include
 
 ```sh
 cargo fmt --all --check
@@ -2954,7 +2974,7 @@ cargo deny --locked check advisories
 ```
 
 On laptops and hosts with less than 24 GiB of RAM, set CARGO_BUILD_JOBS=2 and run one build or browser check at a time.
-Follow the [repository instructions](https://github.com/fontgarden/runebender/blob/main/AGENTS.md#build-and-test) for cleanup after verification.
+Follow the [repository instructions](https://github.com/fontgarden/runebender/blob/main/AGENTS.md) for cleanup after verification.
 The root toolchain is pinned in rust-toolchain.toml.
 CI runs on Linux and macOS with warnings denied.
 Windows has a diagnostic workflow; see [Known limitations](/docs/known-limitations.html).
@@ -2977,7 +2997,7 @@ https://runebender.org/docs/code-layout.html
 
 Find the current implementation in the runebender repository.
 
-### One Application Package
+### Workspace
 
 The root runebender Cargo package contains the native editor, headless commands, and reusable font engine.
 The browser host is a separate Cargo workspace under web/ and reuses the editor sources.
@@ -2987,14 +3007,14 @@ The complete [architecture guide](/docs/architecture.html) is the source map and
 
 | Area | Source |
 | --- | --- |
-| Executable and CLI | src/main.rs, src/application/cli.rs |
-| Native application state and editing | src/application/workspace.rs, src/application/editor/ |
-| Views, canvas, and controls | src/application/view/, src/application/widgets/ |
-| Platform adapters | src/application/platform/ |
-| Canonical document and persistence | src/font/ |
-| Agent and live editing contracts | src/automation/ |
-| Outline, text, formats, and analysis | src/outline/, src/text/, src/formats/, src/analysis/ |
-| Toolkit-independent UI data and workflows | src/ui/, src/workflows/ |
+| Executable and CLI | src/main.rs, src/cli/ |
+| Native application state and editing | src/application/state/workspace/, src/application/controller/ |
+| Views, canvas, and controls | src/application/views/, src/application/widgets/ |
+| Platform adapters | src/application/services/ |
+| Canonical document and persistence | crates/runebender_core/src/font/ |
+| Agent and live editing contracts | crates/runebender_core/src/automation/ |
+| Outline, text, formats, and analysis | crates/runebender_core/src/outline/, crates/runebender_core/src/text/, crates/runebender_core/src/formats/, crates/runebender_core/src/analysis/ |
+| Toolkit-independent UI data and workflows | crates/runebender_core/src/ui/, crates/runebender_core/src/workflows/ |
 | Browser host | web/ |
 
 The in-memory document is font::project::Project.
@@ -3063,8 +3083,8 @@ What it is:
 ### Files
 
 Formats:
-- What can it open?: UFO, designspace, .glyphs, .glyphspackage, and compiled .ttf or .otf. See Opening and Saving.
-- Can it write .glyphs?: No. Glyphs files are converted to UFO on the way in, and you work on the converted files.
+- What can it open?: UFO, designspace, .glyphs, .glyphspackage, Fontra folders, Python .babelfont directories, and compiled .ttf or .otf. See Opening and Saving.
+- Can it write .glyphs?: The desktop editor works on converted UFO sources and supports limited write-back. Check the preservation limits first.
 - Will it overwrite my .ttf?: No. A compiled font opens as a UFO in memory, and saving writes that UFO beside the binary.
 - Does it read FontLab or FontForge sources?: No.
 - Can another editor open what it saves?: Yes. It writes standard UFO, and uses the glyphsLib keys for Glyphs-compatible data rather than inventing its own. See File Format.
@@ -3072,18 +3092,18 @@ Formats:
 ### Running It
 
 Install and launch:
-- Is there a download?: Not yet. Build runebender with cargo. See Install.
+- Is there a download?: Yes. Download the signed macOS alpha for Apple Silicon or build from source. See Install.
 - Can I use it in a browser?: Yes. The WASM editor opens UFO and designspace folders and downloads editable sources as a ZIP. In browsers with folder write permission, Save writes back to your original folder.
-- Windows and Linux?: The code is cross-platform and builds there, but macOS is where it is used daily and where problems get found first.
+- Windows and Linux?: Linux users can build from source. Windows desktop startup has failed in CI. See Known limitations.
 
 ### Drawing
 
 Common confusions:
 - Why will my glyph not interpolate?: The masters disagree about contour count, point count, point order, or start point. See Concepts and Checking a Font.
 - What is a hyperbezier?: A curve defined by the points you place, with the handles solved rather than positioned. Convert to cubics before handing the source to a tool that expects them.
-- Why does my Arabic not join?: Usually glyph names. Shaping engines find joining forms by name. Run Glyph → Check Joining. See Text and Shaping.
+- Why does my Arabic not join?: Check the positional forms and OpenType substitutions. For gaps between connected strokes, run Glyph → Check Joining. See Text and Shaping.
 - Can I script it?: Yes. The native Scripts workflow supports optional Python recipes, and saved-source scripts can work beside the editor. See Scripting.
-- Does it use AI?: It can run a model on your machine, over your sources, with nothing sent anywhere. One job so far: proposing a heavier master from a lighter one. It is experimental and often wrong. See Local Models.
+- Does it use AI?: Local models are optional in the native editor. Review proposed edits in a proof before applying them. See Local Models.
 
 ### Getting Help
 

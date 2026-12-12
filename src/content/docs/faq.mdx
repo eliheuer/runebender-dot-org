@@ -28,8 +28,8 @@ import DocSection from "../../components/DocSection.astro";
 <table>
   <caption>Formats</caption>
   <tbody>
-    <tr><th>What can it open?</th><td>UFO, designspace, <code>.glyphs</code>, <code>.glyphspackage</code>, and compiled <code>.ttf</code> or <code>.otf</code>. See <a href="/docs/opening.html">Opening and Saving</a>.</td></tr>
-    <tr><th>Can it write .glyphs?</th><td>No. Glyphs files are converted to UFO on the way in, and you work on the converted files.</td></tr>
+    <tr><th>What can it open?</th><td>UFO, designspace, <code>.glyphs</code>, <code>.glyphspackage</code>, Fontra folders, Python <code>.babelfont</code> directories, and compiled <code>.ttf</code> or <code>.otf</code>. See <a href="/docs/opening.html">Opening and Saving</a>.</td></tr>
+    <tr><th>Can it write .glyphs?</th><td>The desktop editor works on converted UFO sources and supports limited write-back. Check the <a href="/docs/opening.html">preservation limits</a> first.</td></tr>
     <tr><th>Will it overwrite my .ttf?</th><td>No. A compiled font opens as a UFO in memory, and saving writes that UFO beside the binary.</td></tr>
     <tr><th>Does it read FontLab or FontForge sources?</th><td>No.</td></tr>
     <tr><th>Can another editor open what it saves?</th><td>Yes. It writes standard UFO, and uses the glyphsLib keys for Glyphs-compatible data rather than inventing its own. See <a href="/docs/format.html">File Format</a>.</td></tr>
@@ -43,9 +43,9 @@ import DocSection from "../../components/DocSection.astro";
 <table>
   <caption>Install and launch</caption>
   <tbody>
-    <tr><th>Is there a download?</th><td>Not yet. Build runebender with cargo. See <a href="/docs/install.html">Install</a>.</td></tr>
+    <tr><th>Is there a download?</th><td>Yes. <a href="/download.html">Download the signed macOS alpha</a> for Apple Silicon or build from source. See <a href="/docs/install.html">Install</a>.</td></tr>
     <tr><th>Can I use it in a browser?</th><td>Yes. The <a href="/wasm-editor/">WASM editor</a> opens UFO and designspace folders and downloads editable sources as a ZIP. In browsers with folder write permission, Save writes back to your original folder.</td></tr>
-    <tr><th>Windows and Linux?</th><td>The code is cross-platform and builds there, but macOS is where it is used daily and where problems get found first.</td></tr>
+    <tr><th>Windows and Linux?</th><td>Linux users can build from source. Windows desktop startup has failed in CI. See <a href="/docs/known-limitations.html">Known limitations</a>.</td></tr>
   </tbody>
 </table>
 
@@ -58,9 +58,9 @@ import DocSection from "../../components/DocSection.astro";
   <tbody>
     <tr><th>Why will my glyph not interpolate?</th><td>The masters disagree about contour count, point count, point order, or start point. See <a href="/docs/concepts.html">Concepts</a> and <a href="/docs/checking.html">Checking a Font</a>.</td></tr>
     <tr><th>What is a hyperbezier?</th><td>A curve defined by the points you place, with the handles solved rather than positioned. Convert to cubics before handing the source to a tool that expects them.</td></tr>
-    <tr><th>Why does my Arabic not join?</th><td>Usually glyph names. Shaping engines find joining forms by name. Run Glyph → Check Joining. See <a href="/docs/text.html">Text and Shaping</a>.</td></tr>
+    <tr><th>Why does my Arabic not join?</th><td>Check the positional forms and OpenType substitutions. For gaps between connected strokes, run Glyph → Check Joining. See <a href="/docs/text.html">Text and Shaping</a>.</td></tr>
     <tr><th>Can I script it?</th><td>Yes. The native Scripts workflow supports optional Python recipes, and saved-source scripts can work beside the editor. See <a href="/docs/scripting.html">Scripting</a>.</td></tr>
-    <tr><th>Does it use AI?</th><td>It can run a model on your machine, over your sources, with nothing sent anywhere. One job so far: proposing a heavier master from a lighter one. It is experimental and often wrong. See <a href="/docs/local-models.html">Local Models</a>.</td></tr>
+    <tr><th>Does it use AI?</th><td>Local models are optional in the native editor. Review proposed edits in a proof before applying them. See <a href="/docs/local-models.html">Local Models</a>.</td></tr>
   </tbody>
 </table>
 

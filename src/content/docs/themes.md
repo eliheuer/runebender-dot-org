@@ -95,9 +95,9 @@ Circular mark swatches and icons retain their own shapes.
 `markOutline`, `markInk`, and `pointOutline` are optional colors; `pointHalo` is a boolean.
 All seven named Rainbow marks must remain in `rainbow.marks` exactly once, because glyph mark names are saved font metadata.
 
-Start a color change at the use site under `src/application/view/`, then follow its named color in `src/application/design/theme.rs` to the file's `surfaces`, `text`, or `roles` section.
-`src/ui/theme.rs` is the toolkit-independent parser and resolver.
-`src/application/platform/themes.rs` discovers native files.
+Start a color change at the use site under `src/application/views/`, then follow its named color in `src/application/design/theme.rs` to the file's `surfaces`, `text`, or `roles` section.
+`crates/runebender_core/src/ui/theme.rs` is the toolkit-independent parser and resolver.
+`src/application/services/fs/themes.rs` discovers native files.
 Check Gray and Light captures at the same size after a built-in change.
 
 ## Sharing and external desktop themes

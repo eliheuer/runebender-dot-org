@@ -64,9 +64,9 @@ shaped.
 
 <DocSection title="Connected Scripts">
 
-Cursive scripts need the joining forms of each letter: initial,
-medial, final, and isolated. Shaping engines find them by glyph name,
-so a misnamed glyph looks to them like a missing one.
+Arabic letters can take different forms depending on their neighbors.
+The shaping engine uses the font's OpenType rules to select the appropriate form.
+If the wrong shape appears, check the substitutions in the compiled font.
 
 Glyph → Check Joining measures rather than eyeballs. For every
 positional form it measures the connecting stroke at the joining

@@ -1,13 +1,13 @@
 ---
 title: "Architecture"
-lede: "One application package with a reusable font engine and a shared browser view tree."
+lede: "A Rust workspace with a reusable font engine and a shared browser view tree."
 status: "Alpha"
 stability: "Verify file paths against the current source"
 order: 26
 description: "The Runebender source map and ownership boundaries."
 ---
 
-Runebender's root `runebender` Cargo package builds the native editor, headless commands, and font-engine library.
+Runebender's root `runebender` Cargo package builds the native editor, headless commands, and a library that re-exports the font engine.
 The separate `web/` Cargo workspace reuses the application view tree with an in-memory browser host.
 The host presents the shared scene through WebGPU, then WebGL2, with a CPU renderer using Canvas2D as the final fallback.
 A renderer switch preserves the open project, selection, and undo history.
@@ -18,17 +18,18 @@ Sibling repositories are independent projects.
 
 | Path | Responsibility |
 | --- | --- |
-| `src/lib.rs` | Font-engine module root. |
+| `crates/runebender_core/src/lib.rs` | Font-engine module root. |
+| `crates/runebender_editor/src/` | Headless sessions, commands, tools, and canvas scene. |
 | `src/main.rs` | Executable composition root. |
-| `src/font/` | Canonical `Project`, source operations, history, persistence, interpolation, and compilation. |
-| `src/outline/`, `src/text/`, `src/analysis/` | Reusable geometry, shaping, and measurement. |
-| `src/formats/` | Source-format adapters and persistent metadata. |
-| `src/automation/` | Agent and live-editor operation contracts. |
-| `src/workflows/`, `src/ui/` | Saved workflows and toolkit-independent editor data. |
-| `src/application/editor/` | User intent, commands, sessions, and tools. |
-| `src/application/view/` | Xilem views, panels, and canvas. |
+| `crates/runebender_core/src/font/` | Canonical `Project`, source operations, history, persistence, interpolation, and compilation. |
+| `crates/runebender_core/src/outline/`, `crates/runebender_core/src/text/`, `crates/runebender_core/src/analysis/` | Reusable geometry, shaping, and measurement. |
+| `crates/runebender_core/src/formats/` | Source-format adapters and persistent metadata. |
+| `crates/runebender_core/src/automation/` | Agent and live-editor operation contracts. |
+| `crates/runebender_core/src/workflows/`, `crates/runebender_core/src/ui/` | Saved workflows and toolkit-independent editor data. |
+| `src/application/controller/` | User intent, commands, sessions, and tools. |
+| `src/application/views/` | Xilem views, panels, and canvas. |
 | `src/application/design/` | Theme palette, design tokens, control states, and recipes. |
-| `src/application/platform/` | Files, dialogs, watching, live IPC, and screenshots. |
+| `src/application/services/` | Files, dialogs, watching, live IPC, and screenshots. |
 | `web/` | Browser host for the shared widgets. |
 
 Read the relevant module header before changing code.
@@ -50,12 +51,12 @@ Native and browser editing use the same canonical operations.
 
 | Change | Start with |
 | --- | --- |
-| Editor tool or shortcut | `src/application/editor/tools/`, `src/application/actions.rs` |
-| Canvas or panel | `src/application/view/canvas/`, `src/application/view/panels/` |
+| Editor tool or shortcut | `crates/runebender_editor/src/tools.rs`, `src/application/command/` |
+| Canvas or panel | `src/application/views/modes/`, `src/application/views/panels/` |
 | Theme or reusable control | `assets/themes/default/`, `src/application/design/theme.rs`, `design/tokens.rs`, `design/recipes/` |
-| Glyph outline or interpolation | `src/outline/`, `src/font/` |
-| UFO or Designspace preservation | `src/font/persistence/`, `src/formats/` |
-| Live agent tool | `src/automation/`, `src/application/platform/live*.rs` |
+| Glyph outline or interpolation | `crates/runebender_core/src/outline/`, `crates/runebender_core/src/font/` |
+| UFO or Designspace preservation | `crates/runebender_core/src/font/persistence/`, `crates/runebender_core/src/formats/` |
+| Live agent tool | `crates/runebender_core/src/automation/`, `src/application/services/live/` |
 | Browser behavior | `web/`, then the shared application source |
 
 The full file tree is in the [source repository](https://github.com/fontgarden/runebender).

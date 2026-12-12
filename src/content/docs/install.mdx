@@ -11,15 +11,19 @@ import DocSection from "../../components/DocSection.astro";
 
 <DocSection title="Install Runebender">
 
+To try Runebender without installing anything, [open Virtua Grotesk in the browser](/wasm-editor/).
+The browser editor follows development and may include features released after the packaged alpha.
+Work on a copy of your font.
+
 For the native macOS application and its release status, see [Downloads](/download.html).
 The Apple Silicon DMG includes its runtime resources and does not require Rust or Homebrew.
 Follow the download page's platform requirements for the specific release.
 
-For an experimental source installation, install Rust with [rustup](https://rustup.rs), then install the tagged alpha:
+For an experimental source installation, install Rust with [rustup](https://rustup.rs), then build the current development version with Rust 1.100.1 or newer.
 
 ```sh
-rustup toolchain install 1.96
-cargo +1.96 install --git https://github.com/fontgarden/runebender --tag v0.1.0-alpha.1 --locked
+rustup toolchain install 1.100.1
+cargo +1.100.1 install --git https://github.com/fontgarden/runebender --locked
 runebender path/to/Font.designspace
 ```
 
@@ -27,7 +31,7 @@ The package and executable are `runebender`. Run it without arguments to
 open the editor. Subcommands such as `runebender info Font.ufo --json`
 and `runebender mcp --live` run without opening a window.
 
-Use Rust 1.96 or newer. Runebender opens UFO and designspace sources.
+Runebender opens UFO and designspace sources.
 Start without a path to open a font through File → Open.
 
 Runebender is alpha software. Keep your sources in version control.
@@ -80,7 +84,7 @@ Cargo uses the repository's pinned toolchain. See
 For an optimized local build that favors shorter rebuilds while working on the UI, use:
 
 ```sh
-cargo run --profile fast --locked -- path/to/Font.designspace
+cargo run --profile local-release --locked -- path/to/Font.designspace
 ```
 
 Its first build fills a separate cache, and later builds reuse incremental compilation data.

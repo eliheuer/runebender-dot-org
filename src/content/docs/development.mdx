@@ -11,18 +11,18 @@ import DocSection from "../../components/DocSection.astro";
 
 <DocSection title="Source and Build">
 
-[runebender](https://github.com/fontgarden/runebender) contains the editor and its font engine in the root Cargo package.
+[runebender](https://github.com/fontgarden/runebender) contains the editor and its font engine in the root Cargo workspace.
 The repository pins its Rust toolchain.
 Start with its `AGENTS.md`, then use [Code Layout](/docs/code-layout.html) and the [architecture guide](/docs/architecture.html) to find the right module.
 
 ```sh
 git clone https://github.com/fontgarden/runebender
 cd runebender
-cargo run --profile fast --locked -- path/to/Font.designspace
+cargo run --profile local-release --locked -- path/to/Font.designspace
 ```
 
-The `fast` profile is intended for local UI development.
-Cargo builds when needed, then launches the editor; the executable is `target/fast/runebender`.
+The `local-release` profile is intended for local UI development.
+Cargo builds when needed, then launches the editor; the executable is `target/local-release/runebender`.
 This profile keeps release's optimization level and disabled debug assertions, while disabling LTO and enabling incremental compilation with 16 code-generation units to favor shorter rebuilds.
 The first build fills a separate cache.
 Runtime performance may differ from release, so use `cargo run --release --locked -- path/to/Font.designspace` for release performance comparisons.
@@ -33,7 +33,8 @@ The `--locked` flag keeps dependency versions fixed to the committed `Cargo.lock
 <DocSection title="Checks">
 
 Use focused checks while iterating and run broader checks relevant to the change before finishing.
-The full native CI suite is:
+For the current CI suite and prerequisites, see the [contributor guide](https://github.com/fontgarden/runebender/blob/main/docs/CONTRIBUTING.md).
+Common checks include
 
 ```sh
 cargo fmt --all --check
@@ -46,7 +47,7 @@ cargo deny --locked check advisories
 ```
 
 On laptops and hosts with less than 24 GiB of RAM, set `CARGO_BUILD_JOBS=2` and run one build or browser check at a time.
-Follow the [repository instructions](https://github.com/fontgarden/runebender/blob/main/AGENTS.md#build-and-test) for cleanup after verification.
+Follow the [repository instructions](https://github.com/fontgarden/runebender/blob/main/AGENTS.md) for cleanup after verification.
 The root toolchain is pinned in `rust-toolchain.toml`.
 CI runs on Linux and macOS with warnings denied.
 Windows has a diagnostic workflow; see [Known limitations](/docs/known-limitations.html).

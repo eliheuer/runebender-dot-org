@@ -9,7 +9,7 @@ description: "A short map of Runebender's Rust source tree."
 
 import DocSection from "../../components/DocSection.astro";
 
-<DocSection title="One Application Package">
+<DocSection title="Workspace">
 
 The root `runebender` Cargo package contains the native editor, headless commands, and reusable font engine.
 The browser host is a separate Cargo workspace under `web/` and reuses the editor sources.
@@ -21,14 +21,14 @@ The complete [architecture guide](/docs/architecture.html) is the source map and
 
 | Area | Source |
 | --- | --- |
-| Executable and CLI | `src/main.rs`, `src/application/cli.rs` |
-| Native application state and editing | `src/application/workspace.rs`, `src/application/editor/` |
-| Views, canvas, and controls | `src/application/view/`, `src/application/widgets/` |
-| Platform adapters | `src/application/platform/` |
-| Canonical document and persistence | `src/font/` |
-| Agent and live editing contracts | `src/automation/` |
-| Outline, text, formats, and analysis | `src/outline/`, `src/text/`, `src/formats/`, `src/analysis/` |
-| Toolkit-independent UI data and workflows | `src/ui/`, `src/workflows/` |
+| Executable and CLI | `src/main.rs`, `src/cli/` |
+| Native application state and editing | `src/application/state/workspace/`, `src/application/controller/` |
+| Views, canvas, and controls | `src/application/views/`, `src/application/widgets/` |
+| Platform adapters | `src/application/services/` |
+| Canonical document and persistence | `crates/runebender_core/src/font/` |
+| Agent and live editing contracts | `crates/runebender_core/src/automation/` |
+| Outline, text, formats, and analysis | `crates/runebender_core/src/outline/`, `crates/runebender_core/src/text/`, `crates/runebender_core/src/formats/`, `crates/runebender_core/src/analysis/` |
+| Toolkit-independent UI data and workflows | `crates/runebender_core/src/ui/`, `crates/runebender_core/src/workflows/` |
 | Browser host | `web/` |
 
 The in-memory document is `font::project::Project`.
