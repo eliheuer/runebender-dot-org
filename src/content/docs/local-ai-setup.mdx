@@ -1,122 +1,62 @@
 ---
 title: "Set up local AI"
-lede: "Install the editor and a model server, put one chat model in a folder, and ask the editor about your font."
-status: "Chat, proofs and voice input work in 0.1.0-alpha.1; the model's judgment is feedback, not approval"
-stability: "Experimental; commands and model formats can change"
+lede: "Use Chat to ask a model running on your computer about the font you have open."
+status: "Desktop editor on macOS or Linux"
+stability: "Experimental. Review proposed edits in Proof view."
 order: 18.1
-description: "Install Runebender and llama-server, place a GGUF chat model under ~/Runebender/models, and use Chat and Proof with a model that runs on your computer."
+description: "Install llama-server, add a GGUF chat model, and inspect a glyph in Runebender."
 ---
 
 import DocSection from "../../components/DocSection.astro";
-import Callout from "../../components/Callout.astro";
-import CommandList from "../../components/CommandList.astro";
 
-<DocSection title="What You Need">
+<DocSection title="Install the editor and a model server" id="install-the-editor-and-a-model-server">
 
-A Mac with Apple Silicon, or a Linux PC with a GPU. Memory decides which model you can run: a 4B model needs about 4 GB free, the 26B and 35B models need 20 to 24 GB free. Disk: 3 GB for the small model, up to 22 GB for a large one.
+[Install Runebender](/docs/install.html).
+Chat uses `llama-server` from [llama.cpp](https://github.com/ggml-org/llama.cpp) to run the model.
 
-Everything runs on your machine. No account, no API key, and nothing is sent anywhere.
+On macOS, install it with Homebrew.
 
-</DocSection>
+```sh
+brew install llama.cpp
+```
 
-<DocSection title="Install the Editor and a Model Server">
-
-Install the editor from the [macOS DMG](/download.html), or build it from source. Either way, the model runs in a second program, `llama-server` from [llama.cpp](https://github.com/ggml-org/llama.cpp), which 0.1.0-alpha.1 does not include. On a Mac, Homebrew is the simplest route; on Linux, unpack a [prebuilt release](https://github.com/ggml-org/llama.cpp/releases) and point the editor at it.
-
-<CommandList commands={[
-  "brew install llama.cpp",
-  "cargo install --locked --git https://github.com/fontgarden/runebender",
-  "export RUNEBENDER_LLAMA_SERVER=/path/to/llama-server",
-]} />
-
-The second command is the source build, for those not using the DMG. The third is for a server that is not on your `PATH`. The editor looks beside its own binary, then at `RUNEBENDER_LLAMA_SERVER`, then on `PATH` and in Homebrew's folders, so an app opened from the Finder finds a Homebrew install without any setting.
-
-Without `llama-server`, the editor runs and edits fonts as usual. The Chat tab lists your models but a question ends with the note "Neither llama-server nor font-ml found; install one or set RUNEBENDER_LLAMA_SERVER" in the status line.
-
-<Callout>
-  Homebrew's `llama.cpp` and `whisper.cpp` share one library. Upgrade them together, `brew upgrade llama.cpp whisper.cpp`, never one alone, or the other stops loading models.
-</Callout>
+On Linux, unpack a [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases) and add the directory containing `llama-server` to your `PATH`.
 
 </DocSection>
 
-<DocSection title="Get a Chat Model">
+<DocSection title="Add a chat model" id="get-a-chat-model">
 
-A chat model is one GGUF file in its own folder under `~/Runebender/models`. The folder name is the name you see in the editor. Download a file from Hugging Face, rename it `model.gguf`, and put it in place:
+Download a GGUF chat model that fits in your computer’s available memory.
+For example, download `Qwen3.5-4B-UD-Q4_K_XL.gguf` from [Qwen3.5-4B on Hugging Face](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/main).
 
-<CommandList commands={[
-  "mkdir -p ~/Runebender/models/qwen3.5-4b",
-  "mv ~/Downloads/Qwen3.5-4B-UD-Q4_K_XL.gguf ~/Runebender/models/qwen3.5-4b/model.gguf",
-]} />
+Give each model its own folder under `~/Runebender/models`.
+The folder name appears in Chat.
 
-| Model | File | For |
-| --- | --- | --- |
-| [Qwen3.6-35B-A3B](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF) | `UD-Q4_K_XL`, 22 GB | The daily model on a 48 GB Mac: reliable tool use, about 40 words a second |
-| [Gemma 4 26B-A4B](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF) | `UD-Q4_K_XL`, 17 GB | A second opinion, slightly faster |
-| [Qwen3.5-4B](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) | `UD-Q4_K_XL`, 3 GB | Laptops with 8 to 16 GB; weaker at multi-step edits |
+```sh
+mkdir -p ~/Runebender/models/qwen3.5-4b
+mv ~/Downloads/Qwen3.5-4B-UD-Q4_K_XL.gguf ~/Runebender/models/qwen3.5-4b/model.gguf
+```
 
-Two optional files go beside the model. `model.json` sets the server's defaults for that model, such as `{"thinking": false, "temperature": 0.7}`; the keys are listed in [Local models](/docs/local-models.html). An `mmproj*.gguf` file from the same Hugging Face repository is the vision projector: with it, the model can look at proof pictures.
+For a vision model, place the matching `mmproj*.gguf` file beside `model.gguf` so the model can inspect proof images.
 
 </DocSection>
 
-<DocSection title="Ask About Your Font">
+<DocSection title="Ask about your font" id="ask-about-your-font">
 
-<CommandList commands={[
-  "runebender path/to/MyFont.designspace",
-]} />
-
-Open the **Chat** tab in the left rail and pick the model with the chip under the text field. The first question loads the model, which takes about fifteen seconds; after that answers start at once. Begin with a specific request, such as "Inspect the selected glyph and explain its spacing."
-
-For a change, ask for a proposal: "Make the zero 64 units wider." The model reads the glyph and proposes an edit. Open **Proof** with the fourth button at the bottom left of the editor to see the proposal beside the current drawing, in Compare, Toggle, Waterfall or Text. Apply it from there if you agree, or return to the canvas and draw it your way. Nothing is applied or saved until you do it.
-
-A vision model can be asked to look: "Then ask for the proof images and tell me what changed." It is good at closed questions, which drawing is wider or which side moved, and poor at judging whether a drawing is good. Treat its assessment as feedback.
+1. Open a font and double-click a glyph.
+2. Open **Chat** in the left panel and select your model below the text field.
+3. Ask “What are the advance width and sidebearings of this glyph?” The first request loads the model.
+4. To try an edit, ask for a proposal. Open **Proof view** in the glyph editor footer to compare the drawings, then choose **Apply glyph** or **Discard proposal**.
 
 </DocSection>
 
-<DocSection title="One Server for Several Programs">
+<DocSection title="Troubleshooting" id="recover-from-common-failures">
 
-A coding agent such as Pi or Hermes can use the same models. Run one `llama-server` in router mode over the models folder and every program shares it; a model is in memory once.
+- **The model is missing.** Check that the GGUF file sits one folder below `~/Runebender/models`. If you set `RUNEBENDER_MODELS`, check that directory instead. Reopen Runebender to rescan.
+- **Chat cannot find the server.** Run `llama-server --version`. If the executable is outside your `PATH`, set `RUNEBENDER_LLAMA_SERVER` to its absolute path and launch Runebender from the same shell.
+- **The model runs out of memory.** Try a smaller model or a smaller quantization of the same model.
 
-<CommandList commands={[
-  "llama-server --models-dir ~/Runebender/models --host 127.0.0.1 --port 8080",
-]} />
-
-The router lists every folder with a `model.gguf` and loads one the first time a program asks for it by name. When this server is running on port 8080, the editor's Chat uses it instead of starting its own. A `presets.ini` in the models folder gives each model its settings, one section per folder name; see [Local models](/docs/local-models.html). The server answers on this machine only and has no API key, so do not change the host.
-
-</DocSection>
-
-<DocSection title="Optional Pieces">
-
-- **Voice input.** `brew install whisper.cpp`, then put a [whisper.cpp model](https://huggingface.co/ggerganov/whisper.cpp) as `~/Runebender/models/whisper-small/model.bin`. The microphone button appears in Chat.
-- **Agents.** External agents connect to the live editor through `runebender mcp --live`; see [MCP and the live editor](/docs/mcp.html). The agent's own setup decides whether its model is local or remote.
-- **Review pictures for agents.** The `review_proof` tool renders through [Designbot](https://github.com/eliheuer/designbot), installed with `cargo install --git https://github.com/eliheuer/designbot designbot-cli`.
-- **Drawing models.** Local AI Shapes and Bolden use `font-ml` and its trained models, which are a separate install and a separate kind of model. The [runebender-local-ai-demo](https://github.com/eliheuer/runebender-local-ai-demo) repository walks through them.
-
-</DocSection>
-
-<DocSection title="Where Models Live">
-
-The editor reads `~/Runebender/models`, a visible folder you can open in Finder. `RUNEBENDER_MODELS` overrides it for one run, and `~/.runebender/model_paths` or `RUNEBENDER_MODEL_PATHS` lists extra folders, one per line. The older `~/.runebender/models` is still read.
-
-| Kind | Where | Files |
-| --- | --- | --- |
-| Chat model | `~/Runebender/models/<name>/` | `model.gguf`, optional `model.json`, optional `mmproj*.gguf` |
-| Speech model | `~/Runebender/models/whisper-<size>/` | `model.bin` |
-| Shapes model | `~/Runebender/models/shapes/` or `MyFont.models/shapes/` | `config.json`, `weights.safetensors`, `vocab.txt`, `manifest.json` |
-| Bolden model | `~/Runebender/models/bolden/` or `MyFont.models/` | `config.json`, `weights.safetensors`, `vocab.txt` |
-
-A chat model does not draw shapes, and a shapes model does not talk.
-
-</DocSection>
-
-<DocSection title="Recover from Common Failures">
-
-- **No model in the Chat picker:** the file must be named with a `.gguf` extension inside its own folder directly under `~/Runebender/models`. Check `RUNEBENDER_MODELS` if you set it.
-- **"Neither llama-server nor font-ml found":** install `llama-server`, or set `RUNEBENDER_LLAMA_SERVER` to its path, then ask again.
-- **The model fails to load after a Homebrew upgrade:** `brew upgrade llama.cpp whisper.cpp` together, then try again.
-- **Port 8080 is taken:** another program holds it. Stop that program, or let the editor start its own private server by leaving port 8080 alone.
-- **The first answer is slow:** the model is loading. The second answer is fast.
-- **A proposal changes nothing, or the model loops:** small models misname tool arguments. Ask again in plainer words, or pick a larger model.
-
-Continue with [Local models](/docs/local-models.html) for what the editor does with each model, and [Type design with agents](/docs/type-design.html) for the working method.
+See [Local models](/docs/local-models.html) for voice input, shared servers, and drawing models.
+To connect an external agent, see [MCP setup](/docs/mcp.html).
 
 </DocSection>

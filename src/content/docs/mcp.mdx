@@ -1,109 +1,73 @@
 ---
 title: "MCP"
-lede: "Connect an agent to the open native editor and its unsaved font."
-status: "Experimental; native macOS and Linux"
-stability: "Use tools/list for exact live schemas"
+lede: "Connect an AI agent to the desktop editor through the Model Context Protocol (MCP). The agent can inspect unsaved changes and propose edits."
+status: "Live connections require macOS or Linux."
+stability: "Experimental. Use tools/list to check the available tools."
 order: 17.1
-description: "Set up Runebender's live MCP connection and choose the right editing contract."
+description: "Set up a local MCP client, verify the connection, and review a proposed edit in Runebender."
 ---
 
 import DocSection from "../../components/DocSection.astro";
 
-<DocSection title="Set Up a Local Client">
+<DocSection title="Set up a local client" id="set-up-a-local-client">
 
-Install the current `runebender` binary and open a UFO or Designspace in the native editor.
-Then register it once:
+[Install the Runebender CLI](/docs/install.html) and open a UFO or Designspace in the desktop editor.
+Choose your client with `runebender mcp --help`.
+For example, to preview and then register [Google Antigravity](/docs/antigravity.html), run these commands in a terminal.
 
 ```sh
-runebender mcp --install
+runebender mcp --install antigravity --dry-run
+runebender mcp --install antigravity
 ```
 
-The installer registers the binary by absolute path in Claude Code, Codex, Claude Desktop, Cursor and Google Antigravity.
-To register only with Codex, run `runebender mcp --install codex`.
-Add `--dry-run` to see which settings files the command would update.
-For the Antigravity App or CLI, follow the [Gemini setup and spacing demo](/docs/antigravity.html).
-For other clients, add a local stdio server with the absolute path to the installed binary and the arguments `mcp --live`.
-The client owns model authentication, provider selection, and tool approval preferences.
-A hosted model may receive font data returned to the client.
+Replace `antigravity` with `claude-code`, `claude-desktop`, `codex`, `cursor`, `gemini-cli`, or `antigravity-desktop`.
+Omitting the client name updates every supported configuration.
+
+For other clients, add a local stdio server.
+Set the command to the absolute path returned by `command -v runebender` and the arguments to `mcp --live`.
+The client starts the server.
+If you use a hosted model, the client may send it font data.
 
 </DocSection>
 
-<DocSection title="Connect Read Only First">
+<DocSection title="Check the connection" id="connect-read-only-first">
 
-Ask the agent to list `editor_sessions`, connect with `editor_connect`, confirm the project and source, then inspect a named glyph without changing it.
-If more than one editor is open, identify the intended font before calling edit tools.
-A successful connection reports a document epoch, stable source identities, and the current document revision.
-A source's display index can change after reorder; use the returned source identity for guarded work.
-Opening another document replaces its endpoint, so list and connect again.
-A failed live connection never falls back to disk editing.
+Reload the client’s MCP settings and try this request.
 
-`editor_context` reports the active source, glyph, mode, selection identities, text settings, and busy-gesture state.
-These opaque identities are scoped to the document epoch and are not persistent IDs across save and reopen.
-`editor_select_points` replaces the native point selection by the canonical point identities `read_glyph` returns, and `editor_review` drives the Proof page: pin a Before, choose a comparison, switch Compare and Toggle.
-Both need a fresh `editor_context` revision and refuse a stale one.
+> List the open Runebender sessions. Connect to my font and report the active master, selected glyph, and advance width. Make no changes.
 
-</DocSection>
+If several fonts are open, specify the project by name.
+The agent uses `editor_sessions`, `editor_connect`, `editor_context`, and `read_glyph`.
+Reconnect after opening another font.
 
-<DocSection title="Choose an Edit Contract">
-
-| Contract | Behavior |
-| --- | --- |
-| `propose_edits` and `proposal_install` | Prepare a revision-checked proposal, review it, then explicitly install it. |
-| `agent_apply`, `agent_receipt`, and `agent_history` | Apply a bounded, authorized edit atomically, reconcile a lost response, and share ordinary Undo/Redo history. |
-| Experiment tools | Fork session-only versions, compare them, and explicitly apply selected results. |
-
-`agent_apply` requires an expected document epoch, exact glyph and layer identities, revisions from prior reads, an actor, and an operation key.
-Its current batch limit is one source, 64 target and dependency entries, and 256 operations.
-A request carrying `authorization: "user-approved"` is only valid when the user actually authorized that mutation.
-The actor string and operation key do not grant authority.
-After an uncertain apply response, inspect `agent_receipt` or retry the exact request; never invent a new key and assume the first call failed.
-Legacy proposal and experiment mutations do not have that idempotent receipt contract.
+If the list is empty, check that the desktop editor has a font open on the same machine.
+The browser editor has no live MCP endpoint.
 
 </DocSection>
 
-<DocSection title="Measure Before Judging">
+<DocSection title="Review an edit" id="choose-an-edit-contract">
 
-`analyze_glyph` returns one glyph's narrowest stem and bar, its ink spans, node continuity with kinks and G1 curve joins listed, how many points sit on the 8, 4 and 2 unit grids, its mark label, and for every other source whether the glyph interpolates and the first reason it does not.
-Use it before any claim about weight, smoothness or compatibility, and `read_glyph` when a finding needs the exact points.
-`analyze_font` runs the same review over a whole source and returns counts by mark label, the glyphs with the most points off the 8 unit grid, glyphs with kinks, stem medians per case with the farthest glyphs, and the glyphs missing or incompatible in every other source.
-Start a triage there, then follow the names it returns with `analyze_glyph`.
-`analyze_glyph` also works on saved files through `runebender mcp --font`.
+Ask for a proposal and open **Proof view** in the glyph editor footer.
+Compare the proposal with the current drawing before applying or discarding it.
+Save the font to keep an accepted edit.
 
-`flag_glyph` marks one glyph pink with a dated note, so the designer looks at it.
-Give one reason with a number, such as a kink position or a stem width against the median.
-It refuses glyphs marked green, purple, or yellow, which only the designer grades, and it never clears a mark.
+- **Proposals** use `propose_edits`. Review the proof before approving `proposal_install`.
+- **Direct edits** use `agent_apply` and require explicit permission. Use the current document epoch, source, layer, and revisions. If the response is lost, check `agent_receipt` with the original operation key before retrying.
+- **Experiments** let you [compare versions](/docs/experiments.html) before applying selected changes.
 
-`design_context` returns the font's design rules from three layers of `*.context.md` files: default, personal, and font.
-See [Type Design](/docs/type-design.html).
+See the [tool reference](https://github.com/fontgarden/runebender/blob/main/docs/LOCAL-AI.md#3-agent-surface) for proof images, prompts, and edit parameters.
 
 </DocSection>
 
-<DocSection title="Workflows">
+<DocSection title="Work with saved files" id="saved-files-and-limits">
 
-The live host serves named workflows as MCP prompts: `review-glyph`, `triage-font`, `compatibility-check`, `spacing-pass`, `kerning-pass` and `draft-weight`.
-A client that supports prompts lists them with `prompts/list`; in Claude Code they appear as `/runebender:<name>`.
-The same text lives in the repository under `skills/runebender-<name>/SKILL.md`, so a client without prompt support can link a directory into its skills folder.
-Every workflow reads first, proofs the result, and leaves installing to the designer.
+To inspect a UFO or Designspace on disk, configure the client to run the following command with your font’s absolute path.
 
-</DocSection>
+```sh
+runebender mcp --font /path/to/Font.designspace
+```
 
-<DocSection title="Proof What the Agent Changed">
-
-The ordinary `proof` tool produces a source-geometry image.
-`review_proof` returns the Proof page's own comparison as a PNG: the pinned Before or chosen proposal beside Working, with the project's reference fonts and any red correction ink, rendered through Designbot, which is installed separately.
-For an asynchronous proof from one captured compiled font, use `proof_start` and `proof_status`.
-The latter can return a PNG image and explicit captured epoch and revision, allowing the agent to see whether a proof is stale.
-Use `proof_cancel` for queued work and `proof_release` when a retained artifact is no longer needed.
-A successful image transport does not prove the model inspected it; verify that the client actually presents the image before making visual claims.
-
-</DocSection>
-
-<DocSection title="Saved Files and Limits">
-
-`runebender mcp --font /absolute/path/Font.designspace` works on saved sources and cannot see an unsaved canvas edit.
-The browser editor does not host the native live endpoint.
-MCP tool schemas and availability are authoritative through `tools/list` in the current connection.
-For implementation details, inspect the current [automation source](https://github.com/fontgarden/runebender/tree/main/crates/runebender_core/src/automation) and [application live adapter](https://github.com/fontgarden/runebender/tree/main/src/application/services/live).
-The [known limitations](/docs/known-limitations.html) page records platform and validation boundaries.
+This server reads the last saved version.
+Use a live connection to inspect unsaved edits.
 
 </DocSection>

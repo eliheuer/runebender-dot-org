@@ -1,8 +1,8 @@
 ---
 title: "Masters and Interpolation"
-lede: "A designspace opens every master it names. Axis sliders move through the space, and the editor draws what falls between."
+lede: "Select a master to edit it or move between masters to preview an interpolation."
 status: "Implemented"
-stability: "Stable"
+stability: "Alpha"
 order: 11
 description: "Masters, axes, and interpolation in Runebender."
 ---
@@ -12,34 +12,24 @@ import Callout from "../../components/Callout.astro";
 
 <DocSection title="Masters">
 
-Open a `.designspace` file and Runebender opens every master it names.
-Open a single `.ufo` and you get one master.
+Open a `.designspace` file to work across masters.
+In the right panel, expand **Masters** and choose **Map** or **List**.
 
-The Masters section of the right panel lists them by name. Click a
-row to switch. View → Next Master and View → Previous Master step
-through them.
+- In **Map**, click a master to edit it. Drag the crosshairs to preview other locations.
+- In **List**, click a master’s name to switch to it. While editing a glyph, click the eye beside another master to overlay its outline.
 
-The same section edits the designspace sources. Add source adds an
-interpolated source at the axis slider position, with the name in
-Source name. Save writes its new UFO.
-Apply renames and moves the active source. Up, Down and Remove change
-the list, and Undo sources and Redo step back and forward.
-
-View → Show All Masters draws every master at once over the current
-glyph.
+Use **View → Next Master** or **View → Previous Master** to step through the sources.
+**View → Show All Masters** overlays the other masters on the current glyph.
 
 </DocSection>
 
 <DocSection title="Axes">
 
-In the glyph editor, Layers and Axes appear at the top of the inspector for multi-master projects.
-In Layers, click the eye beside Bold to overlay its outline and anchors while Regular stays editable.
-Click the source name to switch which master you edit.
-In Axes, move the Weight slider to preview an intermediate location.
-Click the Regular source row to return to its editable position.
+Move a slider in **Axes** to preview a weight, width, or other axis value.
+Between masters, the points and handles show the interpolation and are read-only.
+Select a master to resume editing.
 
-If the glyph does not interpolate at that position, the section shows
-a warning that says why.
+For fonts with more than two axes, choose **X Axis** and **Y Axis** in the map and set the other axes with the sliders.
 
 </DocSection>
 

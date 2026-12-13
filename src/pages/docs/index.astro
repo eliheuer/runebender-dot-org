@@ -1,121 +1,65 @@
 ---
 import DocLayout from "../../layouts/DocLayout.astro";
 import MiniIndex from "../../components/MiniIndex.astro";
-
-const start = [
-  { href: "/docs/install.html", title: "Install", description: "Try the browser editor, download the macOS alpha or build from source." },
-  { href: "/docs/tutorial-first-glyph.html", title: "Draw a Glyph", description: "A tutorial: from an empty font to a saved, spaced letter." },
-  { href: "/docs/opening.html", title: "Opening and Saving", description: "What opens, what converts, and how saving works." },
-  { href: "/docs/concepts.html", title: "Concepts", description: "Sources, the em, outlines, and what interpolation needs." },
-  { href: "/docs/interface.html", title: "The Interface", description: "What each panel and bar does." },
-];
-
-const editing = [
-  { href: "/docs/tools.html", title: "Tools", description: "The editor's drawing and inspection tools." },
-  { href: "/docs/glyphs.html", title: "Glyphs", description: "Add, rename, encode, group, and remove glyphs." },
-  { href: "/docs/paths.html", title: "Paths and Filters", description: "Clean up, combine, and transform outlines." },
-  { href: "/docs/metaballs.html", title: "Metaballs", description: "Edit blending source shapes and convert them to cubics." },
-  { href: "/docs/components.html", title: "Components and Anchors", description: "Build composites that follow their base." },
-  { href: "/docs/masters.html", title: "Masters and Interpolation", description: "Work across a designspace." },
-  { href: "/docs/spacing.html", title: "Spacing and Kerning", description: "Widths, metric keys, and kerning by dragging." },
-  { href: "/docs/features.html", title: "Feature Code", description: "Edit features.fea, or generate it from names and anchors." },
-  { href: "/docs/color.html", title: "Color Fonts", description: "What survives a UFO save and which color controls are unavailable." },
-  { href: "/docs/text.html", title: "Text and Shaping", description: "Type in context, including Arabic and other RTL scripts." },
-  { href: "/docs/font-info.html", title: "Font Info", description: "Names, vertical metrics, and hinting values." },
-  { href: "/docs/checking.html", title: "Checking a Font", description: "Run QA checks, compare masters and verify joining." },
-];
-
-const localAi = [
-  { href: "/docs/agents.html", title: "Agents", description: "Choose live MCP, saved-source automation, or screen control; set up a safe font repository." },
-  { href: "/docs/mcp.html", title: "MCP", description: "Connect an agent to an unsaved native editor, inspect, propose, proof, and install with undo." },
-  { href: "/docs/antigravity.html", title: "Google Antigravity", description: "Connect Gemini to the native editor and compare the spacing of AVATAR and BAR." },
-  { href: "/docs/type-design.html", title: "Type Design with Agents", description: "A compact design brief, drawing theory, reference selection, curve review, and proof workflow." },
-  { href: "/docs/experiments.html", title: "Experiment Versions", description: "Fork live designs, compare proofs, and apply selected glyph or kerning changes safely." },
-  { href: "/docs/local-models.html", title: "Local Models", description: "Run an experimental model on your machine, over your own sources." },
-  { href: "/docs/local-ai-setup.html", title: "Set Up Local AI", description: "Set up a local model and review proposed edits." },
-];
-
-const learn = [
-  { href: "/docs/tutorial-first-glyph.html", title: "Draw a Glyph", description: "A tutorial from empty font to saved letter." },
-  { href: "/docs/workflows.html", title: "Workflows", description: "Recipes for jobs that span several parts of the editor." },
-];
-
-const code = [
-  { href: "/docs/architecture.html", title: "Architecture", description: "The current source map and ownership boundaries." },
-  { href: "/docs/code-layout.html", title: "Code Layout", description: "A short guide to the current Rust source tree." },
-  { href: "/docs/design-principles.html", title: "Design Principles", description: "The UI rules used for editor changes." },
-  { href: "/docs/development.html", title: "Development", description: "Build from source and work on core alongside." },
-];
-
-const reference = [
-  { href: "/docs/shortcuts.html", title: "Shortcuts", description: "Every keyboard command and menu item." },
-  { href: "/docs/configuration.html", title: "Configuration", description: "The config file: theme, models, and the session journal." },
-  { href: "/docs/themes.html", title: "Themes", description: "Portable theme files, Base UI, and Glyph Grid colors." },
-  { href: "/docs/format.html", title: "File Format", description: "What Runebender writes into a UFO." },
-  { href: "/docs/source-format-allowlist.html", title: "Source Preservation", description: "Accepted UFO and Designspace fields and explicit rejection boundaries." },
-  { href: "/docs/known-limitations.html", title: "Known Limitations", description: "Current platform, browser, format, and agent boundaries." },
-  { href: "/docs/exporting.html", title: "Exporting", description: "Build a font file from your sources." },
-  { href: "/docs/scripting.html", title: "Scripting", description: "Automating alongside the editor, and what is not there." },
-  { href: "/docs/troubleshooting.html", title: "Troubleshooting", description: "What to check when something fails." },
-  { href: "/docs/faq.html", title: "FAQ", description: "Short answers, including the uncomfortable ones." },
-  { href: "/docs/glossary.html", title: "Glossary", description: "Terms used across these pages." },
-];
 ---
 
 <DocLayout
-  title="Overview"
-  lede="Runebender edits UFO and designspace font sources. It also opens and edits Glyphs files and compiled fonts, converting them to UFO/Designspace on the way in. These pages cover what it does, how to install it, and how to use it."
-  status="Alpha documentation"
-  stability="The editor changes quickly; verify against the source"
+  title="Runebender user guide"
+  lede="Open a font, draw a glyph, and check it in a word."
+  status="Alpha"
+  stability="Work on a copy or keep your sources under version control."
   currentSlug="index"
-  description="Documentation map for the Runebender font editor."
+  description="Learn to edit, proof, and export fonts in Runebender."
 >
   <section class="doc-section">
-    <h2>Read This First</h2>
+    <h2>Get started</h2>
     <div>
-      <p>
-        Runebender is alpha software. Keep your font sources under version control
-        and work on copies. The editor writes UFO and designspace files in place,
-        and a bug can damage them.
-      </p>
-      <p class="callout">
-        These pages describe the Runebender desktop application.
-        The <a href="/wasm-editor/">WASM editor</a> starts with Virtua Grotesk. Double-click a glyph, move a point and try Undo. Use File → Save As to keep an editable copy.
-      </p>
-      <p>
-        If you are using an AI agent, start with <a href="/llms.txt">the short agent map</a> or <a href="/docs/agents.html">Agents</a>.
-        The connected editor's <code>tools/list</code> gives the exact live tool schemas.
-      </p>
+      <MiniIndex items={[
+        { href: "/docs/install.html", title: "Install Runebender", description: "Download the desktop editor or build it from source." },
+        { href: "/wasm-editor/", title: "Try it in the browser", description: "Edit a glyph in Virtua Grotesk and save a copy." },
+        { href: "/docs/opening.html", title: "Open and save a font", description: "Check which formats you can edit in place." },
+        { href: "/docs/tutorial-first-glyph.html", title: "Draw your first glyph", description: "Draw a letter, adjust its spacing, and save it." },
+      ]} />
     </div>
   </section>
 
   <section class="doc-section">
-    <h2>Start</h2>
-    <div><MiniIndex items={start} /></div>
+    <h2>Edit a font</h2>
+    <div>
+      <ul>
+        <li><a href="/docs/interface.html">Find your way around the editor</a></li>
+        <li><a href="/docs/glyphs.html">Add and organize glyphs</a></li>
+        <li><a href="/docs/paths.html">Edit outlines</a></li>
+        <li><a href="/docs/components.html">Build accented letters</a></li>
+        <li><a href="/docs/spacing.html">Adjust spacing and kerning</a></li>
+        <li><a href="/docs/masters.html">Work with masters and interpolation</a></li>
+        <li><a href="/docs/checking.html">Check a font</a></li>
+        <li><a href="/docs/exporting.html">Export a font</a></li>
+      </ul>
+    </div>
   </section>
 
   <section class="doc-section">
-    <h2>Editing</h2>
-    <div><MiniIndex items={editing} /></div>
-  </section>
-
-  <section class="doc-section">
-    <h2>AI and Agent Work</h2>
-    <div><MiniIndex items={localAi} /></div>
-  </section>
-
-  <section class="doc-section">
-    <h2>Learn</h2>
-    <div><MiniIndex items={learn} /></div>
-  </section>
-
-  <section class="doc-section">
-    <h2>Architecture and code</h2>
-    <div><MiniIndex items={code} /></div>
+    <h2>Automation</h2>
+    <div>
+      <ul>
+        <li><a href="/docs/scripting.html">Run a script</a></li>
+        <li><a href="/docs/mcp.html">Connect an agent with MCP</a></li>
+        <li><a href="/docs/local-ai-setup.html">Set up local AI</a></li>
+      </ul>
+    </div>
   </section>
 
   <section class="doc-section">
     <h2>Reference</h2>
-    <div><MiniIndex items={reference} /></div>
+    <div>
+      <ul>
+        <li><a href="/docs/shortcuts.html">Keyboard shortcuts</a></li>
+        <li><a href="/docs/glossary.html">Glossary</a></li>
+        <li><a href="/docs/troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="/docs/known-limitations.html">Known limitations</a></li>
+        <li><a href="/docs/development.html">Contributing to Runebender</a></li>
+      </ul>
+    </div>
   </section>
 </DocLayout>

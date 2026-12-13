@@ -1,172 +1,93 @@
 ---
 title: "The Interface"
-lede: "Three views: a grid of every glyph, an editor for one glyph in context, and Graph."
-status: "Interface map"
-stability: "Sections are added as features land"
+lede: "Double-click a glyph in the grid to edit it. Select Font above the canvas to return to the grid."
+status: "Desktop editor"
+stability: "Alpha"
 order: 6
-description: "A map of the Runebender editor interface."
+description: "Find glyphs, switch masters, and review drawings in Runebender."
 ---
 
 import DocSection from "../../components/DocSection.astro";
-import Callout from "../../components/Callout.astro";
 
-<DocSection title="Three Views">
+<DocSection title="Views and tabs" id="three-views">
 
-The **grid** shows every glyph in the font as a cell. Browse, search,
-filter, select several glyphs at once, and apply colour marks. The
-font-wide work is here too: kerning tables, groups, feature code,
-colour palettes, font info.
+The **Font** tab shows the glyph grid.
+Use the footer to switch between grid and list views or resize the cells.
 
-The **editor** shows one glyph with its points, handles, and metrics,
-and draws its neighbours around it. You always see a glyph in context
-rather than alone on a page.
+In a glyph tab, edit points and handles on the canvas.
+The card below the drawing shows the left sidebearing, advance width, and right sidebearing.
+Use the smaller grid on the left to switch glyphs.
 
-**Graph** holds node workflows. See [Workflows](/docs/workflows.html).
-
-Double-click a cell to enter the editor. The panels stay in place; the
-sections inside them change.
-
-In the editor, the Proof button in the footer replaces the canvas with a
-review page for the open glyph. Compare and Toggle show a pinned Before,
-the live Working drawing, or a waiting proposal, at one scale in their
-advance boxes; Waterfall and Text set the compiled font in running text
-at several sizes. Reference TTF or OTF fonts from the project's
-`reference-fonts/` folder appear beside them. A red pencil marks
-corrections on the page for the session only; nothing drawn there is
-saved to the font. Apply and Discard act on the shown proposal, and the
-same footer button returns to the canvas.
+The optional **Graph** tab requires a build with the `experimental_graph_view` feature.
 
 </DocSection>
 
 <DocSection title="Sessions">
 
-The tab strip above the canvas holds several edit sessions. Press the
-plus to open another session on the current glyph, and the cross to
-close one.
-
-Each session keeps its own text buffer, tool, selection, viewport, and
-undo stack. Sessions track a glyph by name, so they survive a rename
-and follow you across master switches.
+Use **+** above the canvas to open another tab on the current glyph.
+Each tab keeps its own text, tool, selection, viewport, and undo history.
 
 </DocSection>
 
-<DocSection title="Left Panel">
+<DocSection title="Left panel">
 
-A strip of icons at the top of the panel switches between its sections.
-Hover an icon for its name. Axes appears only when the font has a
-designspace.
+Hover over a tab icon to see its name.
 
-<table>
-  <caption>Left panel sections</caption>
-  <tbody>
-    <tr><th>Glyphs</th><td>The glyph grid, with the search and filter controls below it.</td></tr>
-    <tr><th>Shapes</th><td>Reusable shapes to place in a drawing.</td></tr>
-    <tr><th>Axes</th><td>The designspace axes and where the current view sits on them.</td></tr>
-    <tr><th>Local AI</th><td>Choose a model and run it. See <a href="/docs/local-models.html">Local Models</a>.</td></tr>
-    <tr><th>Chat</th><td>Talk to a local model about the open font. See <a href="/docs/local-models.html">Local Models</a>.</td></tr>
-    <tr><th>Scripts</th><td>Saved Python scripts and the open draft. See <a href="/docs/scripting.html">Scripting</a>.</td></tr>
-  </tbody>
-</table>
+| Tab | Use it to |
+| --- | --- |
+| Glyphs or Glyph grid | [Find and organize glyphs](/docs/glyphs.html) |
+| Shapes | Place reusable shapes while editing a glyph |
+| Proof | Inspect a specimen and spacing strings |
+| Local AI | [Run drawing models](/docs/local-models.html) |
+| Chat | [Ask a local model about the font](/docs/local-ai-setup.html) |
+| Scripts | [Run Python scripts](/docs/scripting.html) |
 
-The Glyphs section holds these controls:
+Use **Search glyphs** to match names or Unicode values.
+The adjacent controls change the search scope, enable regular expressions, and match case.
+**Categories**, **Global Scripts**, and **Filters** narrow both grids.
 
-<table>
-  <caption>Glyphs section</caption>
-  <tbody>
-    <tr><th>Search</th><td>Narrow the grid. The controls beside the box set the scope to name, Unicode, or both, and turn on regular expressions and case matching.</td></tr>
-    <tr><th>Categories</th><td>Unicode categories: letters, marks, numbers, punctuation, symbols.</td></tr>
-    <tr><th>Global Scripts</th><td>Script rows with Google Fonts coverage. A row still missing glyphs shows a plus that adds every one it names, encoded, to every master.</td></tr>
-    <tr><th>Filters</th><td>Saved filters. Build one from the search controls and keep it; filters are stored in the font, so they travel with the source.</td></tr>
-  </tbody>
-</table>
-
-These groups start folded. The space below them shows a specimen of the
-selected glyph: spacing strings, a waterfall, and the basic sets the font
-covers.
-
-View → Sort Glyphs by Name and View → Sort Glyphs by Unicode set the
-order of the grid.
+For sets with missing glyphs, click the coverage count to open **Missing Glyphs**.
+Select the glyphs you want and click **Generate**.
 
 </DocSection>
 
-<DocSection title="Right Panel: Both Views">
+<DocSection title="Right panel" id="right-panel-both-views">
 
-Every inspector section starts folded. Click a header to open it.
-
-<table>
-  <caption>Always available</caption>
-  <tbody>
-    <tr><th>Glyph</th><td>Name, Unicode value, Width, LSB and RSB, and kerning groups. See <a href="/docs/glyphs.html">Glyphs</a>.</td></tr>
-    <tr><th>Masters</th><td>One row per master, each drawing the current glyph as that master draws it. Axis sliders sit above. See <a href="/docs/masters.html">Masters and Interpolation</a>.</td></tr>
-  </tbody>
-</table>
+Click a section heading to expand or collapse it.
+For a Designspace, **Axes** and **Masters** let you [preview a location or select an editable master](/docs/masters.html).
+Open **Glyph** for the selected glyph’s properties.
 
 </DocSection>
 
-<DocSection title="Right Panel: Editor">
+<DocSection title="While editing a glyph" id="right-panel-editor">
 
-<table>
-  <caption>While editing a glyph</caption>
-  <tbody>
-    <tr><th>Coordinates</th><td>Where the selection is, a nine-point reference picker, and numeric move and scale. With an anchor selected the fields address the anchor, and a Lock and Free toggle governs anchor-locked components.</td></tr>
-    <tr><th>Transformations</th><td>Flip, rotate, and duplicate tiles.</td></tr>
-    <tr><th>Curves</th><td>Curvature comb and continuity display.</td></tr>
-    <tr><th>Path Operations</th><td>Harmonize, Balance, Optimize, Add Extremes, Round Corners, Reverse, Snap to Grid, Slant, and Stroke.</td></tr>
-    <tr><th>Background</th><td>Show, send, swap, or clear the background layer, and name a reference glyph to ghost behind the drawing.</td></tr>
-    <tr><th>Color</th><td>The glyph's colour mark.</td></tr>
-    <tr><th>Layers</th><td>Backup layers, intermediate layers, and shape switches. See <a href="/docs/masters.html">Masters and Interpolation</a>.</td></tr>
-    <tr><th>Related</th><td>The glyph's base, its suffix siblings, the glyphs it uses as components, and every composite that uses it. One click away each.</td></tr>
-    <tr><th>Shaping</th><td>The text buffer's characters in logical order against the shaped glyphs, linked by cluster. See <a href="/docs/text.html">Text and Shaping</a>.</td></tr>
-    <tr><th>Measure</th><td>Appears only while the measure tool is active. See <a href="/docs/tools.html">Tools</a>.</td></tr>
-  </tbody>
-</table>
+Use **Coordinates** to position a selection, **Curves** to inspect its shape, and **Transformations** or **Path Operations** to [edit outlines](/docs/paths.html).
+**Layers** manages alternate drawings.
+**Shaping** shows how characters map to glyphs in the [text you entered](/docs/text.html).
 
 </DocSection>
 
-<DocSection title="Right Panel: Grid">
+<DocSection title="In the font grid" id="right-panel-grid">
 
-<table>
-  <caption>Font-wide work</caption>
-  <tbody>
-    <tr><th>Font Info</th><td>Names and vertical metrics of the active master, saved to <code>fontinfo.plist</code>.</td></tr>
-    <tr><th>Advanced</th><td>The rest of the active master's font info.</td></tr>
-    <tr><th>Groups</th><td>Kerning groups as shelves, with the grid selection assignable in one press. See <a href="/docs/spacing.html">Spacing and Kerning</a>.</td></tr>
-    <tr><th>Kerning</th><td>Every pair on the active master, searchable, editable.</td></tr>
-    <tr><th>Features</th><td>The master's <code>features.fea</code> in an editor, with Generate, Apply, and Revert. See <a href="/docs/features.html">Feature Code</a>.</td></tr>
-    <tr><th>Compare</th><td>Every master against the active one: glyph counts, structural incompatibilities, differing advances, kerning pair counts, and vertical metrics that disagree.</td></tr>
-    <tr><th>Dimensions</th><td>Stems and bars measured from the reference glyphs, per master. Measured from the outlines, not typed in.</td></tr>
-  </tbody>
-</table>
+Edit [font information](/docs/font-info.html), [kerning and groups](/docs/spacing.html), or [feature code](/docs/features.html).
+Use **Compare** to find differences between masters and **QA** to [check the font](/docs/checking.html).
 
 </DocSection>
 
 <DocSection title="Footer">
 
-The middle of the footer shows the path of the open font and its state:
-Saved or Not saved. When the bar is narrow, it shows the file name only.
+The footer shows the source path.
+The buttons at either end toggle the side panels.
 
-In the editor, the footer also holds the proof controls, Edit Components
-in Place, and Proof view. In the grid, it holds the grid and list switch
-and the cell size slider.
-
-The toggles at the two ends fold the left panel and the inspector away.
-
-In the editor, a card at the bottom of the canvas shows LSB, Width, and RSB.
-Edit a value there or in the Glyph section.
-
-<Callout>
-  Runebender watches the files it has open. Change a UFO on disk with
-  another tool, or with a script, and the editor reloads it.
-</Callout>
+In a glyph tab, **Show proof** toggles the preview below the canvas.
+**Proof view** replaces the canvas with a comparison page.
+Use **Compare** or **Toggle** to review a proposal against the current drawing.
+Select **Proof view** again to return to the canvas.
 
 </DocSection>
 
 <DocSection title="Themes">
 
-View → Theme switches the palette. Four themes ship: Dark, Midnight,
-Gray and Light. A theme sets more than colour, so corner radii, rule
-weights and the way glyph marks are drawn change with it.
-
-See [Themes](/docs/themes.html).
+Choose **View → Theme** to switch [themes](/docs/themes.html).
 
 </DocSection>

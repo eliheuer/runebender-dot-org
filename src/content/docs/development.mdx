@@ -1,71 +1,47 @@
 ---
 title: "Development"
-lede: "Build and contribute to Runebender."
+lede: "Build the desktop editor and find the code for your change."
 status: "Alpha"
-stability: "Check the repository's AGENTS.md and CI for current requirements"
+stability: "The repository pins the Rust toolchain and dependencies."
 order: 26
-description: "Build and validation workflow for Runebender contributors."
+description: "Build and test Runebender from source."
 ---
 
 import DocSection from "../../components/DocSection.astro";
 
-<DocSection title="Source and Build">
+<DocSection title="Source and build">
 
-[runebender](https://github.com/fontgarden/runebender) contains the editor and its font engine in the root Cargo workspace.
-The repository pins its Rust toolchain.
-Start with its `AGENTS.md`, then use [Code Layout](/docs/code-layout.html) and the [architecture guide](/docs/architecture.html) to find the right module.
+Install the [build prerequisites](https://github.com/fontgarden/runebender/blob/main/docs/CONTRIBUTING.md#set-up-a-checkout), then run the desktop editor.
 
 ```sh
-git clone https://github.com/fontgarden/runebender
+git clone https://github.com/fontgarden/runebender.git
 cd runebender
-cargo run --profile local-release --locked -- path/to/Font.designspace
+cargo run --locked
 ```
 
-The `local-release` profile is intended for local UI development.
-Cargo builds when needed, then launches the editor; the executable is `target/local-release/runebender`.
-This profile keeps release's optimization level and disabled debug assertions, while disabling LTO and enabling incremental compilation with 16 code-generation units to favor shorter rebuilds.
-The first build fills a separate cache.
-Runtime performance may differ from release, so use `cargo run --release --locked -- path/to/Font.designspace` for release performance comparisons.
-The `--locked` flag keeps dependency versions fixed to the committed `Cargo.lock`.
+For repeated UI changes, use `cargo run --profile local-release --locked` for an optimized build with incremental compilation.
+Use `cargo run --release --locked` for release performance comparisons.
+
+The [browser editor](https://github.com/fontgarden/runebender/blob/main/web/README.md#build) has a separate build.
 
 </DocSection>
 
 <DocSection title="Checks">
 
-Use focused checks while iterating and run broader checks relevant to the change before finishing.
-For the current CI suite and prerequisites, see the [contributor guide](https://github.com/fontgarden/runebender/blob/main/docs/CONTRIBUTING.md).
-Common checks include
-
-```sh
-cargo fmt --all --check
-bash .github/scripts/copyright.sh
-cargo clippy --workspace --all-targets --locked -- -D warnings
-cargo doc --workspace --no-deps --locked
-cargo test --workspace --locked -- --test-threads=1
-cargo build --workspace --release --locked
-cargo deny --locked check advisories
-```
-
-On laptops and hosts with less than 24 GiB of RAM, set `CARGO_BUILD_JOBS=2` and run one build or browser check at a time.
-Follow the [repository instructions](https://github.com/fontgarden/runebender/blob/main/AGENTS.md) for cleanup after verification.
-The root toolchain is pinned in `rust-toolchain.toml`.
-CI runs on Linux and macOS with warnings denied.
-Windows has a diagnostic workflow; see [Known limitations](/docs/known-limitations.html).
-Some tests need the adjacent Virtua Grotesk checkout or `RUNEBENDER_TEST_FONTS` pointing to a source directory.
-Do not count ignored model tests as passing model coverage.
+Use the [code layout](/docs/code-layout.html) to find the relevant module.
+The [contributor guide](https://github.com/fontgarden/runebender/blob/main/docs/CONTRIBUTING.md#choose-checks-for-the-change) lists checks by change and explains how to install the test fixtures.
 
 </DocSection>
 
-<DocSection title="Interface Work">
+<DocSection title="Interface work">
 
-Read the [design principles](/docs/design-principles.html) and [themes](/docs/themes.html) before changing a view.
-Use headless captures in Gray and Light for visual checks, then perform native interaction checks when the change needs pointer, keyboard, IME, accessibility, or GPU evidence.
-The browser reuses the desktop widget tree; changes that affect it need the checks in the repository's `web/README.md`.
+Follow the [design principles](/docs/design-principles.html) and [shared control guide](https://github.com/fontgarden/runebender/blob/main/docs/UI-DESIGN.md#changing-a-shared-control).
+Check the affected control in another panel and test the browser editor when both versions share the change.
 
 </DocSection>
 
 <DocSection title="License">
 
-Apache-2.0 or MIT.
+[Apache 2.0 or MIT](https://github.com/fontgarden/runebender#license)
 
 </DocSection>

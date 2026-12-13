@@ -376,130 +376,74 @@ dozen drawings this way. See
 ## The Interface
 https://runebender.org/docs/interface.html
 
-Three views: a grid of every glyph, an editor for one glyph in context, and Graph.
+Double-click a glyph in the grid to edit it. Select Font above the canvas to return to the grid.
 
-### Three Views
+### Views and tabs
 
-The **grid** shows every glyph in the font as a cell. Browse, search,
-filter, select several glyphs at once, and apply colour marks. The
-font-wide work is here too: kerning tables, groups, feature code,
-colour palettes, font info.
+The **Font** tab shows the glyph grid.
+Use the footer to switch between grid and list views or resize the cells.
 
-The **editor** shows one glyph with its points, handles, and metrics,
-and draws its neighbours around it. You always see a glyph in context
-rather than alone on a page.
+In a glyph tab, edit points and handles on the canvas.
+The card below the drawing shows the left sidebearing, advance width, and right sidebearing.
+Use the smaller grid on the left to switch glyphs.
 
-**Graph** holds node workflows. See [Workflows](/docs/workflows.html).
-
-Double-click a cell to enter the editor. The panels stay in place; the
-sections inside them change.
-
-In the editor, the Proof button in the footer replaces the canvas with a
-review page for the open glyph. Compare and Toggle show a pinned Before,
-the live Working drawing, or a waiting proposal, at one scale in their
-advance boxes; Waterfall and Text set the compiled font in running text
-at several sizes. Reference TTF or OTF fonts from the project's
-reference-fonts/ folder appear beside them. A red pencil marks
-corrections on the page for the session only; nothing drawn there is
-saved to the font. Apply and Discard act on the shown proposal, and the
-same footer button returns to the canvas.
+The optional **Graph** tab requires a build with the experimental_graph_view feature.
 
 ### Sessions
 
-The tab strip above the canvas holds several edit sessions. Press the
-plus to open another session on the current glyph, and the cross to
-close one.
+Use **+** above the canvas to open another tab on the current glyph.
+Each tab keeps its own text, tool, selection, viewport, and undo history.
 
-Each session keeps its own text buffer, tool, selection, viewport, and
-undo stack. Sessions track a glyph by name, so they survive a rename
-and follow you across master switches.
+### Left panel
 
-### Left Panel
+Hover over a tab icon to see its name.
 
-A strip of icons at the top of the panel switches between its sections.
-Hover an icon for its name. Axes appears only when the font has a
-designspace.
+| Tab | Use it to |
+| --- | --- |
+| Glyphs or Glyph grid | [Find and organize glyphs](/docs/glyphs.html) |
+| Shapes | Place reusable shapes while editing a glyph |
+| Proof | Inspect a specimen and spacing strings |
+| Local AI | [Run drawing models](/docs/local-models.html) |
+| Chat | [Ask a local model about the font](/docs/local-ai-setup.html) |
+| Scripts | [Run Python scripts](/docs/scripting.html) |
 
-Left panel sections:
-- Glyphs: The glyph grid, with the search and filter controls below it.
-- Shapes: Reusable shapes to place in a drawing.
-- Axes: The designspace axes and where the current view sits on them.
-- Local AI: Choose a model and run it. See Local Models.
-- Chat: Talk to a local model about the open font. See Local Models.
-- Scripts: Saved Python scripts and the open draft. See Scripting.
+Use **Search glyphs** to match names or Unicode values.
+The adjacent controls change the search scope, enable regular expressions, and match case.
+**Categories**, **Global Scripts**, and **Filters** narrow both grids.
 
-The Glyphs section holds these controls:
+For sets with missing glyphs, click the coverage count to open **Missing Glyphs**.
+Select the glyphs you want and click **Generate**.
 
-Glyphs section:
-- Search: Narrow the grid. The controls beside the box set the scope to name, Unicode, or both, and turn on regular expressions and case matching.
-- Categories: Unicode categories: letters, marks, numbers, punctuation, symbols.
-- Global Scripts: Script rows with Google Fonts coverage. A row still missing glyphs shows a plus that adds every one it names, encoded, to every master.
-- Filters: Saved filters. Build one from the search controls and keep it; filters are stored in the font, so they travel with the source.
+### Right panel
 
-These groups start folded. The space below them shows a specimen of the
-selected glyph: spacing strings, a waterfall, and the basic sets the font
-covers.
+Click a section heading to expand or collapse it.
+For a Designspace, **Axes** and **Masters** let you [preview a location or select an editable master](/docs/masters.html).
+Open **Glyph** for the selected glyph’s properties.
 
-View → Sort Glyphs by Name and View → Sort Glyphs by Unicode set the
-order of the grid.
+### While editing a glyph
 
-### Right Panel: Both Views
+Use **Coordinates** to position a selection, **Curves** to inspect its shape, and **Transformations** or **Path Operations** to [edit outlines](/docs/paths.html).
+**Layers** manages alternate drawings.
+**Shaping** shows how characters map to glyphs in the [text you entered](/docs/text.html).
 
-Every inspector section starts folded. Click a header to open it.
+### In the font grid
 
-Always available:
-- Glyph: Name, Unicode value, Width, LSB and RSB, and kerning groups. See Glyphs.
-- Masters: One row per master, each drawing the current glyph as that master draws it. Axis sliders sit above. See Masters and Interpolation.
-
-### Right Panel: Editor
-
-While editing a glyph:
-- Coordinates: Where the selection is, a nine-point reference picker, and numeric move and scale. With an anchor selected the fields address the anchor, and a Lock and Free toggle governs anchor-locked components.
-- Transformations: Flip, rotate, and duplicate tiles.
-- Curves: Curvature comb and continuity display.
-- Path Operations: Harmonize, Balance, Optimize, Add Extremes, Round Corners, Reverse, Snap to Grid, Slant, and Stroke.
-- Background: Show, send, swap, or clear the background layer, and name a reference glyph to ghost behind the drawing.
-- Color: The glyph's colour mark.
-- Layers: Backup layers, intermediate layers, and shape switches. See Masters and Interpolation.
-- Related: The glyph's base, its suffix siblings, the glyphs it uses as components, and every composite that uses it. One click away each.
-- Shaping: The text buffer's characters in logical order against the shaped glyphs, linked by cluster. See Text and Shaping.
-- Measure: Appears only while the measure tool is active. See Tools.
-
-### Right Panel: Grid
-
-Font-wide work:
-- Font Info: Names and vertical metrics of the active master, saved to fontinfo.plist.
-- Advanced: The rest of the active master's font info.
-- Groups: Kerning groups as shelves, with the grid selection assignable in one press. See Spacing and Kerning.
-- Kerning: Every pair on the active master, searchable, editable.
-- Features: The master's features.fea in an editor, with Generate, Apply, and Revert. See Feature Code.
-- Compare: Every master against the active one: glyph counts, structural incompatibilities, differing advances, kerning pair counts, and vertical metrics that disagree.
-- Dimensions: Stems and bars measured from the reference glyphs, per master. Measured from the outlines, not typed in.
+Edit [font information](/docs/font-info.html), [kerning and groups](/docs/spacing.html), or [feature code](/docs/features.html).
+Use **Compare** to find differences between masters and **QA** to [check the font](/docs/checking.html).
 
 ### Footer
 
-The middle of the footer shows the path of the open font and its state:
-Saved or Not saved. When the bar is narrow, it shows the file name only.
+The footer shows the source path.
+The buttons at either end toggle the side panels.
 
-In the editor, the footer also holds the proof controls, Edit Components
-in Place, and Proof view. In the grid, it holds the grid and list switch
-and the cell size slider.
-
-The toggles at the two ends fold the left panel and the inspector away.
-
-In the editor, a card at the bottom of the canvas shows LSB, Width, and RSB.
-Edit a value there or in the Glyph section.
-
-Runebender watches the files it has open. Change a UFO on disk with
-another tool, or with a script, and the editor reloads it.
+In a glyph tab, **Show proof** toggles the preview below the canvas.
+**Proof view** replaces the canvas with a comparison page.
+Use **Compare** or **Toggle** to review a proposal against the current drawing.
+Select **Proof view** again to return to the canvas.
 
 ### Themes
 
-View → Theme switches the palette. Four themes ship: Dark, Midnight,
-Gray and Light. A theme sets more than colour, so corner radii, rule
-weights and the way glyph marks are drawn change with it.
-
-See [Themes](/docs/themes.html).
+Choose **View → Theme** to switch [themes](/docs/themes.html).
 
 
 ## Tools
@@ -869,36 +813,26 @@ See [Text and Shaping](/docs/text.html).
 ## Masters and Interpolation
 https://runebender.org/docs/masters.html
 
-A designspace opens every master it names. Axis sliders move through the space, and the editor draws what falls between.
+Select a master to edit it or move between masters to preview an interpolation.
 
 ### Masters
 
-Open a .designspace file and Runebender opens every master it names.
-Open a single .ufo and you get one master.
+Open a .designspace file to work across masters.
+In the right panel, expand **Masters** and choose **Map** or **List**.
 
-The Masters section of the right panel lists them by name. Click a
-row to switch. View → Next Master and View → Previous Master step
-through them.
+- In **Map**, click a master to edit it. Drag the crosshairs to preview other locations.
+- In **List**, click a master’s name to switch to it. While editing a glyph, click the eye beside another master to overlay its outline.
 
-The same section edits the designspace sources. Add source adds an
-interpolated source at the axis slider position, with the name in
-Source name. Save writes its new UFO.
-Apply renames and moves the active source. Up, Down and Remove change
-the list, and Undo sources and Redo step back and forward.
-
-View → Show All Masters draws every master at once over the current
-glyph.
+Use **View → Next Master** or **View → Previous Master** to step through the sources.
+**View → Show All Masters** overlays the other masters on the current glyph.
 
 ### Axes
 
-In the glyph editor, Layers and Axes appear at the top of the inspector for multi-master projects.
-In Layers, click the eye beside Bold to overlay its outline and anchors while Regular stays editable.
-Click the source name to switch which master you edit.
-In Axes, move the Weight slider to preview an intermediate location.
-Click the Regular source row to return to its editable position.
+Move a slider in **Axes** to preview a weight, width, or other axis value.
+Between masters, the points and handles show the interpolation and are read-only.
+Select a master to resume editing.
 
-If the glyph does not interpolate at that position, the section shows
-a warning that says why.
+For fonts with more than two axes, choose **X Axis** and **Y Axis** in the map and set the other axes with the sliders.
 
 ### Compatibility
 
@@ -1410,92 +1344,62 @@ the Shaping section shows which characters produced which glyphs.
 ## MCP
 https://runebender.org/docs/mcp.html
 
-Connect an agent to the open native editor and its unsaved font.
+Connect an AI agent to the desktop editor through the Model Context Protocol (MCP). The agent can inspect unsaved changes and propose edits.
 
-### Set Up a Local Client
+### Set up a local client
 
-Install the current runebender binary and open a UFO or Designspace in the native editor.
-Then register it once:
+[Install the Runebender CLI](/docs/install.html) and open a UFO or Designspace in the desktop editor.
+Choose your client with runebender mcp --help.
+For example, to preview and then register [Google Antigravity](/docs/antigravity.html), run these commands in a terminal.
 
 ```sh
-runebender mcp --install
+runebender mcp --install antigravity --dry-run
+runebender mcp --install antigravity
 ```
 
-The installer registers the binary by absolute path in Claude Code, Codex, Claude Desktop, Cursor and Google Antigravity.
-To register only with Codex, run runebender mcp --install codex.
-Add --dry-run to see which settings files the command would update.
-For the Antigravity App or CLI, follow the [Gemini setup and spacing demo](/docs/antigravity.html).
-For other clients, add a local stdio server with the absolute path to the installed binary and the arguments mcp --live.
-The client owns model authentication, provider selection, and tool approval preferences.
-A hosted model may receive font data returned to the client.
+Replace antigravity with claude-code, claude-desktop, codex, cursor, gemini-cli, or antigravity-desktop.
+Omitting the client name updates every supported configuration.
 
-### Connect Read Only First
+For other clients, add a local stdio server.
+Set the command to the absolute path returned by command -v runebender and the arguments to mcp --live.
+The client starts the server.
+If you use a hosted model, the client may send it font data.
 
-Ask the agent to list editor_sessions, connect with editor_connect, confirm the project and source, then inspect a named glyph without changing it.
-If more than one editor is open, identify the intended font before calling edit tools.
-A successful connection reports a document epoch, stable source identities, and the current document revision.
-A source's display index can change after reorder; use the returned source identity for guarded work.
-Opening another document replaces its endpoint, so list and connect again.
-A failed live connection never falls back to disk editing.
+### Check the connection
 
-editor_context reports the active source, glyph, mode, selection identities, text settings, and busy-gesture state.
-These opaque identities are scoped to the document epoch and are not persistent IDs across save and reopen.
-editor_select_points replaces the native point selection by the canonical point identities read_glyph returns, and editor_review drives the Proof page: pin a Before, choose a comparison, switch Compare and Toggle.
-Both need a fresh editor_context revision and refuse a stale one.
+Reload the client’s MCP settings and try this request.
 
-### Choose an Edit Contract
+> List the open Runebender sessions. Connect to my font and report the active master, selected glyph, and advance width. Make no changes.
 
-| Contract | Behavior |
-| --- | --- |
-| propose_edits and proposal_install | Prepare a revision-checked proposal, review it, then explicitly install it. |
-| agent_apply, agent_receipt, and agent_history | Apply a bounded, authorized edit atomically, reconcile a lost response, and share ordinary Undo/Redo history. |
-| Experiment tools | Fork session-only versions, compare them, and explicitly apply selected results. |
+If several fonts are open, specify the project by name.
+The agent uses editor_sessions, editor_connect, editor_context, and read_glyph.
+Reconnect after opening another font.
 
-agent_apply requires an expected document epoch, exact glyph and layer identities, revisions from prior reads, an actor, and an operation key.
-Its current batch limit is one source, 64 target and dependency entries, and 256 operations.
-A request carrying authorization: "user-approved" is only valid when the user actually authorized that mutation.
-The actor string and operation key do not grant authority.
-After an uncertain apply response, inspect agent_receipt or retry the exact request; never invent a new key and assume the first call failed.
-Legacy proposal and experiment mutations do not have that idempotent receipt contract.
+If the list is empty, check that the desktop editor has a font open on the same machine.
+The browser editor has no live MCP endpoint.
 
-### Measure Before Judging
+### Review an edit
 
-analyze_glyph returns one glyph's narrowest stem and bar, its ink spans, node continuity with kinks and G1 curve joins listed, how many points sit on the 8, 4 and 2 unit grids, its mark label, and for every other source whether the glyph interpolates and the first reason it does not.
-Use it before any claim about weight, smoothness or compatibility, and read_glyph when a finding needs the exact points.
-analyze_font runs the same review over a whole source and returns counts by mark label, the glyphs with the most points off the 8 unit grid, glyphs with kinks, stem medians per case with the farthest glyphs, and the glyphs missing or incompatible in every other source.
-Start a triage there, then follow the names it returns with analyze_glyph.
-analyze_glyph also works on saved files through runebender mcp --font.
+Ask for a proposal and open **Proof view** in the glyph editor footer.
+Compare the proposal with the current drawing before applying or discarding it.
+Save the font to keep an accepted edit.
 
-flag_glyph marks one glyph pink with a dated note, so the designer looks at it.
-Give one reason with a number, such as a kink position or a stem width against the median.
-It refuses glyphs marked green, purple, or yellow, which only the designer grades, and it never clears a mark.
+- **Proposals** use propose_edits. Review the proof before approving proposal_install.
+- **Direct edits** use agent_apply and require explicit permission. Use the current document epoch, source, layer, and revisions. If the response is lost, check agent_receipt with the original operation key before retrying.
+- **Experiments** let you [compare versions](/docs/experiments.html) before applying selected changes.
 
-design_context returns the font's design rules from three layers of *.context.md files: default, personal, and font.
-See [Type Design](/docs/type-design.html).
+See the [tool reference](https://github.com/fontgarden/runebender/blob/main/docs/LOCAL-AI.md#3-agent-surface) for proof images, prompts, and edit parameters.
 
-### Workflows
+### Work with saved files
 
-The live host serves named workflows as MCP prompts: review-glyph, triage-font, compatibility-check, spacing-pass, kerning-pass and draft-weight.
-A client that supports prompts lists them with prompts/list; in Claude Code they appear as /runebender:.
-The same text lives in the repository under skills/runebender-/SKILL.md, so a client without prompt support can link a directory into its skills folder.
-Every workflow reads first, proofs the result, and leaves installing to the designer.
+To inspect a UFO or Designspace on disk, configure the client to run the following command with your font’s absolute path.
 
-### Proof What the Agent Changed
+```sh
+runebender mcp --font /path/to/Font.designspace
+```
 
-The ordinary proof tool produces a source-geometry image.
-review_proof returns the Proof page's own comparison as a PNG: the pinned Before or chosen proposal beside Working, with the project's reference fonts and any red correction ink, rendered through Designbot, which is installed separately.
-For an asynchronous proof from one captured compiled font, use proof_start and proof_status.
-The latter can return a PNG image and explicit captured epoch and revision, allowing the agent to see whether a proof is stale.
-Use proof_cancel for queued work and proof_release when a retained artifact is no longer needed.
-A successful image transport does not prove the model inspected it; verify that the client actually presents the image before making visual claims.
-
-### Saved Files and Limits
-
-runebender mcp --font /absolute/path/Font.designspace works on saved sources and cannot see an unsaved canvas edit.
-The browser editor does not host the native live endpoint.
-MCP tool schemas and availability are authoritative through tools/list in the current connection.
-For implementation details, inspect the current [automation source](https://github.com/fontgarden/runebender/tree/main/crates/runebender_core/src/automation) and [application live adapter](https://github.com/fontgarden/runebender/tree/main/src/application/services/live).
-The [known limitations](/docs/known-limitations.html) page records platform and validation boundaries.
+This server reads the last saved version.
+Use a live connection to inspect unsaved edits.
 
 
 ## Google Antigravity
@@ -1817,286 +1721,110 @@ and record accepted decisions in the font project's design brief.
 ## Local Models
 https://runebender.org/docs/local-models.html
 
-Run a model on your own machine, over your own sources. Nothing is sent anywhere.
+Use Chat to inspect a font or Local AI to try a drawing model.
 
-### What This Is
+### Model folders
 
-A model here is a directory on your disk. You point at it, and it runs
-on your machine against the font you have open. Nothing is downloaded,
-no account is needed, and your drawings are not sent anywhere.
+Start with [Set up local AI](/docs/local-ai-setup.html) to install a chat model.
+The editor looks in ~/Runebender/models by default.
 
-This is experimental in a way the rest of the editor is not. The
-mechanism is sound and the guardrails are real, but the models are
-small and early, and what they propose is often wrong. Treat every
-result as a suggestion to judge, never as an answer.
+| Model | Example folder | Files |
+| --- | --- | --- |
+| Chat | qwen3.5-4b/ | model.gguf, optional model.json and mmproj*.gguf |
+| Voice | whisper-small/ | model.bin |
+| Bolden | bolden/ | config.json, weights.safetensors, vocab.txt |
+| Shapes | shapes/ | The Bolden file names plus manifest.json |
 
-### Getting a Model
-
-You train one, or you are given a directory by someone who did. The
-editor downloads nothing.
-
-The quickest way to have one is the
-[local AI demo repo](https://github.com/eliheuer/runebender-local-ai-demo):
-it holds a small font family made for training, a script that trains a
-model on it in about a minute, and a checked-in copy of that model.
-[Set up local AI](/docs/local-ai-setup.html) walks through it.
-
-Put a model in ~/Runebender/models and the editor lists it at
-startup. Drawing models sit there by kind, shapes/ and bolden/;
-each chat model is its own folder directly under the root, named as you
-want it listed. Installing a model is dropping the folder there. Set
-RUNEBENDER_MODELS to read them from somewhere else, or list more
-directories, one per line, in ~/.runebender/model_paths or
-RUNEBENDER_MODEL_PATHS. The old ~/.runebender/models folder is
-still read, but nothing is written there.
-
-Open-weight language models for the Chat panel are a directory holding
-one .gguf file, model.gguf by convention, under the same roots. An
-optional model.json beside it sets that model's server defaults; its
-keys are context, thinking, temperature, top_p, top_k,
-min_p, presence_penalty and template_kwargs. An optional
-mmproj*.gguf from the same model repository is the vision projector,
-which lets the model look at proof pictures. These models are 3 to 22
-gigabytes; you download them yourself from Hugging Face, and
-[Set up local AI](/docs/local-ai-setup.html) names the ones in use.
-
-A shape or bolden model is three files:
-
-What a model directory holds:
-- config.json: Shape of the network, and which kind of model it is.
-- weights.safetensors: The trained weights.
-- vocab.txt: The glyph names it was trained on.
-
-Nothing else is read, and the directory is inspectable: cat the
-config to see what you have.
-
-### Boldening
-
-Open the Local AI section of the left panel and choose a model under
-Model. The editor remembers it for the session.
-
-Open a glyph in the lighter master and click Bolden This Glyph under
-Tasks, or Bolden Every Glyph for the whole master. The editor predicts
-a heavier version.
-
-The result waits under Proposals. Compare shows it against the
-current drawing, Install writes it as an ordinary edit, and Discard
-drops it. After an install, Undo Install takes it back.
-
-Glyph → Bolden With Model… does the same thing from the menu.
-
-What you get:
-- Status line: How many points moved, of how many, and the change in advance width.
-- Proposals: The prediction, ready to compare, install, or discard.
-
-### Why It Cannot Break Compatibility
-
-A Bold master has to stay point-compatible with its Regular: the same
-contours, the same points, in the same order. Break that and the
-family stops interpolating.
-
-The prediction cannot break it. Every drawing command and every source coordinate is fixed from the
-glyph you already have. The model fills in only the offsets between
-them, chosen from a range of distances. There is no point in the process at which it could
-add, remove, or reorder a point. It moves points, and that is all it
-can do.
-
-The editor checks the result anyway before writing, and refuses if the
-number of offsets does not match the number of points.
-
-The risk is not a broken font. It is a bad drawing, which you can see
-and undo.
-
-### Strength
-
-The slider under the model row scales how far the predicted points
-move. 1.00x applies the prediction as it came.
-
-Leave it at 1.00x unless you have a reason. Measured over 71 held-out
-glyphs, raising the strength made the result worse at every step. The
-model does not under-move uniformly. Scaling amplifies its mistakes
-along with its good guesses.
-
-The slider is for a model that is right about direction and short on
-distance. That is a property of one model, not a general fix.
-
-### Scoring a Prediction
-
-The Score node in [Graph](/docs/workflows.html) does this when both
-masters have the glyph drawn. It compares the prediction to the drawing you already
-made. It reports two numbers: the model's average error per point, and
-the error from shifting every point by the average amount.
-
-Lower is better, and the second number is the one to beat. A model
-that cannot beat a uniform shift is not telling you anything a
-constant could not.
-
-This works only on glyphs you have already drawn in both masters. It
-measures a model on known work before you trust it on unknown work.
-
-### What to Expect
-
-Quality varies by glyph, and not evenly. Running the Virtua-12M model
-on Virtua Grotesk, H moves all 25 of its points and thickens
-sensibly; eight moves only 15 of its 53, and the result needs work.
-Straight stems are easier to be right about than curves.
-
-Read the moved-point count in the status line as a rough confidence
-signal. A glyph where most points stayed put is one the model had
-little to say about.
-
-A good average score does not mean a usable drawing. Average point
-error says nothing about whether stems landed on the weights the
-family uses, which is what decides if a glyph reads correctly. Judge
-the drawing with your eyes and use the score to compare models.
-
-### From the Command Line
-
-The same models run outside the editor through
-[font-ml](https://github.com/eliheuer/font-ml), which is where the
-inference lives. Useful for trying a model over many glyphs before
-bringing it into a drawing session.
-
-    font-ml describe <model>
-    font-ml run bolden --model <model> --source Font.ufo --glyph eight
-
-describe reports what a model is and which jobs it can do, and every
-command takes --json.
+Set RUNEBENDER_MODELS to change the root.
+List extra directories in ~/.runebender/model_paths, one per line, or use RUNEBENDER_MODEL_PATHS with the same separator as PATH.
 
 ### Chat
 
-The Chat panel in the left rail talks to a local language model about
-the open font. Pick a model from the list of rows. The editor serves
-it through a supervised llama-server: the copy bundled in the app,
-then RUNEBENDER_LLAMA_SERVER, then PATH and Homebrew
-(brew install llama.cpp). The server stops when the model changes,
-the panel closes, or the editor quits.
+The folder name identifies the model in **Chat**.
+To change model settings, put a [model.json file](https://github.com/fontgarden/runebender/blob/main/docs/guides/LOCAL-MODELS.md#chat-model-folders) beside the GGUF file.
+For vision, add the matching mmproj*.gguf projector.
 
-When a llama-server in router mode is already running on
-127.0.0.1:8080 and lists the chosen model, Chat uses it instead of
-starting its own, so one copy of the model serves the editor and any
-coding agent on the machine. Start one with
-llama-server --models-dir ~/Runebender/models --port 8080; a
-presets.ini in the models folder gives each model its settings, one
-[folder-name] section per model with llama-server arguments as keys.
+Chat starts its own server unless a local router at 127.0.0.1:8080 already lists the selected model or you configured an endpoint.
+To share models with other programs, start a router in a terminal.
 
-The model reads and measures glyphs through the same tools as
-[MCP](/docs/mcp.html). Edits come back as proposals for you to judge.
+```sh
+llama-server --models-dir ~/Runebender/models --host 127.0.0.1 --port 8080
+```
 
-After a proposal, the model can ask for proof pictures: the current
-drawing and the proposal side by side in their advance boxes, and a
-difference image with its pixel counts. It sees them when its model
-folder also holds the matching mmproj*.gguf projector. A vision model
-answers closed questions about such pictures well, which drawing is
-wider or which side moved, and cannot judge drawing quality; the editor
-states the counted difference beside the pictures so the model reports
-that rather than a guess.
+To use a different local server, set RUNEBENDER_CHAT_ENDPOINT and RUNEBENDER_CHAT_MODEL before launching Runebender.
 
-The microphone button records a spoken request and puts the words in
-the text field for you to check before sending. It needs whisper.cpp's
-whisper-server (brew install whisper.cpp, or set
-RUNEBENDER_WHISPER_SERVER) and a speech model saved as model.bin
-in a model folder whose name starts with whisper. The button is
-hidden until both are found.
+### Voice input
 
-Chat needs the desktop application on macOS or Linux.
+Install whisper-server with brew install whisper.cpp on macOS or set RUNEBENDER_WHISPER_SERVER to its path.
+Save a [whisper.cpp model](https://huggingface.co/ggerganov/whisper.cpp) as ~/Runebender/models/whisper-small/model.bin.
+When Runebender finds both files, Chat shows a microphone button.
+Review the transcription before sending it.
 
-### What Is Not Here
+### Drawing models
 
-For an external conversation connected to the live editor, start with
-[MCP](/docs/mcp.html). Neither Chat nor MCP currently provides
-complete glyph generation from a description. Kerning and spacing models
-are named in font-ml and not built.
+Drawing models use [font-ml](https://github.com/eliheuer/font-ml).
+The [local AI demo](https://github.com/eliheuer/runebender-local-ai-demo) includes a sample family and model.
+
+1. Open a glyph and select a Bolden model in **Local AI → Model**.
+2. Choose **Bolden This Glyph** under **Tasks**.
+3. In **Proposals**, choose **Compare** to check the outline and spacing.
+4. Choose **Install** to apply the proposal or **Discard** to remove it.
+
+**Strength** scales the predicted point movements.
+Start at 1× and check stems, curves, and counters against the rest of the family.
+Use **Undo Install** to reverse an installation.
+
+For shape training and drawing commands, see the [local AI reference](https://github.com/fontgarden/runebender/blob/main/docs/LOCAL-AI.md#25-local-ai-shapes).
 
 
 ## Set up local AI
 https://runebender.org/docs/local-ai-setup.html
 
-Install the editor and a model server, put one chat model in a folder, and ask the editor about your font.
+Use Chat to ask a model running on your computer about the font you have open.
 
-### What You Need
+### Install the editor and a model server
 
-A Mac with Apple Silicon, or a Linux PC with a GPU. Memory decides which model you can run: a 4B model needs about 4 GB free, the 26B and 35B models need 20 to 24 GB free. Disk: 3 GB for the small model, up to 22 GB for a large one.
+[Install Runebender](/docs/install.html).
+Chat uses llama-server from [llama.cpp](https://github.com/ggml-org/llama.cpp) to run the model.
 
-Everything runs on your machine. No account, no API key, and nothing is sent anywhere.
+On macOS, install it with Homebrew.
 
-### Install the Editor and a Model Server
+```sh
+brew install llama.cpp
+```
 
-Install the editor from the [macOS DMG](/download.html), or build it from source. Either way, the model runs in a second program, llama-server from [llama.cpp](https://github.com/ggml-org/llama.cpp), which 0.1.0-alpha.1 does not include. On a Mac, Homebrew is the simplest route; on Linux, unpack a [prebuilt release](https://github.com/ggml-org/llama.cpp/releases) and point the editor at it.
+On Linux, unpack a [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases) and add the directory containing llama-server to your PATH.
 
-    brew install llama.cpp
-    cargo install --locked --git https://github.com/fontgarden/runebender
-    export RUNEBENDER_LLAMA_SERVER=/path/to/llama-server
+### Add a chat model
 
-The second command is the source build, for those not using the DMG. The third is for a server that is not on your PATH. The editor looks beside its own binary, then at RUNEBENDER_LLAMA_SERVER, then on PATH and in Homebrew's folders, so an app opened from the Finder finds a Homebrew install without any setting.
+Download a GGUF chat model that fits in your computer’s available memory.
+For example, download Qwen3.5-4B-UD-Q4_K_XL.gguf from [Qwen3.5-4B on Hugging Face](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/main).
 
-Without llama-server, the editor runs and edits fonts as usual. The Chat tab lists your models but a question ends with the note "Neither llama-server nor font-ml found; install one or set RUNEBENDER_LLAMA_SERVER" in the status line.
+Give each model its own folder under ~/Runebender/models.
+The folder name appears in Chat.
 
-Homebrew's llama.cpp and whisper.cpp share one library. Upgrade them together, brew upgrade llama.cpp whisper.cpp, never one alone, or the other stops loading models.
+```sh
+mkdir -p ~/Runebender/models/qwen3.5-4b
+mv ~/Downloads/Qwen3.5-4B-UD-Q4_K_XL.gguf ~/Runebender/models/qwen3.5-4b/model.gguf
+```
 
-### Get a Chat Model
+For a vision model, place the matching mmproj*.gguf file beside model.gguf so the model can inspect proof images.
 
-A chat model is one GGUF file in its own folder under ~/Runebender/models. The folder name is the name you see in the editor. Download a file from Hugging Face, rename it model.gguf, and put it in place:
+### Ask about your font
 
-    mkdir -p ~/Runebender/models/qwen3.5-4b
-    mv ~/Downloads/Qwen3.5-4B-UD-Q4_K_XL.gguf ~/Runebender/models/qwen3.5-4b/model.gguf
+1. Open a font and double-click a glyph.
+2. Open **Chat** in the left panel and select your model below the text field.
+3. Ask “What are the advance width and sidebearings of this glyph?” The first request loads the model.
+4. To try an edit, ask for a proposal. Open **Proof view** in the glyph editor footer to compare the drawings, then choose **Apply glyph** or **Discard proposal**.
 
-| Model | File | For |
-| --- | --- | --- |
-| [Qwen3.6-35B-A3B](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF) | UD-Q4_K_XL, 22 GB | The daily model on a 48 GB Mac: reliable tool use, about 40 words a second |
-| [Gemma 4 26B-A4B](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF) | UD-Q4_K_XL, 17 GB | A second opinion, slightly faster |
-| [Qwen3.5-4B](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) | UD-Q4_K_XL, 3 GB | Laptops with 8 to 16 GB; weaker at multi-step edits |
+### Troubleshooting
 
-Two optional files go beside the model. model.json sets the server's defaults for that model, such as {"thinking": false, "temperature": 0.7}; the keys are listed in [Local models](/docs/local-models.html). An mmproj*.gguf file from the same Hugging Face repository is the vision projector: with it, the model can look at proof pictures.
+- **The model is missing.** Check that the GGUF file sits one folder below ~/Runebender/models. If you set RUNEBENDER_MODELS, check that directory instead. Reopen Runebender to rescan.
+- **Chat cannot find the server.** Run llama-server --version. If the executable is outside your PATH, set RUNEBENDER_LLAMA_SERVER to its absolute path and launch Runebender from the same shell.
+- **The model runs out of memory.** Try a smaller model or a smaller quantization of the same model.
 
-### Ask About Your Font
-
-    runebender path/to/MyFont.designspace
-
-Open the **Chat** tab in the left rail and pick the model with the chip under the text field. The first question loads the model, which takes about fifteen seconds; after that answers start at once. Begin with a specific request, such as "Inspect the selected glyph and explain its spacing."
-
-For a change, ask for a proposal: "Make the zero 64 units wider." The model reads the glyph and proposes an edit. Open **Proof** with the fourth button at the bottom left of the editor to see the proposal beside the current drawing, in Compare, Toggle, Waterfall or Text. Apply it from there if you agree, or return to the canvas and draw it your way. Nothing is applied or saved until you do it.
-
-A vision model can be asked to look: "Then ask for the proof images and tell me what changed." It is good at closed questions, which drawing is wider or which side moved, and poor at judging whether a drawing is good. Treat its assessment as feedback.
-
-### One Server for Several Programs
-
-A coding agent such as Pi or Hermes can use the same models. Run one llama-server in router mode over the models folder and every program shares it; a model is in memory once.
-
-    llama-server --models-dir ~/Runebender/models --host 127.0.0.1 --port 8080
-
-The router lists every folder with a model.gguf and loads one the first time a program asks for it by name. When this server is running on port 8080, the editor's Chat uses it instead of starting its own. A presets.ini in the models folder gives each model its settings, one section per folder name; see [Local models](/docs/local-models.html). The server answers on this machine only and has no API key, so do not change the host.
-
-### Optional Pieces
-
-- **Voice input.** brew install whisper.cpp, then put a [whisper.cpp model](https://huggingface.co/ggerganov/whisper.cpp) as ~/Runebender/models/whisper-small/model.bin. The microphone button appears in Chat.
-- **Agents.** External agents connect to the live editor through runebender mcp --live; see [MCP and the live editor](/docs/mcp.html). The agent's own setup decides whether its model is local or remote.
-- **Review pictures for agents.** The review_proof tool renders through [Designbot](https://github.com/eliheuer/designbot), installed with cargo install --git https://github.com/eliheuer/designbot designbot-cli.
-- **Drawing models.** Local AI Shapes and Bolden use font-ml and its trained models, which are a separate install and a separate kind of model. The [runebender-local-ai-demo](https://github.com/eliheuer/runebender-local-ai-demo) repository walks through them.
-
-### Where Models Live
-
-The editor reads ~/Runebender/models, a visible folder you can open in Finder. RUNEBENDER_MODELS overrides it for one run, and ~/.runebender/model_paths or RUNEBENDER_MODEL_PATHS lists extra folders, one per line. The older ~/.runebender/models is still read.
-
-| Kind | Where | Files |
-| --- | --- | --- |
-| Chat model | ~/Runebender/models// | model.gguf, optional model.json, optional mmproj*.gguf |
-| Speech model | ~/Runebender/models/whisper-/ | model.bin |
-| Shapes model | ~/Runebender/models/shapes/ or MyFont.models/shapes/ | config.json, weights.safetensors, vocab.txt, manifest.json |
-| Bolden model | ~/Runebender/models/bolden/ or MyFont.models/ | config.json, weights.safetensors, vocab.txt |
-
-A chat model does not draw shapes, and a shapes model does not talk.
-
-### Recover from Common Failures
-
-- **No model in the Chat picker:** the file must be named with a .gguf extension inside its own folder directly under ~/Runebender/models. Check RUNEBENDER_MODELS if you set it.
-- **"Neither llama-server nor font-ml found":** install llama-server, or set RUNEBENDER_LLAMA_SERVER to its path, then ask again.
-- **The model fails to load after a Homebrew upgrade:** brew upgrade llama.cpp whisper.cpp together, then try again.
-- **Port 8080 is taken:** another program holds it. Stop that program, or let the editor start its own private server by leaving port 8080 alone.
-- **The first answer is slow:** the model is loading. The second answer is fast.
-- **A proposal changes nothing, or the model loops:** small models misname tool arguments. Ask again in plainer words, or pick a larger model.
-
-Continue with [Local models](/docs/local-models.html) for what the editor does with each model, and [Type design with agents](/docs/type-design.html) for the working method.
+See [Local models](/docs/local-models.html) for voice input, shared servers, and drawing models.
+To connect an external agent, see [MCP setup](/docs/mcp.html).
 
 
 ## Tutorial: Draw a Glyph
@@ -2241,18 +1969,14 @@ instead of redrawing.
 
 See [Paths and Filters](/docs/paths.html).
 
-### Add a Weight
+### Preview a weight
 
-1. Open the designspace. Set the axis sliders to the new weight.
-2. Type a name in Source name and press Add source in the Masters
-section. Runebender adds an interpolated source, and Save writes
-its new UFO.
-3. Draw the new master, then use the axis sliders to check what falls
-between.
-4. Use the Compare section to find glyphs that no longer interpolate.
+1. Open a Designspace with a weight axis and double-click a glyph.
+2. Move the weight slider in **Axes** to preview intermediate outlines.
+3. Select a master in **Masters** to edit the drawing.
+4. Return to the **Font** tab and use **Compare** to find incompatible glyphs.
 
-See [Masters and Interpolation](/docs/masters.html) and
-[Checking a Font](/docs/checking.html).
+See [Masters and Interpolation](/docs/masters.html).
 
 ### Space and Kern a Font
 
@@ -2936,60 +2660,36 @@ For build checks and interface work, see [Development](/docs/development.html) a
 ## Development
 https://runebender.org/docs/development.html
 
-Build and contribute to Runebender.
+Build the desktop editor and find the code for your change.
 
-### Source and Build
+### Source and build
 
-[runebender](https://github.com/fontgarden/runebender) contains the editor and its font engine in the root Cargo workspace.
-The repository pins its Rust toolchain.
-Start with its AGENTS.md, then use [Code Layout](/docs/code-layout.html) and the [architecture guide](/docs/architecture.html) to find the right module.
+Install the [build prerequisites](https://github.com/fontgarden/runebender/blob/main/docs/CONTRIBUTING.md#set-up-a-checkout), then run the desktop editor.
 
 ```sh
-git clone https://github.com/fontgarden/runebender
+git clone https://github.com/fontgarden/runebender.git
 cd runebender
-cargo run --profile local-release --locked -- path/to/Font.designspace
+cargo run --locked
 ```
 
-The local-release profile is intended for local UI development.
-Cargo builds when needed, then launches the editor; the executable is target/local-release/runebender.
-This profile keeps release's optimization level and disabled debug assertions, while disabling LTO and enabling incremental compilation with 16 code-generation units to favor shorter rebuilds.
-The first build fills a separate cache.
-Runtime performance may differ from release, so use cargo run --release --locked -- path/to/Font.designspace for release performance comparisons.
-The --locked flag keeps dependency versions fixed to the committed Cargo.lock.
+For repeated UI changes, use cargo run --profile local-release --locked for an optimized build with incremental compilation.
+Use cargo run --release --locked for release performance comparisons.
+
+The [browser editor](https://github.com/fontgarden/runebender/blob/main/web/README.md#build) has a separate build.
 
 ### Checks
 
-Use focused checks while iterating and run broader checks relevant to the change before finishing.
-For the current CI suite and prerequisites, see the [contributor guide](https://github.com/fontgarden/runebender/blob/main/docs/CONTRIBUTING.md).
-Common checks include
+Use the [code layout](/docs/code-layout.html) to find the relevant module.
+The [contributor guide](https://github.com/fontgarden/runebender/blob/main/docs/CONTRIBUTING.md#choose-checks-for-the-change) lists checks by change and explains how to install the test fixtures.
 
-```sh
-cargo fmt --all --check
-bash .github/scripts/copyright.sh
-cargo clippy --workspace --all-targets --locked -- -D warnings
-cargo doc --workspace --no-deps --locked
-cargo test --workspace --locked -- --test-threads=1
-cargo build --workspace --release --locked
-cargo deny --locked check advisories
-```
+### Interface work
 
-On laptops and hosts with less than 24 GiB of RAM, set CARGO_BUILD_JOBS=2 and run one build or browser check at a time.
-Follow the [repository instructions](https://github.com/fontgarden/runebender/blob/main/AGENTS.md) for cleanup after verification.
-The root toolchain is pinned in rust-toolchain.toml.
-CI runs on Linux and macOS with warnings denied.
-Windows has a diagnostic workflow; see [Known limitations](/docs/known-limitations.html).
-Some tests need the adjacent Virtua Grotesk checkout or RUNEBENDER_TEST_FONTS pointing to a source directory.
-Do not count ignored model tests as passing model coverage.
-
-### Interface Work
-
-Read the [design principles](/docs/design-principles.html) and [themes](/docs/themes.html) before changing a view.
-Use headless captures in Gray and Light for visual checks, then perform native interaction checks when the change needs pointer, keyboard, IME, accessibility, or GPU evidence.
-The browser reuses the desktop widget tree; changes that affect it need the checks in the repository's web/README.md.
+Follow the [design principles](/docs/design-principles.html) and [shared control guide](https://github.com/fontgarden/runebender/blob/main/docs/UI-DESIGN.md#changing-a-shared-control).
+Check the affected control in another panel and test the browser editor when both versions share the change.
 
 ### License
 
-Apache-2.0 or MIT.
+[Apache 2.0 or MIT](https://github.com/fontgarden/runebender#license)
 
 
 ## Code Layout

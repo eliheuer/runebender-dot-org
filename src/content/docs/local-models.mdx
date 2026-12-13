@@ -1,235 +1,71 @@
 ---
 title: "Local Models"
-lede: "Run a model on your own machine, over your own sources. Nothing is sent anywhere."
-status: "Experimental. The mechanism works; the models are early"
-stability: "The workflow is stable; what a model predicts is not"
+lede: "Use Chat to inspect a font or Local AI to try a drawing model."
+status: "Desktop editor"
+stability: "Experimental"
 order: 18
-description: "Running local machine-learning models on font sources in Runebender."
+description: "Configure model folders, voice input, shared chat servers, and drawing models in Runebender."
 ---
 
 import DocSection from "../../components/DocSection.astro";
-import Callout from "../../components/Callout.astro";
-import CommandList from "../../components/CommandList.astro";
 
-<DocSection title="What This Is">
+<DocSection title="Model folders" id="getting-a-model">
 
-A model here is a directory on your disk. You point at it, and it runs
-on your machine against the font you have open. Nothing is downloaded,
-no account is needed, and your drawings are not sent anywhere.
+Start with [Set up local AI](/docs/local-ai-setup.html) to install a chat model.
+The editor looks in `~/Runebender/models` by default.
 
-<Callout>
-  This is experimental in a way the rest of the editor is not. The
-  mechanism is sound and the guardrails are real, but the models are
-  small and early, and what they propose is often wrong. Treat every
-  result as a suggestion to judge, never as an answer.
-</Callout>
+| Model | Example folder | Files |
+| --- | --- | --- |
+| Chat | `qwen3.5-4b/` | `model.gguf`, optional `model.json` and `mmproj*.gguf` |
+| Voice | `whisper-small/` | `model.bin` |
+| Bolden | `bolden/` | `config.json`, `weights.safetensors`, `vocab.txt` |
+| Shapes | `shapes/` | The Bolden file names plus `manifest.json` |
 
-</DocSection>
-
-<DocSection title="Getting a Model">
-
-You train one, or you are given a directory by someone who did. The
-editor downloads nothing.
-
-The quickest way to have one is the
-[local AI demo repo](https://github.com/eliheuer/runebender-local-ai-demo):
-it holds a small font family made for training, a script that trains a
-model on it in about a minute, and a checked-in copy of that model.
-[Set up local AI](/docs/local-ai-setup.html) walks through it.
-
-Put a model in `~/Runebender/models` and the editor lists it at
-startup. Drawing models sit there by kind, `shapes/` and `bolden/`;
-each chat model is its own folder directly under the root, named as you
-want it listed. Installing a model is dropping the folder there. Set
-`RUNEBENDER_MODELS` to read them from somewhere else, or list more
-directories, one per line, in `~/.runebender/model_paths` or
-`RUNEBENDER_MODEL_PATHS`. The old `~/.runebender/models` folder is
-still read, but nothing is written there.
-
-Open-weight language models for the Chat panel are a directory holding
-one `.gguf` file, `model.gguf` by convention, under the same roots. An
-optional `model.json` beside it sets that model's server defaults; its
-keys are `context`, `thinking`, `temperature`, `top_p`, `top_k`,
-`min_p`, `presence_penalty` and `template_kwargs`. An optional
-`mmproj*.gguf` from the same model repository is the vision projector,
-which lets the model look at proof pictures. These models are 3 to 22
-gigabytes; you download them yourself from Hugging Face, and
-[Set up local AI](/docs/local-ai-setup.html) names the ones in use.
-
-A shape or bolden model is three files:
-
-<table>
-  <caption>What a model directory holds</caption>
-  <tbody>
-    <tr><th><code>config.json</code></th><td>Shape of the network, and which kind of model it is.</td></tr>
-    <tr><th><code>weights.safetensors</code></th><td>The trained weights.</td></tr>
-    <tr><th><code>vocab.txt</code></th><td>The glyph names it was trained on.</td></tr>
-  </tbody>
-</table>
-
-Nothing else is read, and the directory is inspectable: `cat` the
-config to see what you have.
-
-</DocSection>
-
-<DocSection title="Boldening">
-
-Open the Local AI section of the left panel and choose a model under
-Model. The editor remembers it for the session.
-
-Open a glyph in the lighter master and click Bolden This Glyph under
-Tasks, or Bolden Every Glyph for the whole master. The editor predicts
-a heavier version.
-
-The result waits under Proposals. Compare shows it against the
-current drawing, Install writes it as an ordinary edit, and Discard
-drops it. After an install, Undo Install takes it back.
-
-Glyph → Bolden With Model… does the same thing from the menu.
-
-<table>
-  <caption>What you get</caption>
-  <tbody>
-    <tr><th>Status line</th><td>How many points moved, of how many, and the change in advance width.</td></tr>
-    <tr><th>Proposals</th><td>The prediction, ready to compare, install, or discard.</td></tr>
-  </tbody>
-</table>
-
-</DocSection>
-
-<DocSection title="Why It Cannot Break Compatibility">
-
-A Bold master has to stay point-compatible with its Regular: the same
-contours, the same points, in the same order. Break that and the
-family stops interpolating.
-
-The prediction cannot break it. Every drawing command and every source coordinate is fixed from the
-glyph you already have. The model fills in only the offsets between
-them, chosen from a range of distances. There is no point in the process at which it could
-add, remove, or reorder a point. It moves points, and that is all it
-can do.
-
-The editor checks the result anyway before writing, and refuses if the
-number of offsets does not match the number of points.
-
-<Callout>
-  The risk is not a broken font. It is a bad drawing, which you can see
-  and undo.
-</Callout>
-
-</DocSection>
-
-<DocSection title="Strength">
-
-The slider under the model row scales how far the predicted points
-move. 1.00x applies the prediction as it came.
-
-Leave it at 1.00x unless you have a reason. Measured over 71 held-out
-glyphs, raising the strength made the result worse at every step. The
-model does not under-move uniformly. Scaling amplifies its mistakes
-along with its good guesses.
-
-The slider is for a model that is right about direction and short on
-distance. That is a property of one model, not a general fix.
-
-</DocSection>
-
-<DocSection title="Scoring a Prediction">
-
-The Score node in [Graph](/docs/workflows.html) does this when both
-masters have the glyph drawn. It compares the prediction to the drawing you already
-made. It reports two numbers: the model's average error per point, and
-the error from shifting every point by the average amount.
-
-Lower is better, and the second number is the one to beat. A model
-that cannot beat a uniform shift is not telling you anything a
-constant could not.
-
-This works only on glyphs you have already drawn in both masters. It
-measures a model on known work before you trust it on unknown work.
-
-</DocSection>
-
-<DocSection title="What to Expect">
-
-Quality varies by glyph, and not evenly. Running the Virtua-12M model
-on Virtua Grotesk, `H` moves all 25 of its points and thickens
-sensibly; `eight` moves only 15 of its 53, and the result needs work.
-Straight stems are easier to be right about than curves.
-
-Read the moved-point count in the status line as a rough confidence
-signal. A glyph where most points stayed put is one the model had
-little to say about.
-
-A good average score does not mean a usable drawing. Average point
-error says nothing about whether stems landed on the weights the
-family uses, which is what decides if a glyph reads correctly. Judge
-the drawing with your eyes and use the score to compare models.
-
-</DocSection>
-
-<DocSection title="From the Command Line">
-
-The same models run outside the editor through
-[font-ml](https://github.com/eliheuer/font-ml), which is where the
-inference lives. Useful for trying a model over many glyphs before
-bringing it into a drawing session.
-
-<CommandList commands={[
-  "font-ml describe <model>",
-  "font-ml run bolden --model <model> --source Font.ufo --glyph eight",
-]} />
-
-`describe` reports what a model is and which jobs it can do, and every
-command takes `--json`.
+Set `RUNEBENDER_MODELS` to change the root.
+List extra directories in `~/.runebender/model_paths`, one per line, or use `RUNEBENDER_MODEL_PATHS` with the same separator as `PATH`.
 
 </DocSection>
 
 <DocSection title="Chat">
 
-The Chat panel in the left rail talks to a local language model about
-the open font. Pick a model from the list of rows. The editor serves
-it through a supervised `llama-server`: the copy bundled in the app,
-then `RUNEBENDER_LLAMA_SERVER`, then PATH and Homebrew
-(`brew install llama.cpp`). The server stops when the model changes,
-the panel closes, or the editor quits.
+The folder name identifies the model in **Chat**.
+To change model settings, put a [model.json file](https://github.com/fontgarden/runebender/blob/main/docs/guides/LOCAL-MODELS.md#chat-model-folders) beside the GGUF file.
+For vision, add the matching `mmproj*.gguf` projector.
 
-When a `llama-server` in router mode is already running on
-`127.0.0.1:8080` and lists the chosen model, Chat uses it instead of
-starting its own, so one copy of the model serves the editor and any
-coding agent on the machine. Start one with
-`llama-server --models-dir ~/Runebender/models --port 8080`; a
-`presets.ini` in the models folder gives each model its settings, one
-`[folder-name]` section per model with `llama-server` arguments as keys.
+Chat starts its own server unless a local router at `127.0.0.1:8080` already lists the selected model or you configured an endpoint.
+To share models with other programs, start a router in a terminal.
 
-The model reads and measures glyphs through the same tools as
-[MCP](/docs/mcp.html). Edits come back as proposals for you to judge.
+```sh
+llama-server --models-dir ~/Runebender/models --host 127.0.0.1 --port 8080
+```
 
-After a proposal, the model can ask for proof pictures: the current
-drawing and the proposal side by side in their advance boxes, and a
-difference image with its pixel counts. It sees them when its model
-folder also holds the matching `mmproj*.gguf` projector. A vision model
-answers closed questions about such pictures well, which drawing is
-wider or which side moved, and cannot judge drawing quality; the editor
-states the counted difference beside the pictures so the model reports
-that rather than a guess.
-
-The microphone button records a spoken request and puts the words in
-the text field for you to check before sending. It needs whisper.cpp's
-`whisper-server` (`brew install whisper.cpp`, or set
-`RUNEBENDER_WHISPER_SERVER`) and a speech model saved as `model.bin`
-in a model folder whose name starts with `whisper`. The button is
-hidden until both are found.
-
-Chat needs the desktop application on macOS or Linux.
+To use a different local server, set `RUNEBENDER_CHAT_ENDPOINT` and `RUNEBENDER_CHAT_MODEL` before launching Runebender.
 
 </DocSection>
 
-<DocSection title="What Is Not Here">
+<DocSection title="Voice input">
 
-For an external conversation connected to the live editor, start with
-[MCP](/docs/mcp.html). Neither Chat nor MCP currently provides
-complete glyph generation from a description. Kerning and spacing models
-are named in font-ml and not built.
+Install `whisper-server` with `brew install whisper.cpp` on macOS or set `RUNEBENDER_WHISPER_SERVER` to its path.
+Save a [whisper.cpp model](https://huggingface.co/ggerganov/whisper.cpp) as `~/Runebender/models/whisper-small/model.bin`.
+When Runebender finds both files, Chat shows a microphone button.
+Review the transcription before sending it.
+
+</DocSection>
+
+<DocSection title="Drawing models" id="boldening">
+
+Drawing models use [font-ml](https://github.com/eliheuer/font-ml).
+The [local AI demo](https://github.com/eliheuer/runebender-local-ai-demo) includes a sample family and model.
+
+1. Open a glyph and select a Bolden model in **Local AI → Model**.
+2. Choose **Bolden This Glyph** under **Tasks**.
+3. In **Proposals**, choose **Compare** to check the outline and spacing.
+4. Choose **Install** to apply the proposal or **Discard** to remove it.
+
+**Strength** scales the predicted point movements.
+Start at 1× and check stems, curves, and counters against the rest of the family.
+Use **Undo Install** to reverse an installation.
+
+For shape training and drawing commands, see the [local AI reference](https://github.com/fontgarden/runebender/blob/main/docs/LOCAL-AI.md#25-local-ai-shapes).
 
 </DocSection>
