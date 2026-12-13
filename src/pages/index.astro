@@ -17,20 +17,29 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
         <h1>An Open-Source Font Editor Designed for Customization and AI Workflows</h1>
         <div class="lede">
           <p>
-            Runebender is a cross-platform, free and open-source font editor built on the
-            <a href="https://linebender.org">Linebender</a> ecosystem of
-            <a href="https://www.rust-lang.org">Rust</a> crates.
+            Runebender is a free, open-source, cross-platform font editor written in
+            <a href="https://www.rust-lang.org/">Rust</a> using crates from
+            <a href="https://linebender.org/">Linebender</a>, <a href="https://font.garden/">Font.Garden</a>,
+            and <a href="https://fonts.google.com/">Google Fonts</a>.
           </p>
           <p>
-            In the tradition of font editors like RoboFont, Runebender is designed to be a starting point for building your own custom tools and workflows.
+            In the tradition of <a href="https://robofont.com/">RoboFont</a>, Runebender is designed for people who want to build their own tools and workflows.
+            You can also use its <a href="/docs/architecture.html">Rust crates</a> to build a custom font editor.
           </p>
           <p>
-            Runebender uses UFO and Designspace sources.
-            It also opens Glyphs and Fontra sources with basic alpha support, and imports compiled TTF and OTF fonts.
-            See <a href="/docs/opening.html">supported formats and limitations</a> for details.
+            Runebender edits UFO and Designspace sources by default.
+            It also <a href="/docs/opening.html">supports other formats</a>, including Glyphs and Fontra, and imports compiled TTF and OTF fonts.
+            Experimental formats include NUFO and UFOs with <a href="https://www.cmyr.net/blog/hyperbezier.html">Hyperbezier contours</a>.
           </p>
           <p>
-            Runebender is designed for working with local AI, with tools and workflows built around models running on your own computer.
+            Connect Google Antigravity, OpenAI Codex, or Pi to the desktop editor through a
+            <a href="/docs/mcp.html">local MCP server</a>.
+            Agents can also work headlessly through the command line.
+            Runebender’s <a href="/docs/local-ai-setup.html">local AI tools</a> let you use models running on your own computer.
+          </p>
+          <p>
+            The desktop and browser versions share the same Rust editor code.
+            The browser editor compiles the Xilem interface to WebAssembly and uses WebGPU for rendering when available.
           </p>
         </div>
         <div class="hero-actions" aria-label="Get Runebender">
