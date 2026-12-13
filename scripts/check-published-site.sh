@@ -56,7 +56,7 @@ paths="
 /llms-full.txt
 /robots.txt
 /sitemap-index.xml
-/assets/favicon.png
+/assets/runebender-app-icon.png
 "
 
 for path in $paths; do

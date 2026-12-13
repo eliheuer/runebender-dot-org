@@ -19,8 +19,8 @@
   --mono: "Hasubi Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   color-scheme: light;
   /* Shared responsive type scale. */
-  --text-base: clamp(1rem, 1.6vw, 1.5rem);
-  --text-title: clamp(2rem, 3.2vw, 3rem);
+  --text-base: clamp(1rem, 1.35vw, 1.25rem);
+  --text-title: clamp(1.75rem, 2.7vw, 2.5rem);
   --text-action: calc(var(--text-title) * .6);
   /* The column split every full-width section shares: label on the
      left, content on the right. The hero used its own ratio and its
