@@ -10,7 +10,9 @@ const { currentSlug } = Astro.props;
 const entries = await getCollection("docs");
 const bySlug = new Map(entries.map((entry) => [entry.id, entry]));
 
-const groups = docGroups;
+const currentGroup = docGroups.find((group) =>
+  group.links.some((link) => link.slug === currentSlug)
+);
 
 const resolveLink = (link: { slug: string; label?: string; href?: string }) => {
   if (link.href && link.label) return link;
@@ -25,23 +27,42 @@ const resolveLink = (link: { slug: string; label?: string; href?: string }) => {
 ---
 
 <aside class="doc-sidebar">
-  <nav aria-label="Documentation Navigation">
-    {
-      groups.map((group) => (
-        <section class="doc-nav-group" aria-labelledby={`doc-nav-${group.label.toLowerCase()}`}>
-          <h2 id={`doc-nav-${group.label.toLowerCase()}`}>{group.label}</h2>
-          {group.links.map((link) => {
-            const resolved = resolveLink(link);
-            if (!resolved) return null;
-            const { slug, label, href } = resolved;
-            return (
-              <a href={href} aria-current={slug === currentSlug ? "page" : undefined}>
-                {label}
-              </a>
-            );
-          })}
-        </section>
-      ))
-    }
-  </nav>
+  <details class="doc-menu">
+    <summary>Browse docs{currentGroup && <span>{currentGroup.label}</span>}</summary>
+    <nav aria-label="Documentation">
+      {
+        docGroups.map((group) => (
+          <details class="doc-nav-group" open={group === currentGroup}>
+            <summary>{group.label}</summary>
+            {group.links.map((link) => {
+              const resolved = resolveLink(link);
+              if (!resolved) return null;
+              const { slug, label, href } = resolved;
+              return (
+                <a href={href} aria-current={slug === currentSlug ? "page" : undefined}>
+                  {label}
+                </a>
+              );
+            })}
+          </details>
+        ))
+      }
+    </nav>
+  </details>
 </aside>
+
+<script>
+  // Without JavaScript the compact disclosures work at any width.
+  const menu = document.querySelector<HTMLDetailsElement>(".doc-menu");
+  if (menu) {
+    const narrow = matchMedia("(max-width: 1060px)");
+    const syncMenu = () => {
+      menu.open = !narrow.matches;
+      for (const group of menu.querySelectorAll<HTMLDetailsElement>(".doc-nav-group")) {
+        group.open = !narrow.matches || !!group.querySelector('[aria-current="page"]');
+      }
+    };
+    syncMenu();
+    narrow.addEventListener("change", syncMenu);
+  }
+</script>

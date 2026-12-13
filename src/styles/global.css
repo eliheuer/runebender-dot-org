@@ -22,17 +22,10 @@
   --text-base: clamp(1rem, 1.6vw, 1.5rem);
   --text-title: clamp(2rem, 3.2vw, 3rem);
   --text-action: calc(var(--text-title) * .6);
-  /* Headlines track tighter than text, and tracking scales with size:
-     the display title needs more negative than a body-size heading,
-     because em-relative tracking already gives the big one more pixels
-     per character. One value for both sizes reads as no change at all
-     on the small one. */
-  --track-display: -0.045em;
   /* The column split every full-width section shares: label on the
      left, content on the right. The hero used its own ratio and its
      divider landed 12% off the sections below it. */
   --split: minmax(260px, 0.58fr) minmax(0, 1.42fr);
-  --track-tight: -0.025em;
 
   /* The palette: a grayscale ramp, named by oklch lightness. Two
      knobs steer all of it - raise --tone-c above 0 to warm every
@@ -627,25 +620,40 @@ h3 {
   justify-content: stretch;
 }
 
-.doc-nav-group {
-  display: grid;
-  gap: 0;
-}
-
-.doc-nav-group h2 {
-  /* Dark fill: a group heading is the strongest thing in the
-     sidebar, and never reads as a link. */
-  background: var(--g-25);
-  border: var(--cell-divider);
-  border-bottom: 0;
-  color: var(--g-87);
-  font-weight: 400;
-  letter-spacing: 0;
-  margin: 0;
+.doc-menu summary {
+  cursor: pointer;
   padding: 10px 12px;
 }
 
+.doc-menu > summary {
+  display: flow-root list-item;
+}
+
+.doc-menu > summary span {
+  float: right;
+  max-width: 55%;
+  text-align: right;
+}
+
+@media (width > 1060px) {
+  .doc-menu[open] > summary {
+    display: none;
+  }
+}
+
+.doc-nav-group summary {
+  background: var(--g-25);
+  border: var(--cell-divider);
+  color: var(--g-87);
+}
+
+.doc-menu summary:hover {
+  background: var(--accent-orange);
+  color: var(--g-25);
+}
+
 .doc-sidebar nav a {
+  display: block;
   background: var(--g-76);
   border: var(--cell-divider);
   border-bottom: 0;
@@ -659,6 +667,7 @@ h3 {
 }
 
 .doc-page {
+  overflow-wrap: anywhere;
   /* No padding top or bottom: the hero and the sections bleed to the
      column edges, so any padding here shows as a strip of page
      background between them. */
@@ -673,7 +682,6 @@ h3 {
 
 .doc-hero h1 {
   font-size: var(--text-title);
-  letter-spacing: var(--track-display);
   line-height: 0.94;
   margin: 0 0 24px;
   max-width: 20ch;
@@ -715,14 +723,12 @@ h3 {
   padding: 24px 20px;
 }
 
-.doc-section h2 {
-  letter-spacing: var(--track-tight);
-  margin-bottom: 0;
+.doc-page h2 {
+  font-variation-settings: "opsz" 72;
 }
 
-.doc-section h3,
-.doc-section h4 {
-  letter-spacing: var(--track-tight);
+.doc-section h2 {
+  margin-bottom: 0;
 }
 
 .doc-section p,
@@ -992,15 +998,17 @@ th {
   .section-heading,
   .split-section,
   .resource-section,
-  .trust-section,
-  .doc-layout,
-  .doc-section {
+  .trust-section {
     grid-template-columns: 1fr;
   }
 
-  nav {
-    justify-content: flex-start;
-    overflow-x: auto;
+  .doc-layout,
+  .doc-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc-layout {
+    grid-template-rows: auto 1fr;
   }
 
   .screenshot-block {
@@ -1059,31 +1067,27 @@ th {
     border-right: 0;
   }
 
+  .doc-hero h1 {
+    font-variation-settings: "opsz" 72;
+  }
+
+  .doc-section {
+    gap: 14px;
+  }
+
   .doc-sidebar {
     border-bottom: var(--cell-divider);
     border-right: 0;
-    overflow-x: auto;
+    padding: 0;
+  }
+
+  .doc-menu > summary {
+    padding: 12px 20px;
   }
 
   .doc-sidebar nav {
-    /* Groups size to their own contents. Stretching them to the
-       tallest one left tall gaps inside the short ones. */
-    align-items: flex-start;
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-  }
-
-  .doc-nav-group {
-    flex: 0 0 auto;
-    min-width: 180px;
-  }
-
-  .doc-sidebar nav a {
-    white-space: nowrap;
-  }
-
-  .doc-hero h1 {
+    gap: 8px;
+    padding: 0 20px 16px;
   }
 
   .command-list code {
@@ -1092,7 +1096,7 @@ th {
 }
 
 @media (max-width: 620px) {
-  main {
+  main:not(.doc-layout) {
     max-width: 100vw;
     overflow-x: hidden;
   }
@@ -1109,14 +1113,19 @@ th {
   .hero-copy,
   .screenshot-block,
   .cloud-hero,
-  .section,
-  .doc-page,
-  .doc-hero {
+  .section {
     padding: 22px;
   }
 
-  .doc-hero {
-    margin: -22px -22px 22px;
+  .page-summary th,
+  .page-summary td {
+    display: table-cell;
+    border: var(--cell-divider);
+    width: auto;
+  }
+
+  .page-summary th {
+    width: 6em;
   }
 
   .hero-copy {
@@ -1128,12 +1137,6 @@ th {
   }
 
   h2 {
-  }
-
-  .doc-hero h1 {
-  }
-
-  .doc-section h2 {
   }
 
   .site-header {
