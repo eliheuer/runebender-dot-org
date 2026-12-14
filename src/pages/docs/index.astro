@@ -1,25 +1,23 @@
 ---
 import DocLayout from "../../layouts/DocLayout.astro";
-import MiniIndex from "../../components/MiniIndex.astro";
 ---
 
 <DocLayout
-  title="Runebender user guide"
-  lede="Open a font, draw a glyph, and check it in a word."
+  title="Runebender User Manual"
   status="Alpha"
   stability="Work on a copy or keep your sources under version control."
   currentSlug="index"
   description="Learn to edit, proof, and export fonts in Runebender."
 >
   <section class="doc-section">
-    <h2>Get started</h2>
+    <h2>Getting Started</h2>
     <div>
-      <MiniIndex items={[
-        { href: "/docs/install.html", title: "Install Runebender", description: "Download the desktop editor or build it from source." },
-        { href: "/wasm-editor/", title: "Try it in the browser", description: "Edit a glyph in Virtua Grotesk and save a copy." },
-        { href: "/docs/opening.html", title: "Open and save a font", description: "Check which formats you can edit in place." },
-        { href: "/docs/tutorial-first-glyph.html", title: "Draw your first glyph", description: "Draw a letter, adjust its spacing, and save it." },
-      ]} />
+      <ul>
+        <li><a href="/docs/install.html">Install Runebender</a></li>
+        <li><a href="/wasm-editor/">Try Runebender in the browser</a></li>
+        <li><a href="/docs/opening.html">Open and save a font</a></li>
+        <li><a href="/docs/tutorial-first-glyph.html">Draw your first glyph</a></li>
+      </ul>
     </div>
   </section>
 

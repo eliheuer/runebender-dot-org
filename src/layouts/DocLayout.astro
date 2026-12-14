@@ -4,7 +4,7 @@ import Sidebar from "../components/Sidebar.astro";
 
 interface Props {
   title: string;
-  lede: string;
+  lede?: string;
   status: string;
   stability: string;
   currentSlug?: string;
@@ -30,7 +30,7 @@ const metaDescription = description ?? lede;
     <article class="doc-page">
       <header class="doc-hero">
         <h1>{title}</h1>
-        <p>{lede}</p>
+        {lede && <p>{lede}</p>}
         <table class="page-summary">
           <tbody>
             <tr><th>Status</th><td>{status}</td></tr>

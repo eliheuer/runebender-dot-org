@@ -147,15 +147,12 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
   }
   .intro {
     /* Account for the space above the visible cap height. */
-    padding-top: calc(var(--page-inset) - .16 * var(--text-title));
+    padding-top: calc(var(--page-inset) - .16 * var(--text-display));
     padding-bottom: 1em;
   }
   .intro > *, .details p { max-width: 72ch; }
   h1 {
-    font-size: var(--text-title);
-    line-height: 1.12;
-    text-wrap: balance;
-    margin: 0 0 .65em;
+    margin: 0 0 .5em;
   }
   p, figure { margin: 0; }
   .details { padding-top: 0; }
