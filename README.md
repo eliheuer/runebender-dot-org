@@ -44,6 +44,8 @@ AGENTS.md                      Agent guidance for editing this repo
 launch-checklist.md            Pre-publication checklist
 ```
 
+See [the icon artwork guide](artwork/README.md) for the editable Blender scene, curve construction, and steps to rebuild the favicon and hover animation.
+
 ## Adding a docs page
 
 1. Create `src/content/docs/<slug>.md` or `<slug>.mdx` with `title`, `lede`, `status`, `stability`, and `order` frontmatter. Use MDX when components are needed.
