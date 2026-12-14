@@ -61,9 +61,9 @@ const macBuilds = release.available
       <div class="row">
         <h2>macOS download</h2>
         <details open>
-          <summary>Verification and testing details</summary>
+          <summary>Verify your download</summary>
           <p>The app is signed and Apple-notarized. It checks for updates at launch.</p>
-          <p>We tested launch on Apple Silicon with macOS 26.6.2. Older versions, save and reopen workflows, and automatic updates still need testing.</p>
+          <p>In Terminal, type <code class="inline">shasum -a 256</code> followed by a space, drag the DMG into the window and press Return. Compare the result with the checksum below.</p>
           {macBuilds.map((build) => (
             <p>SHA-256 ({build.architecture})<code>{build.sha256}</code></p>
           ))}
@@ -98,7 +98,7 @@ const macBuilds = release.available
   summary { cursor: pointer; padding: 12px var(--page-inset); }
   summary:hover { background: var(--accent-orange); }
   details p { padding: .5em var(--page-inset); }
-  code { display: block; margin-top: .5em; padding: .5em; background: var(--cell-dark); color: var(--g-87); }
+  code:not(.inline) { display: block; margin-top: .5em; padding: .5em; background: var(--cell-dark); color: var(--g-87); }
   @media (max-width: 800px) {
     .overview { grid-template-columns: 1fr; }
     .overview > :last-child { border-left: 0; border-top: var(--cell-divider); }

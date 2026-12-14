@@ -4,6 +4,44 @@
         <title>Runebender</title>
         <item>
             <title>0.1.0</title>
+            <pubDate>Mon, 14 Dec 2026 12:42:00 -0800</pubDate>
+            <link>https://runebender.org/download.html</link>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>0.1.0-alpha.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description>&lt;pre style="white-space:pre-wrap"&gt;# Runebender 0.1.0-alpha.2
+
+This alpha is for Apple Silicon Macs.
+Work on copies of your fonts and keep the originals in version control.
+
+## What to try
+
+- Measure ink thickness and inspect the results in the glyph editor.
+- Overlay another master&amp;#x27;s outlines and anchors in Layers, then use Compare to investigate incompatible glyphs.
+- Inspect scripts, languages and OpenType features in Shaping.
+- Review Arabic joining forms and mark placement in the new proof samples.
+- Use the check-proof command to compare shaped text at different axis locations.
+
+## Saving existing projects
+
+Save As to UFO or Designspace now separates subsequent saves from the original Glyphs or Fontra input.
+If you have an older working copy without import history, preserve pending changes with Save As before reopening the original source for write-back.
+
+## Install
+
+Open the Apple Silicon DMG, drag Runebender into Applications, eject the disk image and open the app from Applications.
+The previous alpha also includes Runebender → Check for Updates…
+If the update does not appear, use the DMG.
+Local AI models are separate downloads.
+
+See the [changelog](https://github.com/fontgarden/runebender/blob/v0.1.0-alpha.2/docs/CHANGELOG.md) for the full list of changes.
+&lt;/pre&gt;
+</description>
+            <enclosure url="https://github.com/fontgarden/runebender/releases/download/v0.1.0-alpha.2/Runebender-0.1.0-alpha.2.dmg" length="19902577" type="application/octet-stream" sparkle:edSignature="eYF8okP44xUqf2VsTkXwle8/9Wt3Db8FPvdMjadI04qPih9b74h0darHtm45hauBGBSTNertAVTPWO7cOJFsCA==" />
+        </item>
+    <item>
+            <title>0.1.0</title>
             <pubDate>Wed, 28 Oct 2026 07:16:05 +0400</pubDate>
             <link>https://runebender.org/download.html</link>
             <sparkle:version>1</sparkle:version>
