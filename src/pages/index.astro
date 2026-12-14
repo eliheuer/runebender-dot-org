@@ -40,7 +40,7 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
         <p>
           Runebender is a free, open-source, cross-platform font editor written in <a href="https://www.rust-lang.org/">Rust</a> using crates from the <a href="https://linebender.org/">Linebender</a>, <a href="https://font.garden/">Font.Garden</a>, and <a href="https://fonts.google.com/">Google Fonts</a> ecosystems.
           In the tradition of <a href="https://robofont.com/">RoboFont</a>, Runebender is designed for people who want to build their own tools, workflows, and even full custom font editors on top of a customizable editor base.
-          Runebender edits UFO and Designspace sources by default and <a href="/docs/opening.html">supports several other formats</a>, including Glyphs and Fontra.
+          Runebender edits UFO and Designspace sources by default and supports several other formats, including Glyphs and Fontra.
           A new UFO-like, editor-agnostic format is in development for 2027.
           There is also experimental support for <a href="https://elih.net/blog/neuraltype/">post-OpenType formats</a> like NUFO and UFOs containing <a href="https://www.cmyr.net/blog/hyperbezier.html">Hyperbezier contours</a>.
         </p>
@@ -54,7 +54,7 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
         </p>
         <p>
           Runebender shares the same Rust editor code across desktop and web, an approach inspired by how the <a href="https://zed.dev/blog/gpui-own-repository">Delta</a> team got <a href="https://gpui.rs/docs/platforms/web/">GPUI</a> <a href="https://www.youtube.com/watch?v=4fj9CynHK64">running in the browser</a>.
-          The <a href="https://github.com/fontgarden/runebender/blob/main/web/README.md">browser editor</a> compiles the Xilem interface to WebAssembly (Wasm) and uses WebGPU for rendering when available.
+          The browser editor compiles the Xilem interface to WebAssembly (Wasm) and uses WebGPU for rendering when available.
           You can also build a custom web editor around <a href="https://github.com/fontgarden/runebender/blob/main/docs/ARCHITECTURE.md#layers">Runebender’s Rust crates</a>.
           For example, you could build menus, toolbars, and panels in React or Vue, run the drawing tools and editing commands in Wasm, and render the glyph canvas with WebGPU.
         </p>

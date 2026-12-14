@@ -56,7 +56,8 @@ const isCurrent = (href: string) => {
     .site-header.home { display: grid; grid-template-columns: var(--home-columns); }
     .home .brand { justify-self: start; }
     .home nav { display: grid; grid-template-columns: repeat(3, 1fr); }
-    .home nav a, .home .brand span { padding-inline: var(--page-inset); }
+    .home .brand span { padding-inline: 14px; }
+    .home nav a { padding-inline: var(--page-inset); }
   }
   @media (max-width: 990px) {
     .site-header {
