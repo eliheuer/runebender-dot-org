@@ -21,7 +21,8 @@
   /* Shared responsive type scale. */
   --text-base: clamp(1rem, 1.35vw, 1.25rem);
   --text-title: clamp(1.75rem, 2.7vw, 2.5rem);
-  --text-action: calc(var(--text-title) * .6);
+  --text-action: calc(var(--text-title) * .65);
+  --action-height: max(48px, var(--text-action) + 28px);
   --home-columns: repeat(2, minmax(0, 1fr));
   --narrow-icon-width: clamp(64px, 13vw, 104px);
   /* The column split every full-width section shares: label on the

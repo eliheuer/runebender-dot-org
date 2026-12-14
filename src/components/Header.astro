@@ -20,11 +20,12 @@ const isCurrent = (href: string) => {
 ---
 
 <header class:list={["site-header", { home: current === "/" }]}>
-  <div class="narrow-icon"><img src={icon} alt="" /></div>
-  <a class="brand" href={brandHref} aria-label={brandLabel}>
-    <img src={icon} width="40" height="40" alt="" />
-    <span>Runebender</span>
-  </a>
+  <div class="identity">
+    <a class="app-icon" href={brandHref} aria-label={brandLabel}>
+      <img src={icon} width="40" height="40" alt="" />
+    </a>
+    <a class="brand" href={brandHref}>Runebender</a>
+  </div>
   <nav aria-label="Primary navigation">
     {
       links.map(({ href, label, action, external }) => (
@@ -44,42 +45,42 @@ const isCurrent = (href: string) => {
 
 <style>
   .site-header {
-    --icon-cell: calc(1em + 28px);
     line-height: 1;
   }
-  .brand { padding: 0; }
-  .brand img { flex: none; height: var(--icon-cell); width: var(--icon-cell); padding: 5px; object-fit: contain; background: var(--cell-dark); }
-  .brand span { align-self: stretch; display: flex; align-items: center; border-left: var(--cell-divider); padding-inline: 16px; }
-  .narrow-icon { display: none; }
+  .identity { display: flex; }
+  .app-icon {
+    position: relative;
+    width: var(--action-height);
+    min-height: var(--action-height);
+    background: var(--cell-dark);
+  }
+  .app-icon:hover { background: var(--accent-orange); }
+  .app-icon img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 5px;
+  }
+  .brand { border-left: var(--cell-divider); }
   .home nav a { justify-content: center; text-align: center; }
   @media (min-width: 991px) {
     .site-header.home { display: grid; grid-template-columns: var(--home-columns); }
-    .home .brand { justify-self: start; }
     .home nav { display: grid; grid-template-columns: repeat(3, 1fr); }
-    .home .brand span { padding-inline: 14px; }
-    .home nav a { padding-inline: var(--page-inset); }
+    .home .brand { padding-inline: 14px; }
+    .home nav a { padding-inline: 8px; }
   }
   @media (max-width: 990px) {
     .site-header {
       position: static;
       display: grid;
       grid-template-columns: var(--narrow-icon-width) repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(2, minmax(44px, auto));
+      grid-template-rows: repeat(2, minmax(var(--action-height), auto));
     }
-    .narrow-icon {
-      display: block;
-      grid-row: span 2;
-      position: relative;
-      background: var(--cell-dark);
-    }
-    .narrow-icon img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 8px;
-    }
+    .identity { display: contents; }
+    .app-icon { grid-row: span 2; width: auto; }
+    .app-icon img { padding: 8px; }
     .site-header nav { display: contents; }
     .site-header .brand, .site-header nav a {
       border: 0;
@@ -87,8 +88,6 @@ const isCurrent = (href: string) => {
       padding: 8px clamp(6px, 2vw, 16px);
       white-space: normal;
     }
-    .brand img { display: none; }
-    .brand span { border: 0; padding: 0; }
     .site-header nav a:nth-child(n + 2) { border-top: var(--cell-divider); }
   }
 </style>
