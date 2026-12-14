@@ -4,7 +4,29 @@ import release from "../data/release.json";
 
 const macRelease = (release.artifacts as Array<{ platform: string; architecture: string; url: string }>)
   .find((artifact) => artifact.platform === "macos" && artifact.architecture === "arm64");
-const sourceInstall = "cargo install --git https://github.com/fontgarden/runebender";
+const screenshots = [
+  {
+    id: "outline", label: "Drawing outlines", width: 2624, height: 1824,
+    alt: "Runebender editing an outline with curvature combs and continuity markers",
+  },
+  {
+    id: "nodes", label: "Node workflows", width: 2624, height: 1824,
+    alt: "Runebender showing a graph workflow: a model boldening a master, compared and installed",
+  },
+  {
+    id: "grid", label: "Glyph grid", width: 2624, height: 1824,
+    alt: "Runebender showing the Virtua Grotesk glyph grid",
+  },
+  {
+    id: "nufo-glyphs", label: "Arabic calligraphy", width: 3708, height: 2038,
+    alt: "Runebender editing Arabic calligraphy with colored regions, a glyph browser, and a rendered preview",
+  },
+  {
+    id: "nufo-editing", label: "Editing contours", width: 3708, height: 2038,
+    alt: "Runebender editing colored Arabic calligraphy regions with the glyph browser hidden and a rendered preview below",
+  },
+];
+const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
 ---
 
 <BaseLayout
@@ -13,94 +35,55 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
 >
   <main id="top">
     <section class="hero" aria-label="Runebender font editor">
-      <div class="hero-copy">
+      <div class="intro">
         <h1>An Open-Source Font Editor Designed for Customization and AI Workflows</h1>
-        <div class="lede">
-          <p>
-            Runebender is a free, open-source, cross-platform font editor written in
-            <a href="https://www.rust-lang.org/">Rust</a> using crates from
-            <a href="https://linebender.org/">Linebender</a>, <a href="https://font.garden/">Font.Garden</a>,
-            and <a href="https://fonts.google.com/">Google Fonts</a>.
-          </p>
-          <p>
-            In the tradition of <a href="https://robofont.com/">RoboFont</a>, Runebender is designed for people who want to build their own tools and workflows.
-            You can also use its <a href="/docs/architecture.html">Rust crates</a> to build a custom font editor.
-          </p>
-          <p>
-            Runebender edits UFO and Designspace sources by default.
-            It also <a href="/docs/opening.html">supports other formats</a>, including Glyphs and Fontra, and imports compiled TTF and OTF fonts.
-            Experimental formats include NUFO and UFOs with <a href="https://www.cmyr.net/blog/hyperbezier.html">Hyperbezier contours</a>.
-          </p>
-          <p>
-            Connect Google Antigravity, OpenAI Codex, or Pi to the desktop editor through a
-            <a href="/docs/mcp.html">local MCP server</a>.
-            Agents can also work headlessly through the command line.
-            Runebender’s <a href="/docs/local-ai-setup.html">local AI tools</a> let you use models running on your own computer.
-          </p>
-          <p>
-            The desktop and browser versions share the same Rust editor code.
-            The browser editor compiles the Xilem interface to WebAssembly and uses WebGPU for rendering when available.
-          </p>
-        </div>
-        <div class="hero-actions" aria-label="Get Runebender">
-          <a class="button" href={release.available && macRelease ? macRelease.url : "/download.html"}>Download for macOS</a>
-          <a class="button" href="/wasm-editor/">Try in Browser</a>
-        </div>
+        <p>
+          Runebender is a free, open-source, cross-platform font editor written in <a href="https://www.rust-lang.org/">Rust</a> using crates from the <a href="https://linebender.org/">Linebender</a>, <a href="https://font.garden/">Font.Garden</a>, and <a href="https://fonts.google.com/">Google Fonts</a> ecosystems.
+          In the tradition of <a href="https://robofont.com/">RoboFont</a>, Runebender is designed for people who want to build their own tools, workflows, and even full custom font editors on top of a customizable editor base.
+          Runebender edits UFO and Designspace sources by default and <a href="/docs/opening.html">supports several other formats</a>, including Glyphs and Fontra.
+          A new UFO-like, editor-agnostic format is in development for 2027.
+          There is also experimental support for <a href="https://elih.net/blog/neuraltype/">post-OpenType formats</a> like NUFO and UFOs containing <a href="https://www.cmyr.net/blog/hyperbezier.html">Hyperbezier contours</a>.
+        </p>
+      </div>
+      <div class="details">
+        <p>
+          Runebender works with AI harnesses that support local <a href="/docs/mcp.html">MCP</a> servers, including <a href="https://antigravity.google/">Google Antigravity</a>, <a href="https://openai.com/codex/">OpenAI Codex</a>, and <a href="https://pi.dev/">Pi</a>.
+          AI agents can also use Runebender headlessly through its command-line interface.
+          In Antigravity, you can open Runebender in the sidecar pane.
+          Runebender’s <a href="/docs/local-ai-setup.html">local AI tools</a> let you use models running on your own computer.
+        </p>
+        <p>
+          Runebender shares the same Rust editor code across desktop and web, an approach inspired by how the <a href="https://zed.dev/blog/gpui-own-repository">Delta</a> team got <a href="https://gpui.rs/docs/platforms/web/">GPUI</a> <a href="https://www.youtube.com/watch?v=4fj9CynHK64">running in the browser</a>.
+          The <a href="https://github.com/fontgarden/runebender/blob/main/web/README.md">browser editor</a> compiles the Xilem interface to WebAssembly (Wasm) and uses WebGPU for rendering when available.
+          You can also build a custom web editor around <a href="https://github.com/fontgarden/runebender/blob/main/docs/ARCHITECTURE.md#layers">Runebender’s Rust crates</a>.
+          For example, you could build menus, toolbars, and panels in React or Vue, run the drawing tools and editing commands in Wasm, and render the glyph canvas with WebGPU.
+        </p>
+      </div>
+      <div class="hero-actions" role="group" aria-label="Get Runebender">
+        <a class="button" href={release.available && macRelease ? macRelease.url : "/download.html"}>Download for macOS</a>
+        <a class="button" href="/wasm-editor/">Try in Browser</a>
       </div>
 
       <figure class="gallery">
-        <div class="slides">
-        <img
-          class="frame is-shown"
-          src="/images/runebender-xilem-outline.png"
-          alt="Runebender editing an outline with curvature combs and continuity markers"
-          width="2624"
-          height="1824"
-          loading="eager"
-          decoding="async"
-        />
-        <img
-          class="frame"
-          src="/images/runebender-xilem-nodes.png"
-          alt="Runebender showing a graph workflow: a model boldening a master, compared and installed"
-          width="2624"
-          height="1824"
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          class="frame"
-          src="/images/runebender-xilem-grid.png"
-          alt="Runebender showing the Virtua Grotesk glyph grid"
-          width="2624"
-          height="1824"
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          class="frame"
-          src="/images/runebender-xilem-nufo-glyphs.png"
-          alt="Runebender editing Arabic calligraphy with colored regions, a glyph browser, and a rendered preview"
-          width="3708"
-          height="2038"
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          class="frame"
-          src="/images/runebender-xilem-nufo-editing.png"
-          alt="Runebender editing colored Arabic calligraphy regions with the glyph browser hidden and a rendered preview below"
-          width="3708"
-          height="2038"
-          loading="lazy"
-          decoding="async"
-        />
-        </div>
+        <a class="slides" href={screenshotUrl(screenshots[0].id)} title="View full screenshot">
+          {screenshots.map(({ id, label, width, height, alt }, i) => (
+            <img
+              class:list={["frame", { "is-shown": i === 0 }]}
+              src={screenshotUrl(id)}
+              data-label={label}
+              alt={alt}
+              width={width}
+              height={height}
+              loading={i === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          ))}
+        </a>
         <figcaption>
           <button aria-label="Previous screenshot">←</button>
           <div class="slide-caption">
-            <span id="slide-count">01/05</span>
-            <span id="slide-label">Drawing outlines</span>
+            <span id="slide-count">01/{String(screenshots.length).padStart(2, "0")}</span>
+            <span id="slide-label">{screenshots[0].label}</span>
           </div>
           <button id="pause" aria-label="Pause slideshow">Pause</button>
           <button aria-label="Next screenshot">→</button>
@@ -110,7 +93,7 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
 
     <div class="row" id="install">
       <a href="/download.html">Installation</a>
-      <code>{sourceInstall}</code>
+      <code>cargo install --git <span>https://github.com/<wbr />fontgarden/runebender</span></code>
     </div>
     <div class="row">
       <span>Documentation</span>
@@ -124,23 +107,81 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
 </BaseLayout>
 
 <style>
-  #top { display: flex; flex-direction: column; color: var(--g-25); }
-  .hero, .row { display: grid; grid-template-columns: 42% minmax(0, 1fr); padding: 0; gap: 0; }
-  .hero { flex: 1 0 auto; border-bottom: var(--cell-divider); }
-  .hero-copy { border-bottom: 0; padding: var(--page-inset); gap: 1em; }
-  .lede { line-height: 1.22; }
-  .lede p + p { margin-top: .75em; }
-  h1 { font-size: var(--text-title); line-height: 1.14; text-wrap: balance; }
-  h1, p, figure { margin: 0; }
-  .hero-actions { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; margin-top: auto; }
-  .hero-actions .button { min-width: 0; align-items: center; text-align: center; text-wrap: balance; padding: .52em .25em; border: var(--cell-divider); }
-  .gallery { display: grid; grid-template-rows: 1fr auto; min-width: 0; border-left: var(--cell-divider); }
-  .slides { position: relative; min-height: 36vw; }
-  .frame { position: absolute; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
-  .is-shown { opacity: 1; }
+  #top {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero, .row {
+    display: grid;
+    grid-template-columns: var(--home-columns);
+    padding: 0;
+    gap: 0;
+  }
+  .hero {
+    flex: 1 0 auto;
+    grid-template-rows: auto 1fr auto;
+    border-bottom: var(--cell-divider);
+  }
+  .intro, .details {
+    padding: var(--page-inset);
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+  .intro { padding-bottom: 1em; }
+  .intro > *, .details p { max-width: 72ch; }
+  h1 {
+    font-size: var(--text-title);
+    line-height: 1.12;
+    text-wrap: balance;
+    margin: 0 0 .65em;
+  }
+  p, figure { margin: 0; }
+  .details { padding-top: 0; }
+  .details p + p { margin-top: 1em; }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    border-top: var(--cell-divider);
+  }
+  .hero-actions .button {
+    border: 0;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    padding: .7em var(--page-inset);
+    line-height: 1.2;
+  }
+  .hero-actions .button + .button { border-left: var(--cell-divider); }
+  .hero-actions .button:focus-visible, button:focus-visible, .slides:focus-visible {
+    outline-offset: -6px;
+  }
+  .gallery {
+    grid-area: 1 / 2 / 4 / 3;
+    display: grid;
+    grid-template-rows: subgrid;
+    min-width: 0;
+    border-left: var(--cell-divider);
+  }
+  .slides {
+    position: relative;
+    grid-row: span 2;
+    min-height: 37vw;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    visibility: hidden;
+  }
+  .is-shown { visibility: visible; }
   figcaption { display: flex; align-items: stretch; border-top: var(--cell-divider); }
   .slide-caption {
-    --caption-spacing: 1vw;
+    --caption-spacing: clamp(8px, 1.25vw, 24px);
     display: flex;
     flex: 1;
     align-self: center;
@@ -154,20 +195,50 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
   .row + .row { border-top: var(--cell-divider); }
   .row > * { padding: 12px var(--page-inset); display: flex; align-items: center; min-width: 0; overflow-wrap: anywhere; }
   .row > :nth-child(2) { border-left: var(--cell-divider); }
-  .row code { border-block: 0; border-right: 0; background: var(--cell-dark); color: var(--g-87); white-space: normal; }
-  @media (max-width: 800px) {
-    .hero { grid-template-columns: 1fr; }
-    h1 { text-wrap: initial; }
-    .gallery { border-left: 0; border-top: var(--cell-divider); }
-    .slides { min-height: 69vw; }
-    .row > :first-child { padding-right: 6px; }
+  .row code {
+    display: block;
+    align-content: center;
+    border-block: 0;
+    border-right: 0;
+    background: var(--cell-dark);
+    color: var(--g-87);
+    white-space: normal;
+  }
+  .row code span { display: inline-block; max-width: 100%; }
+  @media (max-width: 990px) {
+    /* Align the action divider with the gap between the two header links. */
+    #top { --narrow-columns: calc((100% + var(--narrow-icon-width)) / 2) minmax(0, 1fr); }
+    .hero {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      grid-template-areas: "intro" "actions" "gallery" "details";
+    }
+    .intro { grid-area: intro; }
+    .hero-actions { grid-area: actions; grid-template-columns: var(--narrow-columns); }
+    .hero-actions .button { padding-inline: min(3.5vw, var(--page-inset)); }
+    .details { grid-area: details; padding-top: var(--page-inset); border-top: var(--cell-divider); }
+    .gallery {
+      grid-area: gallery;
+      grid-template-rows: auto auto;
+      border-left: 0;
+      border-top: var(--cell-divider);
+    }
+    .slides { grid-row: auto; aspect-ratio: 3 / 2; width: 100%; }
     button { padding-inline: 7px; }
+    .row > :first-child { padding-right: 6px; }
+  }
+  @media (max-width: 680px) {
+    .row { grid-template-columns: 1fr; }
+    .row > :nth-child(2) { border-left: 0; border-top: var(--cell-divider); }
+  }
+  @media (max-width: 365px) {
+    .hero-actions .button { padding-inline: 6px; }
   }
 </style>
 
 <script>
-  const frames = document.querySelectorAll(".frame");
-  const labels = ["Drawing outlines", "Node workflows", "Glyph grid", "Arabic calligraphy", "Editing contours"];
+  const slides = document.querySelector<HTMLAnchorElement>(".slides")!;
+  const frames = slides.querySelectorAll<HTMLImageElement>(".frame");
   const [previous, pause, next] = document.querySelectorAll<HTMLButtonElement>(".gallery button");
   const count = document.querySelector("#slide-count")!;
   const label = document.querySelector("#slide-label")!;
@@ -175,12 +246,13 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
   let timer: number | undefined;
   function show(delta: number) {
     index = (index + delta + frames.length) % frames.length;
+    slides.href = frames[index].src;
     frames.forEach((frame, i) => {
       frame.classList.toggle("is-shown", i === index);
       frame.setAttribute("aria-hidden", String(i !== index));
     });
     count.textContent = `${String(index + 1).padStart(2, "0")}/${String(frames.length).padStart(2, "0")}`;
-    label.textContent = labels[index];
+    label.textContent = frames[index].dataset.label!;
   }
   function play(active: boolean) {
     clearInterval(timer);
@@ -190,6 +262,7 @@ const sourceInstall = "cargo install --git https://github.com/fontgarden/runeben
   }
   show(0);
   play(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+  slides.onfocus = () => play(false);
   pause.onclick = () => play(!timer);
   previous.onclick = () => { play(false); show(-1); };
   next.onclick = () => { play(false); show(1); };

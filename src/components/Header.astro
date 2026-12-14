@@ -19,7 +19,7 @@ const isCurrent = (href: string) => {
 };
 ---
 
-<header class="site-header">
+<header class:list={["site-header", { home: current === "/" }]}>
   <div class="narrow-icon"><img src={icon} alt="" /></div>
   <a class="brand" href={brandHref} aria-label={brandLabel}>
     <img src={icon} width="40" height="40" alt="" />
@@ -51,11 +51,18 @@ const isCurrent = (href: string) => {
   .brand img { flex: none; height: var(--icon-cell); width: var(--icon-cell); padding: 5px; object-fit: contain; background: var(--cell-dark); }
   .brand span { align-self: stretch; display: flex; align-items: center; border-left: var(--cell-divider); padding-inline: 16px; }
   .narrow-icon { display: none; }
+  .home nav a { justify-content: center; text-align: center; }
+  @media (min-width: 991px) {
+    .site-header.home { display: grid; grid-template-columns: var(--home-columns); }
+    .home .brand { justify-self: start; }
+    .home nav { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .home nav a, .home .brand span { padding-inline: var(--page-inset); }
+  }
   @media (max-width: 990px) {
     .site-header {
       position: static;
       display: grid;
-      grid-template-columns: clamp(64px, 13vw, 104px) repeat(2, minmax(0, 1fr));
+      grid-template-columns: var(--narrow-icon-width) repeat(2, minmax(0, 1fr));
       grid-template-rows: repeat(2, minmax(44px, auto));
     }
     .narrow-icon {
