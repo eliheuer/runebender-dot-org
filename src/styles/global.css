@@ -55,6 +55,13 @@
   --g-87: oklch(87% var(--tone-c) var(--tone-h));
 }
 
+@media (min-width: 991px) {
+  :root {
+    /* Keep roughly 65 characters per line when the desktop grid has room. */
+    --home-columns: clamp(40%, 33.5 * var(--text-base) + 2 * var(--page-inset), 47.5%) minmax(0, 1fr);
+  }
+}
+
 * {
   box-sizing: border-box;
   /* Inherit the site scale instead of browser defaults. */
