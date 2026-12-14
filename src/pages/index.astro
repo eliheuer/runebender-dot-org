@@ -4,7 +4,25 @@ import release from "../data/release.json";
 
 const macRelease = (release.artifacts as Array<{ platform: string; architecture: string; url: string }>)
   .find((artifact) => artifact.platform === "macos" && artifact.architecture === "arm64");
+
+// Keep the newest captures first. The first image is also shown before JavaScript loads.
 const screenshots = [
+  {
+    id: "dark-grid", label: "Dark mode", width: 2896, height: 2000,
+    alt: "Runebender’s glyph grid in dark mode with a Latin and Hebrew text sample and an outline preview of the numeral 3",
+  },
+  {
+    id: "ink-thickness", label: "Ink thickness", width: 2896, height: 2000,
+    alt: "Runebender showing ink thickness and curvature combs on the numeral 3 in Virtua Grotesk",
+  },
+  {
+    id: "nufo-glyphs", label: "Arabic calligraphy", width: 3708, height: 2038,
+    alt: "Runebender editing Arabic calligraphy with colored regions, a glyph browser, and a rendered preview",
+  },
+  {
+    id: "nufo-editing", label: "Editing contours", width: 3708, height: 2038,
+    alt: "Runebender editing colored Arabic calligraphy regions with the glyph browser hidden and a rendered preview below",
+  },
   {
     id: "outline", label: "Drawing outlines", width: 2624, height: 1824,
     alt: "Runebender editing an outline with curvature combs and continuity markers",
@@ -16,14 +34,6 @@ const screenshots = [
   {
     id: "grid", label: "Glyph grid", width: 2624, height: 1824,
     alt: "Runebender showing the Virtua Grotesk glyph grid",
-  },
-  {
-    id: "nufo-glyphs", label: "Arabic calligraphy", width: 3708, height: 2038,
-    alt: "Runebender editing Arabic calligraphy with colored regions, a glyph browser, and a rendered preview",
-  },
-  {
-    id: "nufo-editing", label: "Editing contours", width: 3708, height: 2038,
-    alt: "Runebender editing colored Arabic calligraphy regions with the glyph browser hidden and a rendered preview below",
   },
 ];
 const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;

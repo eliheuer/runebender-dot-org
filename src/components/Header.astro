@@ -43,6 +43,43 @@ const isCurrent = (href: string) => {
   </nav>
 </header>
 
+<script>
+  const home = document.querySelector<HTMLAnchorElement>(".app-icon")!;
+  const still = home.querySelector("img")!;
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  let playing = false;
+
+  async function turn() {
+    if (playing || !motion.matches) return;
+    playing = true;
+    const strip = still.cloneNode() as HTMLImageElement;
+    strip.classList.add("turn");
+    strip.src = "/assets/runebender-turn.webp";
+    try {
+      await strip.decode();
+      if (!motion.matches || !home.matches(":hover, :focus-visible")) return;
+      still.replaceWith(strip);
+      // The strip contains 72 square Blender renders. Finish even if the pointer leaves.
+      await strip.animate(
+        { objectPosition: ["0% 50%", "100% 50%"] },
+        { duration: 1800, easing: "steps(72, jump-none)" },
+      ).finished;
+    } catch {
+      // Keep the normal home link if the animation asset can't be decoded.
+    } finally {
+      strip.replaceWith(still);
+      playing = false;
+    }
+  }
+
+  home.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") turn();
+  });
+  home.addEventListener("focus", () => {
+    if (home.matches(":focus-visible")) turn();
+  });
+</script>
+
 <style>
   .site-header {
     line-height: 1;
@@ -63,6 +100,12 @@ const isCurrent = (href: string) => {
     object-fit: contain;
     padding: 5px;
   }
+  .app-icon img.turn {
+    width: var(--turn-size, var(--action-height));
+    height: var(--turn-size, var(--action-height));
+    margin: auto;
+    object-fit: cover;
+  }
   .brand { border-left: var(--cell-divider); }
   .home nav a { justify-content: center; text-align: center; }
   @media (min-width: 991px) {
@@ -79,7 +122,11 @@ const isCurrent = (href: string) => {
       grid-template-rows: repeat(2, minmax(var(--action-height), auto));
     }
     .identity { display: contents; }
-    .app-icon { grid-row: span 2; width: auto; }
+    .app-icon {
+      --turn-size: min(var(--narrow-icon-width), 2 * var(--action-height));
+      grid-row: span 2;
+      width: auto;
+    }
     .app-icon img { padding: 8px; }
     .site-header nav { display: contents; }
     .site-header .brand, .site-header nav a {
