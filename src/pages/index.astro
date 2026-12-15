@@ -75,19 +75,14 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
       </div>
 
       <figure class="gallery">
-        <a class="slides" href={screenshotUrl(screenshots[0].id)} title="View full screenshot">
+        <div class="slides">
           {screenshots.map(({ id, width, height, alt }, i) => (
-            <img
-              class:list={["frame", { "is-shown": i === 0 }]}
-              src={screenshotUrl(id)}
-              alt={alt}
-              width={width}
-              height={height}
-              loading={i === 0 ? "eager" : "lazy"}
-              decoding="async"
-            />
+            <a class="frame" href={screenshotUrl(id)} title="View full screenshot" hidden={i !== 0}>
+              <img src={screenshotUrl(id)} alt={alt} width={width} height={height}
+                loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+            </a>
           ))}
-        </a>
+        </div>
         <figcaption>
           <button aria-label="Previous screenshot">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -178,7 +173,7 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
     line-height: 1.2;
   }
   .hero-actions .button + .button { border-left: var(--cell-divider); }
-  .hero-actions .button:focus-visible, button:focus-visible, .slides:focus-visible {
+  .hero-actions .button:focus-visible, button:focus-visible, .frame:focus-visible {
     outline-offset: -6px;
   }
   .gallery {
@@ -193,18 +188,22 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
     grid-row: span 2;
     min-height: 0;
     overflow: hidden;
-    cursor: zoom-in;
   }
   .frame {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
+  }
+  .frame img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    object-position: center;
-    visibility: hidden;
+    object-position: top center;
   }
-  .is-shown { visibility: visible; }
   figcaption {
     display: flex;
     border-top: var(--cell-divider);
@@ -242,7 +241,7 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
     align-content: center;
     border-block: 0;
     border-right: 0;
-    background: var(--cell-dark);
+    background: var(--g-25);
     color: var(--g-87);
     white-space: normal;
   }
@@ -277,28 +276,78 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
 </style>
 
 <script>
-  const slides = document.querySelector<HTMLAnchorElement>(".slides")!;
-  const frames = slides.querySelectorAll<HTMLImageElement>(".frame");
+  const slides = document.querySelector<HTMLDivElement>(".slides")!;
   const [previous, pause, next] = document.querySelectorAll<HTMLButtonElement>(".gallery button");
-  let index = 0;
   let timer: number | undefined;
-  function show(delta: number) {
-    index = (index + delta + frames.length) % frames.length;
-    slides.href = frames[index].src;
-    frames.forEach((frame, i) => {
-      frame.classList.toggle("is-shown", i === index);
-      frame.setAttribute("aria-hidden", String(i !== index));
-    });
+  const narrow = matchMedia("(max-width: 990px)");
+  function layout() {
+    const { width, height } = slides.getBoundingClientRect();
+    if (!width || !height) return;
+    const frames = Array.from(slides.querySelectorAll<HTMLAnchorElement>(".frame"));
+    const images = frames.map(frame => frame.querySelector("img")!);
+    const ratios = images.map(img => Number(img.getAttribute("width")) / Number(img.getAttribute("height")));
+    // The PNG shadows leave 36 source pixels less space above than at the sides.
+    const inset = 36 * width / Number(images[0].getAttribute("width"));
+    const available = height - inset;
+
+    // Try full-width rows of uncropped windows. Prefer a pair below the main
+    // image, with alternatives for unusually shallow or tall desktop cells.
+    const layouts = narrow.matches ? [[1]] : [[1], [1, 2], [1, 3], [1, 2, 2], [1, 1, 2]];
+    let best = Infinity;
+    let rows: number[][] = [];
+    let used = 0;
+    for (const layout of layouts) {
+      let start = 0;
+      const candidate = layout.map(count => {
+        const row = ratios.slice(start, start + count);
+        start += count;
+        return row;
+      });
+      if (start > frames.length) continue;
+      const total = candidate.reduce((sum, row) => sum + rowHeight(row), 0);
+      const difference = Math.abs(available - total);
+      if (difference < best) {
+        best = difference;
+        rows = candidate;
+        used = total;
+      }
+    }
+    function rowHeight(row: number[]) {
+      return width / row.reduce((sum, ratio) => sum + ratio, 0);
+    }
+
+    const scale = Math.min(1, available / used);
+    const gap = Math.max(0, available - used) / rows.length;
+    let top = inset;
+    let index = 0;
+    for (const row of rows) {
+      const h = rowHeight(row);
+      let left = 0;
+      for (const ratio of row) {
+        const frame = frames[index++];
+        frame.hidden = false;
+        frame.style.cssText = `top: ${top}px; left: ${left}px; width: ${h * ratio}px; height: ${h * scale}px`;
+        left += h * ratio;
+      }
+      top += h * scale + gap;
+    }
+    for (const frame of frames.slice(index)) frame.hidden = true;
   }
+  function show(delta: number) {
+    if (delta > 0) slides.append(slides.firstElementChild!);
+    if (delta < 0) slides.prepend(slides.lastElementChild!);
+    layout();
+  }
+  new ResizeObserver(layout).observe(slides);
   function play(active: boolean) {
     clearInterval(timer);
     timer = active ? window.setInterval(() => show(1), 6000) : undefined;
     pause.textContent = active ? "Pause" : "Play";
     pause.setAttribute("aria-label", pause.textContent + " slideshow");
   }
-  show(0);
+  layout();
   play(!matchMedia("(prefers-reduced-motion: reduce)").matches);
-  slides.onfocus = () => play(false);
+  slides.addEventListener("focusin", () => play(false));
   pause.onclick = () => play(!timer);
   previous.onclick = () => { play(false); show(-1); };
   next.onclick = () => { play(false); show(1); };

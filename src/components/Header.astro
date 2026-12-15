@@ -103,7 +103,7 @@ const isCurrent = (href: string) => {
     position: relative;
     width: var(--brand-icon-size, var(--action-height));
     min-height: var(--brand-icon-size, var(--action-height));
-    background: var(--cell-dark);
+    background: var(--g-25);
   }
   .app-icon:hover { background: var(--accent-orange); }
   .app-icon img {
@@ -112,11 +112,11 @@ const isCurrent = (href: string) => {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    padding: 5px;
+    padding: var(--icon-inset, 5px);
   }
   .app-icon :global(.turn) {
     position: absolute;
-    inset: 5px;
+    inset: var(--icon-inset, 5px);
     overflow: hidden;
   }
   .app-icon :global(.turn img) {
@@ -131,7 +131,8 @@ const isCurrent = (href: string) => {
     flex-direction: column;
   }
   .home .identity {
-    --brand-icon-size: max(54px, 15vw);
+    --brand-icon-size: 16vw;
+    --icon-inset: 9.5%;
     height: var(--brand-icon-size);
     container-type: inline-size;
   }
@@ -139,9 +140,9 @@ const isCurrent = (href: string) => {
     flex: 1;
     min-width: 0;
     /* Balance the capital R sidebearing while keeping the open final r closer to the edge. */
-    padding: 0 .82cqi .18cqi 0;
+    padding: 0 1cqi 0 0;
     border-right: 0;
-    font-size: round((100cqi - var(--brand-icon-size)) * .18675, 1px);
+    font-size: round((100cqi - var(--brand-icon-size)) * .184, 1px);
     font-variation-settings: "opsz" 144;
     /* Tighten the display wordmark until the font's 144 pt spacing is revised. */
     letter-spacing: -.03em;
