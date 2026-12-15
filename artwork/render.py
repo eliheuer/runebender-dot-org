@@ -314,6 +314,7 @@ bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(output / "Runebender.blend"), compress=True)
 
 # Frame 73 closes the turn and duplicates the resting pose.
+scene.render.resolution_x = scene.render.resolution_y = 512
 for frame in range(1, scene.frame_end):
     scene.frame_set(frame)
     scene.render.filepath = str(frames / f"{frame:04}.png")

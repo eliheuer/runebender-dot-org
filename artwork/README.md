@@ -36,7 +36,7 @@ Keep changes made interactively in Blender in sync with these scripts so they su
 
 Run from the website root with uv and the site's pnpm dependencies installed.
 The first command checks the curves without Blender.
-The second uses Blender's Python package and writes the scene, 72 frames and a transparent 1024 px still under the ignored `artwork/build/` directory.
+The second uses Blender's Python package and writes the scene, 72 frames at 512 px and a transparent 1024 px still under the ignored `artwork/build/` directory.
 
 ```sh
 python3 artwork/geometry.py
@@ -44,7 +44,7 @@ uv run --no-project --python 3.11 --with bpy==4.5.3 python artwork/render.py
 ```
 
 Review `artwork/build/still.png` and the turn before replacing the tracked files.
-Frame 73 duplicates frame 1 and is omitted from the strip.
+Frame 73 duplicates frame 1 and is omitted from the sprite sheets.
 To update the site after review, run the following from the same directory.
 
 ```sh
@@ -55,7 +55,7 @@ pnpm run build
 
 The [1024 px transparent PNG](runebender-icon-1024.png) is the source artwork for future app-icon exports.
 The site uses a 768 px WebP in the homepage masthead and a 192 px PNG for the smaller header and favicon.
-The two WebP strips contain the same 72 frames at 88 px and 224 px.
-[Header.astro](../src/components/Header.astro) loads the strip on hover or keyboard focus and plays it once over 1.8 seconds.
+The small WebP uses an 88 px frame strip. The large WebP uses a grid of 512 px frames with eight columns and nine rows.
+[Header.astro](../src/components/Header.astro) loads the appropriate sprite sheet on hover or keyboard focus and plays the 72 frames once over 1.8 seconds.
 Check the resting icon against both the gray and orange backgrounds and confirm reduced motion keeps it still.
 Blender is only needed to change the artwork.

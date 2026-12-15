@@ -53,24 +53,35 @@ const isCurrent = (href: string) => {
   async function turn() {
     if (playing || !motion.matches) return;
     playing = true;
-    const strip = still.cloneNode() as HTMLImageElement;
-    strip.classList.add("turn");
-    strip.src = home.clientWidth > 88
-      ? "/assets/runebender-turn-large.webp"
-      : "/assets/runebender-turn.webp";
+    const large = home.clientWidth > 88;
+    const frameCount = 72;
+    const columns = large ? 8 : frameCount;
+    const rows = frameCount / columns;
+    const crop = document.createElement("span");
+    crop.className = "turn";
+    crop.setAttribute("aria-hidden", "true");
+    const sprite = new Image();
+    sprite.alt = "";
+    sprite.style.width = `${columns * 100}%`;
+    sprite.style.height = `${rows * 100}%`;
+    sprite.src = large ? "/assets/runebender-turn-512.webp" : "/assets/runebender-turn.webp";
+    crop.append(sprite);
     try {
-      await strip.decode();
+      await sprite.decode();
       if (!motion.matches || !home.matches(":hover, :focus-visible")) return;
-      still.replaceWith(strip);
-      // The strip contains 72 square Blender renders. Finish even if the pointer leaves.
-      await strip.animate(
-        { objectPosition: ["0% 50%", "100% 50%"] },
-        { duration: 1800, easing: "steps(72, jump-none)" },
-      ).finished;
+      still.replaceWith(crop);
+      // Hold each of the 72 frames for one step, then return to the resting icon.
+      const frames = Array.from({ length: frameCount + 1 }, (_, step) => {
+        const frame = Math.min(step, frameCount - 1);
+        const x = (frame % columns) * -100 / columns;
+        const y = Math.floor(frame / columns) * -100 / rows;
+        return { transform: `translate(${x}%, ${y}%)`, easing: "step-end" };
+      });
+      await sprite.animate(frames, { duration: frameCount * 25 }).finished;
     } catch {
       // Keep the normal home link if the animation asset can't be decoded.
     } finally {
-      strip.replaceWith(still);
+      crop.replaceWith(still);
       playing = false;
     }
   }
@@ -103,11 +114,16 @@ const isCurrent = (href: string) => {
     object-fit: contain;
     padding: 5px;
   }
-  .app-icon img.turn {
-    width: var(--brand-icon-size, var(--action-height));
-    height: var(--brand-icon-size, var(--action-height));
-    margin: auto;
-    object-fit: cover;
+  .app-icon :global(.turn) {
+    position: absolute;
+    inset: 5px;
+    overflow: hidden;
+  }
+  .app-icon :global(.turn img) {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    padding: 0;
   }
   .brand { border-left: var(--cell-divider); }
   .site-header.home {
@@ -124,8 +140,10 @@ const isCurrent = (href: string) => {
     min-width: 0;
     padding: 0 2cqi;
     border-right: 0;
-    font-size: round(14.2cqi, 1px);
+    font-size: round(14.8cqi, 1px);
     font-variation-settings: "opsz" 144;
+    /* Tighten the display wordmark until the font's 144 pt spacing is revised. */
+    letter-spacing: -.025em;
     line-height: 1;
     white-space: nowrap;
     justify-content: flex-start;
@@ -142,7 +160,7 @@ const isCurrent = (href: string) => {
   }
   .site-header.home nav a:first-child { border-left: 0; }
   @media (min-width: 991px) {
-    .site-header.home .brand { font-size: round(14.65cqi, 1px); }
+    .site-header.home .brand { font-size: round(15.3cqi, 1px); }
   }
   @media (max-width: 990px) {
     .site-header {
