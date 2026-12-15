@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Runebender</title><link rel="icon" href="./icons/icon-192.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#15131a">
-<link rel="stylesheet" href="./pkg/editor.css?v=a02f32e8e8d7d291">
+<title>Runebender</title><link rel="icon" href="./icons/icon-192.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#191919">
+<link rel="stylesheet" href="./pkg/editor.css?v=e06856464a326730">
+<link rel="preload" as="image" href="/assets/runebender-turn-512.webp" media="(prefers-reduced-motion: no-preference)">
 </head>
 <body>
-<div id="loading"><div id="status">Loading Runebender…</div><pre id="error"></pre></div>
+<div id="loading"><div id="status" role="status">Loading Runebender…</div><pre id="error"></pre></div>
 <canvas id="app" tabindex="0" aria-label="Runebender font editor. Double-click a glyph to edit it."></canvas>
 <div id="semantics" role="region" aria-label="Font editor controls"></div>
 <dialog id="recovery" aria-labelledby="recovery-title">
@@ -34,5 +35,5 @@
 <footer id="browser-notices">
 <a href="./licenses/fontspector/NOTICE.txt" target="_blank" rel="noopener">Third-Party Notices and Source Code</a>
 </footer>
-<script type="module" src="./app.js?v=13957b4efc52c413"></script>
+<script type="module" src="./app.js?v=d01527e23d4b4283"></script>
 </body></html>

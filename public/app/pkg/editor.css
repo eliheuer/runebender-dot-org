@@ -1,3 +1,8 @@
+:root {
+  --shell-page: #191919;
+  --shell-text: #222222;
+  --shell-loading: #191919;
+}
 /* Copyright 2026 the Runebender Authors
  * SPDX-License-Identifier: Apache-2.0 OR MIT
  */
@@ -9,8 +14,8 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #999;
-  color: #222;
+  background: var(--shell-page);
+  color: var(--shell-text);
   font: 13px system-ui, sans-serif;
 }
 #app {
@@ -33,7 +38,7 @@ html, body {
   inset: 0;
   display: grid;
   place-content: center;
-  background: #aaa;
+  background: var(--shell-loading);
   z-index: 2;
 }
 #loading[hidden] { display: none; }
@@ -88,3 +93,35 @@ html, body {
   transform: translateY(100%);
 }
 #browser-notices:focus-within { transform: none; }
+
+/* The runtime hides this overlay after its first draw, or fills #error on failure. */
+#loading {
+  color: #eee;
+  overflow: auto;
+  padding: 1rem;
+}
+#error { max-width: min(640px, 90vw); overflow-wrap: anywhere; }
+#error:empty { display: none; }
+#loading:has(#error:empty) #status {
+  width: min(42vmin, 320px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  /* Keep the loading announcement available to assistive technology. */
+  text-indent: -9999px;
+  background: url("/assets/runebender-masthead.webp") center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #loading:has(#error:empty) #status { background: none; }
+  #loading:has(#error:empty) #status::before {
+    content: "";
+    display: block;
+    width: 800%;
+    height: 900%;
+    background: url("/assets/runebender-turn-512.webp") 0 0 / 100% 100%;
+    /* Advance eight columns per row and nine rows per full rotation. */
+    animation: turn-columns 200ms steps(8) infinite, turn-rows 1800ms steps(9) infinite;
+  }
+  @keyframes turn-columns { to { transform: translateX(-100%); } }
+  @keyframes turn-rows { to { translate: 0 -100%; } }
+}

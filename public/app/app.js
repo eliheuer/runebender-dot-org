@@ -1,4 +1,4 @@
-import init, * as wasm from './pkg/runebender_browser.js?v=13957b4efc52c413';
+import init, * as wasm from './pkg/runebender_browser.js?v=d01527e23d4b4283';
 const { BrowserEditor, fontRecovery, GpuPresenter } = wasm;
 const canvas = document.querySelector('#app');
 // Keep this canvas as the input and accessibility target across presenter changes.

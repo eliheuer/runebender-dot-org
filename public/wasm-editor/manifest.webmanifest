@@ -7,8 +7,8 @@
   "scope": "/wasm-editor/",
   "display": "standalone",
   "orientation": "landscape",
-  "background_color": "#aaaaaa",
-  "theme_color": "#15131a",
+  "background_color": "#191919",
+  "theme_color": "#191919",
   "categories": ["graphics", "productivity", "utilities"],
   "icons": [
     { "src": "/wasm-editor/icon-192.png", "sizes": "192x192", "type": "image/png" },

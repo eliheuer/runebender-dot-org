@@ -18,7 +18,21 @@ wasm = (web / 'pkg/runebender_browser_bg.wasm').read_bytes()
 html = (web / 'index.html').read_text()
 app = (web / 'app.js').read_text()
 bindings = (web / 'pkg/runebender_browser.js').read_text()
-css = (web / 'pkg/editor.css').read_bytes() + (site / 'src/styles/editor.css').read_bytes()
+# Keep both launch surfaces in sync with the editor's default canvas surround.
+launch = json.loads((site / 'public/wasm-editor/manifest.webmanifest').read_text())
+manifest = json.loads((web / 'manifest.webmanifest').read_text())
+html = html.replace(f'name="theme-color" content="{manifest["theme_color"]}"',
+                    f'name="theme-color" content="{launch["theme_color"]}"')
+html = html.replace('<div id="status">', '<div id="status" role="status">')
+html = html.replace('</head>', '<link rel="preload" as="image" href="/assets/runebender-turn-512.webp" '
+                              'media="(prefers-reduced-motion: no-preference)">\n</head>')
+manifest.update({key: launch[key] for key in ('background_color', 'theme_color')})
+shell = (web / 'pkg/editor.css').read_text()
+for token in ('page', 'loading'):
+    shell, count = re.subn(rf'--shell-{token}: [^;]+;', f'--shell-{token}: {launch["background_color"]};', shell)
+    if count != 1:
+        raise ValueError(f'Expected one --shell-{token} in the generated browser CSS')
+css = shell.encode() + (site / 'src/styles/editor.css').read_bytes()
 css_hash = hashlib.sha256(css).hexdigest()[:16]
 html = html.replace('./pkg/editor.css', f'./pkg/editor.css?v={css_hash}')
 release = hashlib.sha256(wasm + html.encode() + app.encode() + bindings.encode()).hexdigest()[:16]
@@ -28,7 +42,7 @@ for name in ('pkg', 'licenses', 'icons'):
 html = html.replace('./app.js', f'./app.js?v={release}')
 app = app.replace('./pkg/runebender_browser.js', f'./pkg/runebender_browser.js?v={release}')
 bindings = bindings.replace("'runebender_browser_bg.wasm'", f"'runebender_browser_bg.wasm?v={release}'")
-shutil.copy(web / 'manifest.webmanifest', dest / 'manifest.webmanifest')
+(dest / 'manifest.webmanifest').write_text(json.dumps(manifest, indent=2) + '\n')
 (dest / 'pkg/editor.css').write_bytes(css)
 (dest / 'index.html').write_text(html)
 (dest / 'app.js').write_text(app)

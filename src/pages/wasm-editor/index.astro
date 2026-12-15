@@ -1,6 +1,8 @@
 ---
+import manifest from "../../../public/wasm-editor/manifest.webmanifest?raw";
 import build from "../../../public/app/build-info.json";
 const { release } = build;
+const { background_color, theme_color } = JSON.parse(manifest);
 ---
 <!doctype html>
 <html lang="en">
@@ -12,14 +14,14 @@ const { release } = build;
     <meta name="description" content="Runebender in your browser. Open a UFO or designspace folder, edit glyphs, and download your editable sources." />
     <link rel="icon" href="/assets/runebender-app-icon.png" />
     <link rel="manifest" href="/wasm-editor/manifest.webmanifest" />
-    <meta name="theme-color" content="#15131a" />
+    <meta name="theme-color" content={theme_color} />
     <meta name="application-name" content="Runebender" />
   </head>
   <body>
     <iframe src={`/app/index.html?v=${release}`} title="Runebender font editor"></iframe>
   </body>
 </html>
-<style is:global>
-  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #aaa; }
+<style is:global define:vars={{ background_color }}>
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--background_color); }
   iframe { display: block; width: 100%; height: 100%; border: 0; }
 </style>
