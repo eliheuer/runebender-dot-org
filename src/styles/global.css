@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Virtua Grotesk";
-  src: url("/fonts/VirtuaGroteskVF.woff2?v=9b0f6ad110d7") format("woff2-variations");
+  src: url("/fonts/VirtuaGroteskVF.woff2?v=85cc5ed62963") format("woff2-variations");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -53,6 +53,18 @@
   --g-76: oklch(76% var(--tone-c) var(--tone-h));
   --g-82: oklch(82% var(--tone-c) var(--tone-h));
   --g-87: oklch(87% var(--tone-c) var(--tone-h));
+}
+
+:root:has(.site-header.home) {
+  --text-base: round(clamp(1.0625rem, 1.45vw, 1.3125rem), 1px);
+  --text-display: round(clamp(2rem, 3.2vw, 3rem), 1px);
+  --text-action: round(calc(var(--text-title) * .65), 1px);
+}
+
+@media (max-width: 380px) {
+  :root:has(.site-header.home) {
+    --text-base: round(clamp(.9375rem, 4.5vw, 1.0625rem), 1px);
+  }
 }
 
 @media (min-width: 991px) {

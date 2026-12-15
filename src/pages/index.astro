@@ -8,31 +8,31 @@ const macRelease = (release.artifacts as Array<{ platform: string; architecture:
 // Keep the newest captures first. The first image is also shown before JavaScript loads.
 const screenshots = [
   {
-    id: "dark-grid", label: "Dark mode", width: 2896, height: 2000,
+    id: "dark-grid", width: 2896, height: 2000,
     alt: "Runebender’s glyph grid in dark mode with a Latin and Hebrew text sample and an outline preview of the numeral 3",
   },
   {
-    id: "ink-thickness", label: "Ink thickness", width: 2896, height: 2000,
+    id: "ink-thickness", width: 2896, height: 2000,
     alt: "Runebender showing ink thickness and curvature combs on the numeral 3 in Virtua Grotesk",
   },
   {
-    id: "nufo-glyphs", label: "Arabic calligraphy", width: 3708, height: 2038,
+    id: "nufo-glyphs", width: 3708, height: 2038,
     alt: "Runebender editing Arabic calligraphy with colored regions, a glyph browser, and a rendered preview",
   },
   {
-    id: "nufo-editing", label: "Editing contours", width: 3708, height: 2038,
+    id: "nufo-editing", width: 3708, height: 2038,
     alt: "Runebender editing colored Arabic calligraphy regions with the glyph browser hidden and a rendered preview below",
   },
   {
-    id: "outline", label: "Drawing outlines", width: 2624, height: 1824,
+    id: "outline", width: 2624, height: 1824,
     alt: "Runebender editing an outline with curvature combs and continuity markers",
   },
   {
-    id: "nodes", label: "Node workflows", width: 2624, height: 1824,
+    id: "nodes", width: 2624, height: 1824,
     alt: "Runebender showing a graph workflow: a model boldening a master, compared and installed",
   },
   {
-    id: "grid", label: "Glyph grid", width: 2624, height: 1824,
+    id: "grid", width: 2624, height: 1824,
     alt: "Runebender showing the Virtua Grotesk glyph grid",
   },
 ];
@@ -76,11 +76,10 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
 
       <figure class="gallery">
         <a class="slides" href={screenshotUrl(screenshots[0].id)} title="View full screenshot">
-          {screenshots.map(({ id, label, width, height, alt }, i) => (
+          {screenshots.map(({ id, width, height, alt }, i) => (
             <img
               class:list={["frame", { "is-shown": i === 0 }]}
               src={screenshotUrl(id)}
-              data-label={label}
               alt={alt}
               width={width}
               height={height}
@@ -95,10 +94,7 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
               <path d="M2 12H21M13 4L21 12L13 20" />
             </svg>
           </button>
-          <div class="slide-caption">
-            <span id="slide-count">01/{String(screenshots.length).padStart(2, "0")}</span>
-            <span id="slide-label">{screenshots[0].label}</span>
-          </div>
+          <span id="slide-count">01/{String(screenshots.length).padStart(2, "0")}</span>
           <button id="pause" aria-label="Pause slideshow">Pause</button>
           <button aria-label="Next screenshot">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -217,17 +213,13 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
     font-variation-settings: "opsz" 144;
     line-height: 1.2;
   }
-  .slide-caption {
-    --caption-spacing: clamp(8px, 1.25vw, 24px);
-    display: flex;
+  #slide-count {
+    font-variant-numeric: tabular-nums;
     flex: 1;
     align-self: center;
-    flex-wrap: wrap;
-    row-gap: 0;
-    gap: var(--caption-spacing);
-    padding: 6px var(--caption-spacing);
+    padding: 6px clamp(8px, 1.25vw, 24px);
+    white-space: nowrap;
   }
-  #slide-count { white-space: nowrap; }
   button { border: 0; background: none; color: inherit; font: inherit; font-variation-settings: inherit; padding: 8px 14px; cursor: pointer; min-width: 44px; min-height: var(--action-height); border-left: var(--cell-divider); }
   button:first-child, button:last-child {
     flex: none;
@@ -293,7 +285,6 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
   const frames = slides.querySelectorAll<HTMLImageElement>(".frame");
   const [previous, pause, next] = document.querySelectorAll<HTMLButtonElement>(".gallery button");
   const count = document.querySelector("#slide-count")!;
-  const label = document.querySelector("#slide-label")!;
   let index = 0;
   let timer: number | undefined;
   function show(delta: number) {
@@ -304,7 +295,6 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
       frame.setAttribute("aria-hidden", String(i !== index));
     });
     count.textContent = `${String(index + 1).padStart(2, "0")}/${String(frames.length).padStart(2, "0")}`;
-    label.textContent = frames[index].dataset.label!;
   }
   function play(active: boolean) {
     clearInterval(timer);

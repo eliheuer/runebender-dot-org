@@ -101,8 +101,8 @@ const isCurrent = (href: string) => {
     padding: 5px;
   }
   .app-icon img.turn {
-    width: var(--turn-size, var(--action-height));
-    height: var(--turn-size, var(--action-height));
+    width: var(--action-height);
+    height: var(--action-height);
     margin: auto;
     object-fit: cover;
   }
@@ -117,24 +117,32 @@ const isCurrent = (href: string) => {
   @media (max-width: 990px) {
     .site-header {
       position: static;
+      flex-direction: column;
+    }
+    .site-header .brand {
+      flex: 1;
+      border-right: 0;
+      padding: 8px;
+      justify-content: center;
+    }
+    .site-header nav {
       display: grid;
-      grid-template-columns: var(--narrow-icon-width) repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(2, minmax(var(--action-height), auto));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: var(--cell-divider);
     }
-    .identity { display: contents; }
-    .app-icon {
-      --turn-size: min(var(--narrow-icon-width), 2 * var(--action-height));
-      grid-row: span 2;
-      width: auto;
-    }
-    .app-icon img { padding: 8px; }
-    .site-header nav { display: contents; }
-    .site-header .brand, .site-header nav a {
-      border: 0;
-      border-left: var(--cell-divider);
-      padding: 8px clamp(6px, 2vw, 16px);
+    .site-header nav a {
+      min-height: var(--action-height);
+      padding: 8px 3px;
+      font-size: min(var(--text-action), 4.4vw);
+      justify-content: center;
+      text-align: center;
       white-space: normal;
     }
-    .site-header nav a:nth-child(n + 2) { border-top: var(--cell-divider); }
+    .site-header.home nav a {
+      font-size: var(--text-base);
+      padding-inline: 1px;
+      overflow-wrap: anywhere;
+    }
+    .site-header nav a:first-child { border-left: 0; }
   }
 </style>
