@@ -138,15 +138,16 @@ const isCurrent = (href: string) => {
   .site-header.home .brand {
     flex: 1;
     min-width: 0;
-    padding: 0 2cqi;
+    /* Balance the capital R sidebearing while keeping the open final r closer to the edge. */
+    padding: 0 .82cqi .18cqi 0;
     border-right: 0;
-    font-size: round(14.8cqi, 1px);
+    font-size: round((100cqi - var(--brand-icon-size)) * .18675, 1px);
     font-variation-settings: "opsz" 144;
     /* Tighten the display wordmark until the font's 144 pt spacing is revised. */
-    letter-spacing: -.025em;
+    letter-spacing: -.03em;
     line-height: 1;
     white-space: nowrap;
-    justify-content: flex-start;
+    justify-content: center;
   }
   .site-header.home nav {
     display: grid;
@@ -159,9 +160,6 @@ const isCurrent = (href: string) => {
     text-align: center;
   }
   .site-header.home nav a:first-child { border-left: 0; }
-  @media (min-width: 991px) {
-    .site-header.home .brand { font-size: round(15.3cqi, 1px); }
-  }
   @media (max-width: 990px) {
     .site-header {
       position: static;
