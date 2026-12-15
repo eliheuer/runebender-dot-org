@@ -36,7 +36,7 @@ Keep changes made interactively in Blender in sync with these scripts so they su
 
 Run from the website root with uv and the site's pnpm dependencies installed.
 The first command checks the curves without Blender.
-The second uses Blender's Python package and writes the scene, 72 frames and a high-resolution still under the ignored `artwork/build/` directory.
+The second uses Blender's Python package and writes the scene, 72 frames and a transparent 1024 px still under the ignored `artwork/build/` directory.
 
 ```sh
 python3 artwork/geometry.py
@@ -53,7 +53,9 @@ node artwork/pack-icon.mjs artwork/build/frames artwork/build/still.png
 pnpm run build
 ```
 
-The site ships a 192 px PNG for the header and favicon and a WebP strip of 72 square 88 px frames.
+The [1024 px transparent PNG](runebender-icon-1024.png) is the source artwork for future app-icon exports.
+The site uses a 768 px WebP in the homepage masthead and a 192 px PNG for the smaller header and favicon.
+The two WebP strips contain the same 72 frames at 88 px and 224 px.
 [Header.astro](../src/components/Header.astro) loads the strip on hover or keyboard focus and plays it once over 1.8 seconds.
 Check the resting icon against both the gray and orange backgrounds and confirm reduced motion keeps it still.
 Blender is only needed to change the artwork.

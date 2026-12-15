@@ -8,23 +8,32 @@ import sharp from "sharp";
 const directory = process.argv[2];
 if (!directory) throw new Error("Pass the directory of rendered PNG frames.");
 
-const size = 88;
-const frames = [];
-for (let frame = 1; frame <= 72; frame++) {
-  const name = String(frame).padStart(4, "0") + ".png";
-  const input = await sharp(join(directory, name)).resize(size, size).png().toBuffer();
-  frames.push({ input, left: (frame - 1) * size, top: 0 });
+async function packTurn(size, filename) {
+  const frames = [];
+  for (let frame = 1; frame <= 72; frame++) {
+    const name = String(frame).padStart(4, "0") + ".png";
+    const input = await sharp(join(directory, name)).resize(size, size).png().toBuffer();
+    frames.push({ input, left: (frame - 1) * size, top: 0 });
+  }
+  await sharp({
+    create: { width: frames.length * size, height: size, channels: 4, background: "#00000000" },
+  })
+    .composite(frames)
+    .webp({ quality: 60, alphaQuality: 14, effort: 6 })
+    .toFile(join("public/assets", filename));
 }
 
-await sharp({
-  create: { width: frames.length * size, height: size, channels: 4, background: "#00000000" },
-})
-  .composite(frames)
-  .webp({ quality: 60, alphaQuality: 14, effort: 6 })
-  .toFile("public/assets/runebender-turn.webp");
+await packTurn(88, "runebender-turn.webp");
+await packTurn(224, "runebender-turn-large.webp");
 
 // Use the same pose and lighting for the header and favicon.
-await sharp(process.argv[3] ?? join(directory, "0001.png"))
+const still = process.argv[3] ?? join(directory, "0001.png");
+await sharp(still)
   .resize(192, 192)
   .png({ compressionLevel: 9, palette: true, dither: 0 })
   .toFile("public/assets/runebender-app-icon.png");
+
+await sharp(still)
+  .resize(768, 768, { withoutEnlargement: true })
+  .webp({ quality: 85, alphaQuality: 95, effort: 6 })
+  .toFile("public/assets/runebender-masthead.webp");

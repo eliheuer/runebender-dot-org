@@ -94,7 +94,6 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
               <path d="M2 12H21M13 4L21 12L13 20" />
             </svg>
           </button>
-          <span id="slide-count">01/{String(screenshots.length).padStart(2, "0")}</span>
           <button id="pause" aria-label="Pause slideshow">Pause</button>
           <button aria-label="Next screenshot">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -213,12 +212,9 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
     font-variation-settings: "opsz" 144;
     line-height: 1.2;
   }
-  #slide-count {
-    font-variant-numeric: tabular-nums;
+  #pause {
     flex: 1;
-    align-self: center;
-    padding: 6px clamp(8px, 1.25vw, 24px);
-    white-space: nowrap;
+    border-left: 0;
   }
   button { border: 0; background: none; color: inherit; font: inherit; font-variation-settings: inherit; padding: 8px 14px; cursor: pointer; min-width: 44px; min-height: var(--action-height); border-left: var(--cell-divider); }
   button:first-child, button:last-child {
@@ -284,7 +280,6 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
   const slides = document.querySelector<HTMLAnchorElement>(".slides")!;
   const frames = slides.querySelectorAll<HTMLImageElement>(".frame");
   const [previous, pause, next] = document.querySelectorAll<HTMLButtonElement>(".gallery button");
-  const count = document.querySelector("#slide-count")!;
   let index = 0;
   let timer: number | undefined;
   function show(delta: number) {
@@ -294,7 +289,6 @@ const screenshotUrl = (id: string) => `/images/runebender-xilem-${id}.png`;
       frame.classList.toggle("is-shown", i === index);
       frame.setAttribute("aria-hidden", String(i !== index));
     });
-    count.textContent = `${String(index + 1).padStart(2, "0")}/${String(frames.length).padStart(2, "0")}`;
   }
   function play(active: boolean) {
     clearInterval(timer);

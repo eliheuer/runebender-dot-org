@@ -320,7 +320,7 @@ for frame in range(1, scene.frame_end):
     bpy.ops.render.render(write_still=True)
 
 scene.frame_set(1)
-scene.render.resolution_x = scene.render.resolution_y = 768
+scene.render.resolution_x = scene.render.resolution_y = 1024
 scene.cycles.samples = 160
 scene.render.filepath = str(output / "still.png")
 bpy.ops.render.render(write_still=True)

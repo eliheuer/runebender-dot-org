@@ -8,7 +8,8 @@ const links: NavLink[] = [
 ];
 
 const current = Astro.url.pathname.replace(/\/$/, "") || "/";
-const icon = "/assets/runebender-app-icon.png";
+const isHome = current === "/";
+const icon = isHome ? "/assets/runebender-masthead.webp" : "/assets/runebender-app-icon.png";
 const brandHref = "/";
 const brandLabel = "Runebender home";
 
@@ -19,7 +20,7 @@ const isCurrent = (href: string) => {
 };
 ---
 
-<header class:list={["site-header", { home: current === "/" }]}>
+<header class:list={["site-header", { home: isHome }]}>
   <div class="identity">
     <a class="app-icon" href={brandHref} aria-label={brandLabel}>
       <img src={icon} width="40" height="40" alt="" />
@@ -54,7 +55,9 @@ const isCurrent = (href: string) => {
     playing = true;
     const strip = still.cloneNode() as HTMLImageElement;
     strip.classList.add("turn");
-    strip.src = "/assets/runebender-turn.webp";
+    strip.src = home.clientWidth > 88
+      ? "/assets/runebender-turn-large.webp"
+      : "/assets/runebender-turn.webp";
     try {
       await strip.decode();
       if (!motion.matches || !home.matches(":hover, :focus-visible")) return;
@@ -87,8 +90,8 @@ const isCurrent = (href: string) => {
   .identity { display: flex; }
   .app-icon {
     position: relative;
-    width: var(--action-height);
-    min-height: var(--action-height);
+    width: var(--brand-icon-size, var(--action-height));
+    min-height: var(--brand-icon-size, var(--action-height));
     background: var(--cell-dark);
   }
   .app-icon:hover { background: var(--accent-orange); }
@@ -101,29 +104,65 @@ const isCurrent = (href: string) => {
     padding: 5px;
   }
   .app-icon img.turn {
-    width: var(--action-height);
-    height: var(--action-height);
+    width: var(--brand-icon-size, var(--action-height));
+    height: var(--brand-icon-size, var(--action-height));
     margin: auto;
     object-fit: cover;
   }
   .brand { border-left: var(--cell-divider); }
-  .home nav a { justify-content: center; text-align: center; }
+  .site-header.home {
+    position: static;
+    flex-direction: column;
+  }
+  .home .identity {
+    --brand-icon-size: max(54px, 15vw);
+    height: var(--brand-icon-size);
+    container-type: inline-size;
+  }
+  .site-header.home .brand {
+    flex: 1;
+    min-width: 0;
+    padding: 0 2cqi;
+    border-right: 0;
+    font-size: round(14.2cqi, 1px);
+    font-variation-settings: "opsz" 144;
+    line-height: 1;
+    white-space: nowrap;
+    justify-content: flex-start;
+  }
+  .site-header.home nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: var(--cell-divider);
+  }
+  .site-header.home nav a {
+    min-height: var(--action-height);
+    justify-content: center;
+    text-align: center;
+  }
+  .site-header.home nav a:first-child { border-left: 0; }
   @media (min-width: 991px) {
-    .site-header.home { display: grid; grid-template-columns: var(--home-columns); }
-    .home nav { display: grid; grid-template-columns: repeat(3, 1fr); }
-    .home .brand { padding-inline: 14px; }
-    .home nav a { padding-inline: 8px; }
+    .site-header.home .brand { font-size: round(14.65cqi, 1px); }
   }
   @media (max-width: 990px) {
     .site-header {
       position: static;
       flex-direction: column;
     }
+    .identity {
+      --brand-icon-size: max(54px, 15vw);
+      height: var(--brand-icon-size);
+      container-type: inline-size;
+    }
     .site-header .brand {
       flex: 1;
       border-right: 0;
-      padding: 8px;
-      justify-content: center;
+      min-width: 0;
+      padding: 0 2cqi;
+      font-size: round(14.2cqi, 1px);
+      line-height: 1;
+      white-space: nowrap;
+      justify-content: flex-start;
     }
     .site-header nav {
       display: grid;
